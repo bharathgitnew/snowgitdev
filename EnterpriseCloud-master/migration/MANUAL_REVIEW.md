@@ -154,24 +154,58 @@ All paths are relative to `astro_datautility/dags/dbt/dbt_databricks/models/`.
 
 ## DAG layer: driver DAGs with an unconverted extract import
 
-All 37 domain `DRIVER_*_DBX.py` DAGs in `astro_datautility/dags/dbx/` have
-their dbt-execution path (and `TelTools_SQLServer`, where used) pointed at
-the dbx helpers. The files below also call an extract script that has not
-been converted yet (see `migration/BLOCKERS.md` items 11-13) -- their
-extract `PythonOperator`/`@task` calls still import the *original*
-Snowflake-writing module, flagged with a comment in the file itself:
+**Resolved.** All 37 domain `DRIVER_*_DBX.py` DAGs in
+`astro_datautility/dags/dbx/` previously had 11 files pointing at an
+unconverted extract script (`getCopyFile`, `getKanbanize`, `getCRMFile`,
+`getSapData`, `getSFTPFile`, `getMobileIronData`, `getKnowBe4Data`,
+`getSharePointFile`), and 5 files pointing at a then-unconverted
+`SYSTEM_*` trigger target (`SYSTEM_GET_ATLAN_DATA`, `SYSTEM_GET_BOX_FILES`,
+`SYSTEM_GET_SFTP_FILES`, `SYSTEM_GET_SERVICENOW_DATA`). Both gaps closed
+once the extract scripts and `SYSTEM_*` DAGs were converted (see
+`migration/BLOCKERS.md`, "DAG layer + Python extract layer, second pass")
+-- all 37 domain driver DAGs now repoint cleanly, with the two remaining,
+genuinely-unconvertible exceptions below.
 
-- `DRIVER_TEA_GCE_AFS_DBX.py` -- `getCopyFile`
-- `DRIVER_TEA_INTEL_SMS_DBX.py` -- `getCopyFile`
-- `DRIVER_TEA_LOGISTICS_DBX.py` -- `getCopyFile`, and a legacy (`dbt_project`-targeting) `dbt_run_operator` import, left untouched
-- `DRIVER_TEA_STRATEGIC_BUSINESS_OPERATIONS_DBX.py` -- `getKanbanize`
-- `DRIVER_TEA_THREEPL_OPERATIONS_DBX.py` -- `getCopyFile`
-- `DRIVER_TEH_DATA_OPS_DBX.py` -- `getKanbanize`
-- `DRIVER_TEH_EQUIPMENT_SALES_DBX.py` -- `getCRMFile`, and a legacy `dbt_run_operator` import, left untouched
-- `DRIVER_TEH_FINANCE_DBX.py` -- `getSapData`
-- `DRIVER_TEH_HUMAN_RESOURCES_DBX.py` -- `getCopyFile`, `getSFTPFile`
-- `DRIVER_TEH_INFOSEC_DBX.py` -- `getCopyFile`, `getMobileIronData`, `getKnowBe4Data`
-- `DRIVER_TEH_INTERNATIONAL_TRADE_DBX.py` -- `getSharePointFile`
+Still left unconverted, and still flagged with a comment in the file
+itself, because the target is the legacy `dbt_project` (no Databricks
+port exists):
 
-Every other domain DAG (26 of 37) converts cleanly with no unconverted
-extract import.
+- `DRIVER_TEA_LOGISTICS_DBX.py` -- a `dbt_run_operator.create_dbt_task` import (legacy `dbt_project`), left untouched
+- `DRIVER_TEH_EQUIPMENT_SALES_DBX.py` -- same, left untouched
+
+## DAG layer: the 41 source-system driver DAGs (non-domain)
+
+Converted (`dags/dbx/DRIVER_<name>_DBX.py`), following the same recipe:
+extract-script import(s) repointed to `include/Python/dbx/`, dbt step
+repointed only where it already targeted the NEW_PLATFORM project,
+`SYSTEM_*` trigger targets repointed to `_DBX` for the 21 now-converted
+DAGs, `on_failure_callback` added, function/call-site renamed `_DBX`.
+
+Of the 41, the following still have a dbt step pointing at the legacy
+`dbt_project` (via the `dbt_run_operator.create_dbt_task` helper, or a
+literal `trigger_dag_id='DBT_EXECUTION'`/`'DBT_DEPS'`), left untouched and
+flagged in each file's header, same reasoning as the 2 domain drivers
+above -- `dbt_project` has no Databricks port:
+
+`DRIVER_AZUREAD`, `DRIVER_AZURE_DEVOPS`, `DRIVER_CARMA`, `DRIVER_CSDPRO`,
+`DRIVER_FILE`, `DRIVER_FINANCE_RUNS`, `DRIVER_GEM`, `DRIVER_GMX`,
+`DRIVER_GMX_ON_DEMAND`, `DRIVER_IPR`, `DRIVER_ITHD`, `DRIVER_KRONOS`,
+`DRIVER_LANSWEEPER`, `DRIVER_NOW`, `DRIVER_OPT`, `DRIVER_OUTSYSTEMS`,
+`DRIVER_POWERBI`, `DRIVER_PROPHET`, `DRIVER_QVICS`, `DRIVER_ROSETTA`,
+`DRIVER_RTISS`, `DRIVER_SPO`, `DRIVER_SUPPLIER`, `DRIVER_TEACOMMON`,
+`DRIVER_TELQS`, `DRIVER_TGIS`, `DRIVER_TIRS`, `DRIVER_WISDOM`,
+`DRIVER_WORKDAY` (29 files).
+
+The remaining 12 convert cleanly end-to-end: `DRIVER_DEVOPS_SF_MONDAY`,
+`DRIVER_MONDAY`, `DRIVER_OUTLOOK_ATTACHMENT`, `DRIVER_PARTS_SIRFIS`,
+`DRIVER_SIRFIS`, `DRIVER_TELCUSTOMER` (its only dbt reference was already
+commented out in the Snowflake original -- nothing live to flag),
+`DRIVER_TEH_PURCHASE_ORDER_CHANGE_ORDER`, `DRIVER_TMEA_AZURE_DEVOPS`,
+`DRIVER_TMEA_ECC6`, `DRIVER_TMEA_ECC6_11PM`, `DRIVER_TMEA_FINANCE_ADHOC`,
+`DRIVER_TMEA_MANUFACTURING_ADHOC` (the last 4 are either NEW_PLATFORM-dbt
+or have no dbt step at all -- pure Oracle extraction).
+
+3 of the 41 (`DRIVER_TEH_PURCHASE_ORDER_CHANGE_ORDER`,
+`DRIVER_TMEA_FINANCE_ADHOC`, `DRIVER_TMEA_MANUFACTURING_ADHOC`) also have a
+live `SYSTEM_UPDATE_ATLAN` trigger reference, left unconverted (see
+`migration/BLOCKERS.md` item 10).

@@ -192,39 +192,104 @@ anything in Databricks), so `getDatabricksConn`/`putDatabricksDataFrame`/
 the control-table functions are syntax-checked only, not run. Verify against
 a real SQL warehouse before relying on them.
 
-**12. Not yet converted at all (Python extract scripts):** `getCopyFile.py`,
-`getKanbanize.py`, `getCRMFile.py`, `getSapData.py`, `getSFTPFile.py`,
-`getMobileIronData.py`, `getKnowBe4Data.py`, `getSharePointFile.py`, and the
-other 6 files that write to Snowflake directly rather than through
-TELTools/TelTools_SQLServer (`GMX_Validator.py`, `Prefect_Flow_View.py`,
-`cleanupMondayUpdatesSync.py`, `getDevOpsData.py`, `getGMXFile.py`,
-`getGMXFileSAS.py`, `getMondayDotComUpdates.py`, `getOutlookAttachment.py`,
-`postMondayDotCom.py`, `postMondayUpdatesToDevOps.py`, `snowchange.py`,
-`snowflake_intricity.py`). The `_DBX` driver DAGs that call these still
-import the *original* (Snowflake-writing) versions -- flagged with a
-comment in each affected DAG file. See
-`migration/MANUAL_REVIEW.md` for the exact list of affected DAGs.
+**12. Extract scripts, DAG layer and config layer: now converted.** Items
+12-14 originally listed these as not-yet-started; a later pass (below, "DAG
+layer + Python extract layer, second pass") completed them. The 3 items
+that remain as genuine blockers from that pass are 15-17 below.
 
-**13. Not yet converted at all (DAG layer, non-domain DAGs):** the other 41
-source-system `DRIVER_*` DAGs (`DRIVER_MONDAY`, `DRIVER_SIRFIS`,
-`DRIVER_POWERBI`, `DRIVER_AZUREAD`, etc. -- extraction-only, shared across
-multiple domains rather than 1:1) and the 30 `SYSTEM_*` DAGs
-(`SYSTEM_UPDATE_ATLAN`, `SYSTEM_GET_ATLAN_DATA`, `SYSTEM_GET_BOX_FILES`,
-`SYSTEM_GET_SFTP_FILES`, `SYSTEM_GET_SERVICENOW_DATA`, etc.). These follow
-the same conversion recipe but depend on the Python extract scripts in item
-12 being converted first.
+## Update (DAG layer + Python extract layer, second pass)
 
-**14. Config JSON layer needs no conversion, with one exception.** Surveyed
-all 99 files in `include/Configuration/`: the large majority describe
-SOURCE systems (SQL Server/Oracle connection details, table/schema lists)
-and are target-platform-agnostic -- reused as-is. 12 files
-(`TelTools_Monday.json`, `TelTools_AzureDevops_Monday.json`,
-`TelTools_AzureDevops_WorkItemDetails.json`,
-`TelTools_AzureDevops_WorkItemDetails_mini.json`, `TelTools_ITHD.json`, and
-the 7 `FileUploader_*.json` files) embed `SNOWFLAKE_DATABASE_NAME` /
-`SNOWFLAKE_SCHEMA_NAME` / `SNOWFLAKE_TABLE_NAME` keys as their landing
-destination descriptor and need a `_DBX`-suffixed counterpart (or an
-equivalent `DATABRICKS_*` key set) once the extract script that reads each
-one (item 12) is converted -- doing the config without the script would be
-pointless. `TelTools_Environment_DBX.json` (the one genuinely-needed
-environment-variable-mapping file) is already ported.
+Converted in this pass, closing out the remaining scope named in items
+12-14 above:
+
+- **43 Python extract scripts** that delegate entirely to
+  `TELTools`/`TelTools_SQLServer` -> mechanically converted to
+  `include/Python/dbx/<name>_dbx.py` (import rewrite, `putSnowflakeDataFrame`
+  -> `putDatabricksDataFrame`, `getSnowFlakeConn` -> `getDatabricksConn`,
+  `SNOWFLAKE_LZ` -> `DATABRICKS_LZ_CATALOG`, plus a path-depth fix for the
+  10 scripts that resolve `include/Configuration/` relative to `__file__`).
+  This includes every script named in the old item 12
+  (`getCopyFile`, `getKanbanize`, `getCRMFile`, `getSapData`, `getSFTPFile`,
+  `getMobileIronData`, `getKnowBe4Data`, `getSharePointFile`) plus 35 more.
+- **`getSapR3Data.py` -> `getSapR3Data_dbx.py`**, by hand (it writes to
+  Snowflake directly: multithreaded Oracle bulk loader with its own
+  connection/temp-table/merge logic, not a TELTools delegate). See item 15.
+- **2 scripts found to write to Snowflake directly but are dead code**,
+  not referenced by any DAG or script in the repo, so intentionally *not*
+  converted: `GMX_Validator.py`, `Prefect_Flow_View.py` (the latter also
+  writes to a hardcoded Windows path, `F:\Shares\Files\Prefect\...`, that
+  cannot exist off-Windows regardless of platform).
+- **9 more scripts that write to Snowflake directly turned out to be a
+  self-contained DDL-deployment-tooling cluster**, not individual
+  conversions -- see item 16.
+- **21 `SYSTEM_*` DAGs** (thin single-extract-script wrappers) ->
+  `dags/dbx/SYSTEM_<name>_DBX.py`: import repointed, `on_failure_callback`
+  added, function/call-site renamed `_DBX`.
+- **1 `SYSTEM_*` DAG needs no conversion at all**:
+  `SYSTEM_CHECK_SQLSERVER_CONNECTIVITY` is a pure `pyodbc` health check
+  against a source SQL Server, with no Snowflake or Databricks dependency
+  and no other DAG referencing it.
+- **7 more `SYSTEM_*` DAGs are DDL-deployment tooling**, not individually
+  convertible -- see item 16.
+- **41 source-system `DRIVER_*` DAGs** -> `dags/dbx/DRIVER_<name>_DBX.py`:
+  extract-script import(s) repointed, `on_failure_callback` added,
+  function/call-site renamed `_DBX`; the dbt step is repointed only for the
+  4 files that already targeted the NEW_PLATFORM project (`dbt_tel`/
+  `dbt_databricks`) -- the 29 files still targeting the legacy
+  `dbt_project` (via the `dbt_run_operator.create_dbt_task` helper, or a
+  literal `trigger_dag_id='DBT_EXECUTION'`/`'DBT_DEPS'`) are left
+  unconverted and flagged in each file's header -- the same `dbt_project`
+  gap `migration/MANUAL_REVIEW.md` already documents for 2 of the domain
+  drivers; `trigger_dag_id` references to
+  `SYSTEM_*` DAGs are repointed to `_DBX` for all 21 now-converted targets,
+  `SYSTEM_UPDATE_ATLAN` left unconverted (item 10).
+- **Repointed the 37 domain `DRIVER_*_DBX.py` DAGs' leftover references**
+  that the first pass (items 12-13, now resolved) couldn't yet close: 10
+  files' extract-script imports (the exact list in the old item 12, minus
+  `DRIVER_TEA_STRATEGIC_BUSINESS_OPERATIONS`'s `getKanbanize` import, which
+  turned out to already be commented out in the Snowflake original -- no
+  live import there to fix) and 5 files' `trigger_dag_id` references to
+  `SYSTEM_GET_ATLAN_DATA`/`SYSTEM_GET_BOX_FILES`/`SYSTEM_GET_SFTP_FILES`/
+  `SYSTEM_GET_SERVICENOW_DATA`.
+- **21 config JSON files** (not 12 -- a case-insensitive re-survey of
+  `snowflake_schema`/`snowflake_table`/`snowflake_database` key variants
+  found 9 more than the uppercase-only grep the old item 14 was based on)
+  got a `databricks_schema`/`databricks_table` (or matching-case
+  `DATABRICKS_SCHEMA_NAME`/`DATABRICKS_TABLE_NAME`) key added alongside
+  (never replacing) the Snowflake keys, verified file-by-file via a
+  recursive structural-equality check that every original key/value
+  survives unchanged.
+
+**15. `getSapR3Data_dbx.py` has one known functional gap: no
+`auto_create_table` equivalent.** The original uses
+`write_pandas(auto_create_table=True)`, which creates the target table from
+the DataFrame's dtypes if it doesn't exist. The Databricks rewrite uses a
+batched `INSERT INTO ... VALUES` (via `cursor.executemany()`, since
+`databricks-sql-connector` has no `write_pandas` equivalent), which requires
+the target table to already exist. Needs a decision: pre-create every
+target table (there's a `_create_temp_table_like`/`INSERT OVERWRITE`
+pattern already in the file that could inform the DDL), or add a
+`CREATE TABLE IF NOT EXISTS` step before the insert.
+
+**16. DDL/deployment-tooling cluster is a genuine architecture decision,
+not a mechanical port.** 9 Python files (`snowblade.py`, `snowclone.py`,
+`snowclonedbt.py`, `snowdbt.py`, `snowflake_snowchange.py`,
+`snowflake_snowclone.py`, `snowflake_uploader.py`, `snowchange.py`,
+`snowflake_intricity.py`) plus 7 DAGs (`SYSTEM_CLONE_BUILD`,
+`SYSTEM_CLONE_DEV`, `SYSTEM_CLONE_QA`, `SYSTEM_CLONE_SIT`,
+`SYSTEM_ENVIRONMENT_SETUP`, `SYSTEM_SNOWFLAKE`,
+`SYSTEM_SQLFILE_EXECUTION`) form a self-contained Snowflake
+zero-copy-clone / change-history-table-based DDL deployment pipeline, not
+referenced by any domain or source DAG. Its Databricks equivalent --
+Unity Catalog `CREATE TABLE ... CLONE`, Databricks Asset Bundles, or
+relying on dbt's own migration handling -- is a real architecture choice
+that needs a human decision, not something to guess at. Left entirely
+unconverted.
+
+**17. `TelTools_SapR3_Merge.json` is referenced but does not exist
+anywhere in the repo.** `SYSTEM_GET_SAP_ECC6_TMEA.py`'s `CONFIG_ALIASES`
+dict has a `"merge"` key pointing at this filename; it was never created on
+the Snowflake side either (this would already fail if invoked with
+`config_file="merge"` on Snowflake today), so this is a pre-existing
+Snowflake-side defect, not something introduced by this migration. Noted,
+not fabricated.
