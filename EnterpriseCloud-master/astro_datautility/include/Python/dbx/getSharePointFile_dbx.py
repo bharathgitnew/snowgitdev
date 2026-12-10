@@ -17,7 +17,7 @@ import io
 import pandas as pd
 from datetime import datetime
 from include.Python.dbx.TELTools_dbx import getAzureSecret, putDatabricksDataFrame, readControlTable, load_control_table
-from include.Python.getMSGraphData import getGraphToken, buildGraphURL, requestGraphData
+from include.Python.dbx.getMSGraphData_dbx import getGraphToken, buildGraphURL, requestGraphData
 
 CONFIG_PATH = os.path.join(
     os.path.dirname(os.path.dirname(__file__)),
