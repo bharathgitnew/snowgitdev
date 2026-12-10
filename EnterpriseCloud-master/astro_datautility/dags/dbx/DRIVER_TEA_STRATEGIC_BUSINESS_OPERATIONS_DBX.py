@@ -8,12 +8,13 @@ from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from include.Python.dbx.dbt_run_operator_new_platform_dbx import create_dbt_task_dbx as create_dbt_task, create_dbt_task_test_dbx as create_dbt_task_test
 
 
-# NOTE (Databricks conversion): the dbt-execution path and, if present,
-# TelTools_SQLServer-based extracts are pointed at their dbx counterparts
-# below. Any other extract-script import (getCopyFile/getKanbanize/getSapData/
-# etc.) and any TriggerDagRunOperator target other than DBT_EXECUTION_NEW_PLATFORM/
-# DBT_TEST_NEW_PLATFORM are left pointing at the ORIGINAL Snowflake-side modules/DAGs:
-# they have no dbx port yet. See migration/BLOCKERS.md and migration/MANUAL_REVIEW.md.
+# NOTE (Databricks conversion): the dbt-execution path, any TelTools_SQLServer-
+# based extract, and this file's own extract-script import(s) are pointed at
+# their dbx counterparts (the extract scripts were converted in a later pass
+# -- see migration/BLOCKERS.md). Any TriggerDagRunOperator target other than
+# DBT_EXECUTION_NEW_PLATFORM/DBT_TEST_NEW_PLATFORM or a now-converted SYSTEM_*
+# DAG (e.g. SYSTEM_UPDATE_ATLAN) is left pointing at the ORIGINAL Snowflake-side
+# DAG: it has no dbx port yet.
 
 ASTRO_DEPLOYMENT_NAME=os.environ['ASTRO_DEPLOYMENT_NAME']
 logger = logging.getLogger("airflow.task")
@@ -36,7 +37,7 @@ def DRIVER_TEA_STRATEGIC_BUSINESS_OPERATIONS_DBX(dbt_folder,domainGuid):
 
     TEA_STRATEGIC_BUSINESS_OPERATIONS_EXTRACT_ATLAN = TriggerDagRunOperator(
         task_id='TEA_STRATEGIC_BUSINESS_OPERATIONS_EXTRACT_ATLAN',
-        trigger_dag_id='SYSTEM_GET_ATLAN_DATA',
+        trigger_dag_id='SYSTEM_GET_ATLAN_DATA_DBX',
         conf={"table_name":None, "full_refresh":False},
         wait_for_completion=True
     )

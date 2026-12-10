@@ -6,18 +6,19 @@ from include.Python.dag_failure_alert import on_failure_alert
 import json
 from airflow.operators.python import get_current_context
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
-from include.Python.getMobileIronData import main as MobileIronExtract
-from include.Python.getKnowBe4Data import main as Knowbe4Extract
-from include.Python.getCopyFile import main as PythonCopyFile
+from include.Python.dbx.getMobileIronData_dbx import main as MobileIronExtract
+from include.Python.dbx.getKnowBe4Data_dbx import main as Knowbe4Extract
+from include.Python.dbx.getCopyFile_dbx import main as PythonCopyFile
 from include.Python.dbx.dbt_run_operator_new_platform_dbx import create_dbt_task_dbx as create_dbt_task, create_dbt_task_test_dbx as create_dbt_task_test
 
 
-# NOTE (Databricks conversion): the dbt-execution path and, if present,
-# TelTools_SQLServer-based extracts are pointed at their dbx counterparts
-# below. Any other extract-script import (getCopyFile/getKanbanize/getSapData/
-# etc.) and any TriggerDagRunOperator target other than DBT_EXECUTION_NEW_PLATFORM/
-# DBT_TEST_NEW_PLATFORM are left pointing at the ORIGINAL Snowflake-side modules/DAGs:
-# they have no dbx port yet. See migration/BLOCKERS.md and migration/MANUAL_REVIEW.md.
+# NOTE (Databricks conversion): the dbt-execution path, any TelTools_SQLServer-
+# based extract, and this file's own extract-script import(s) are pointed at
+# their dbx counterparts (the extract scripts were converted in a later pass
+# -- see migration/BLOCKERS.md). Any TriggerDagRunOperator target other than
+# DBT_EXECUTION_NEW_PLATFORM/DBT_TEST_NEW_PLATFORM or a now-converted SYSTEM_*
+# DAG (e.g. SYSTEM_UPDATE_ATLAN) is left pointing at the ORIGINAL Snowflake-side
+# DAG: it has no dbx port yet.
 
 ASTRO_DEPLOYMENT_NAME=os.environ['ASTRO_DEPLOYMENT_NAME']
 logger = logging.getLogger("airflow.task")

@@ -37,7 +37,7 @@ def DRIVER_TEH_EHS_DBX(dbt_folder,domainGuid):
 
     TEH_EHS_EXTRACT = TriggerDagRunOperator(
         task_id='TEH_EHS_EXTRACT',
-        trigger_dag_id='SYSTEM_GET_BOX_FILES',
+        trigger_dag_id='SYSTEM_GET_BOX_FILES_DBX',
         conf={"config_path":"/usr/local/airflow/include/Configuration/TelTools_getBoxFile_FILE.json"},
         wait_for_completion=True
         )

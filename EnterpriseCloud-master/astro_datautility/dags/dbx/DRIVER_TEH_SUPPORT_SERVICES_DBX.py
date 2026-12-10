@@ -37,7 +37,7 @@ def DRIVER_TEH_SUPPORT_SERVICES_DBX():
     
     TEH_SUPPORT_SERVICES_SN = TriggerDagRunOperator(
         task_id='TEH_SUPPORT_SERVICES_SN',
-        trigger_dag_id='SYSTEM_GET_SERVICENOW_DATA',
+        trigger_dag_id='SYSTEM_GET_SERVICENOW_DATA_DBX',
         wait_for_completion=True,
     )
 
