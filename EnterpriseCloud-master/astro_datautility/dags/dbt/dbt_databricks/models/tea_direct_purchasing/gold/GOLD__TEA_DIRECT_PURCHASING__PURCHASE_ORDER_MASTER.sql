@@ -124,9 +124,9 @@ shipping_info as (
     select
         posc.EKPO_PURCHASING_DOCUMENT_NUMBER,
         posc.ITEM_NUMBER_OF_PURCHASING_DOCUMENT_EBELP,
-        array_join(array_distinct(collect_list(nullif(trim(zsdt.Z_SHP_HAWB), ''))), ', ') HAWB,
-        array_join(array_distinct(collect_list(nullif(trim(zsdt.Z_SHP_MAWB), ''))), ', ') MAWB,
-        array_join(array_distinct(collect_list(nullif(trim(zsdt.ZZCCCD), ''))), ', ') SHIP_DATE
+        array_join(collect_set(nullif(trim(zsdt.Z_SHP_HAWB), '')), ', ') HAWB,
+        array_join(collect_set(nullif(trim(zsdt.Z_SHP_MAWB), '')), ', ') MAWB,
+        array_join(collect_set(nullif(trim(zsdt.ZZCCCD), '')), ', ') SHIP_DATE
     from (
         select distinct
             EKPO_PURCHASING_DOCUMENT_NUMBER,
