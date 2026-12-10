@@ -27,7 +27,32 @@ RUN python -m venv dbt_venv \
           --trusted-host pip.astronomer.io \
         && deactivate
 
-USER root        
+# ============================================================
+# dbt execution (Databricks target -- dbt_databricks project)
+# Separate venv from dbt_venv above so the Snowflake dbt_venv (pinned to
+# dbt-core 1.7.1 / dbt-snowflake 1.7.0) is untouched; see
+# astro_datautility/CLAUDE.md.
+# ============================================================
+RUN python -m venv dbt_venv_dbx \
+        && source dbt_venv_dbx/bin/activate \
+        && pip install --no-cache-dir --upgrade dbt-core==1.9.8 \
+          --trusted-host pypi.python.org \
+          --trusted-host pypi.org \
+          --trusted-host files.pythonhosted.org \
+          --trusted-host pip.astronomer.io \
+        && pip install --no-cache-dir --upgrade dbt-databricks==1.9.5 \
+          --trusted-host pypi.python.org \
+          --trusted-host pypi.org \
+          --trusted-host files.pythonhosted.org \
+          --trusted-host pip.astronomer.io \
+        && pip install --no-cache-dir setuptools \
+          --trusted-host pypi.python.org \
+          --trusted-host pypi.org \
+          --trusted-host files.pythonhosted.org \
+          --trusted-host pip.astronomer.io \
+        && deactivate
+
+USER root
 # ============================================================
 # SQL Server ODBC driver
 # ============================================================
