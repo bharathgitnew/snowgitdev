@@ -1,0 +1,135 @@
+/************
+Model file generated from legacy93DbtTemplateUtility.ipynb 
+*************/
+
+
+{{ config(
+    	materialized='incremental',
+    	incremental_strategy='insert_overwrite',
+    	alias='BAANV_TEA_SUPPLIERS',
+    	transient=false
+) }} 
+
+with source_data as (
+	SELECT
+		try_variant_get(JSONFIELD, '$["SUPPLIER_CODE"]', 'STRING') AS `SUPPLIER_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER"]', 'STRING') AS `SUPPLIER`, 
+ 	 	try_variant_get(JSONFIELD, '$["ADDRESS_NAME"]', 'STRING') AS `ADDRESS_NAME`, 
+ 	 	try_variant_get(JSONFIELD, '$["ADDRESS"]', 'STRING') AS `ADDRESS`, 
+ 	 	try_variant_get(JSONFIELD, '$["CITY"]', 'STRING') AS `CITY`, 
+ 	 	try_variant_get(JSONFIELD, '$["STATE_PROVINCE"]', 'STRING') AS `STATE_PROVINCE`, 
+ 	 	try_variant_get(JSONFIELD, '$["POSTAL_CODE"]', 'STRING') AS `POSTAL_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["COUNTRY"]', 'STRING') AS `COUNTRY`, 
+ 	 	try_variant_get(JSONFIELD, '$["TELEPHONE"]', 'STRING') AS `TELEPHONE`, 
+ 	 	try_variant_get(JSONFIELD, '$["FAX"]', 'STRING') AS `FAX`, 
+ 	 	try_variant_get(JSONFIELD, '$["CURRENCY"]', 'STRING') AS `CURRENCY`, 
+ 	 	try_variant_get(JSONFIELD, '$["TERMS_OF_PAYMENT"]', 'STRING') AS `TERMS_OF_PAYMENT`, 
+ 	 	try_variant_get(JSONFIELD, '$["FINANCIAL_SUPPLIER_GROUP"]', 'STRING') AS `FINANCIAL_SUPPLIER_GROUP`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_STATUS"]', 'STRING') AS `SUPPLIER_STATUS`, 
+ 	 	try_variant_get(JSONFIELD, '$["LINE_OF_BUSINESS_CODE"]', 'STRING') AS `LINE_OF_BUSINESS_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["PURCHASE_PRICE_LIST"]', 'STRING') AS `PURCHASE_PRICE_LIST`, 
+ 	 	try_variant_get(JSONFIELD, '$["PRICE_BOOK"]', 'STRING') AS `PRICE_BOOK`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_NAME_1099"]', 'STRING') AS `SUPPLIER_NAME_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_ADDRESS_CODE_1099"]', 'STRING') AS `SUPPLIER_ADDRESS_CODE_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_ADDRESS_1099"]', 'STRING') AS `SUPPLIER_ADDRESS_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_CITY_1099"]', 'STRING') AS `SUPPLIER_CITY_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUPPLIER_POSTAL_CODE_1099"]', 'STRING') AS `SUPPLIER_POSTAL_CODE_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["PAYEE_NAME_CONTROL"]', 'STRING') AS `PAYEE_NAME_CONTROL`, 
+ 	 	try_variant_get(JSONFIELD, '$["FOREIGN_ENTITY"]', 'STRING') AS `FOREIGN_ENTITY`, 
+ 	 	try_variant_get(JSONFIELD, '$["INCOME_TAX_TYPE"]', 'STRING') AS `INCOME_TAX_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["ACCOUNT_NO_1099"]', 'STRING') AS `ACCOUNT_NO_1099`, 
+ 	 	try_variant_get(JSONFIELD, '$["TIN_2ND"]', 'STRING') AS `TIN_2ND`, 
+ 	 	try_variant_get(JSONFIELD, '$["REASON_FOR_PAYMENT"]', 'STRING') AS `REASON_FOR_PAYMENT`, 
+ 	 	try_variant_get(JSONFIELD, '$["BUSINESS_PARTNER_TYPE"]', 'STRING') AS `BUSINESS_PARTNER_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["TAX_NUMBER"]', 'STRING') AS `TAX_NUMBER`, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["VERIFICATION_DATE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS VERIFICATION_DATE, 
+ 	 	try_variant_get(JSONFIELD, '$["COMMODITY_CODE"]', 'STRING') AS `COMMODITY_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["SUB_COMMODITY_CODE"]', 'STRING') AS `SUB_COMMODITY_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["GENERAL_BP_STATUS"]', 'STRING') AS `GENERAL_BP_STATUS`
+	FROM {{ source('LEGACY93','BAANV_TEA_SUPPLIERS') }}
+    WHERE _FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('LEGACY93','BAANV_TEA_SUPPLIERS') }})
+),
+
+transform_data as (
+	SELECT 
+		`SUPPLIER_CODE`, 
+ 	 	`SUPPLIER`, 
+ 	 	`ADDRESS_NAME`, 
+ 	 	`ADDRESS`, 
+ 	 	`CITY`, 
+ 	 	`STATE_PROVINCE`, 
+ 	 	`POSTAL_CODE`, 
+ 	 	`COUNTRY`, 
+ 	 	`TELEPHONE`, 
+ 	 	`FAX`, 
+ 	 	`CURRENCY`, 
+ 	 	`TERMS_OF_PAYMENT`, 
+ 	 	`FINANCIAL_SUPPLIER_GROUP`, 
+ 	 	`SUPPLIER_STATUS`, 
+ 	 	`LINE_OF_BUSINESS_CODE`, 
+ 	 	`PURCHASE_PRICE_LIST`, 
+ 	 	`PRICE_BOOK`, 
+ 	 	`SUPPLIER_NAME_1099`, 
+ 	 	`SUPPLIER_ADDRESS_CODE_1099`, 
+ 	 	`SUPPLIER_ADDRESS_1099`, 
+ 	 	`SUPPLIER_CITY_1099`, 
+ 	 	`SUPPLIER_POSTAL_CODE_1099`, 
+ 	 	`PAYEE_NAME_CONTROL`, 
+ 	 	`FOREIGN_ENTITY`, 
+ 	 	`INCOME_TAX_TYPE`, 
+ 	 	`ACCOUNT_NO_1099`, 
+ 	 	`TIN_2ND`, 
+ 	 	`REASON_FOR_PAYMENT`, 
+ 	 	`BUSINESS_PARTNER_TYPE`, 
+ 	 	`TAX_NUMBER`, 
+ 	 	`VERIFICATION_DATE`, 
+ 	 	`COMMODITY_CODE`, 
+ 	 	`SUB_COMMODITY_CODE`, 
+ 	 	`GENERAL_BP_STATUS`,
+		'{{ invocation_id }}' AS AUDIT_LOG_ID,
+		SHA2('hash_me') AS _ROW_HASH
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+	    AUDIT_LOG_ID,
+		_ROW_HASH,
+		`SUPPLIER_CODE`, 
+		`SUPPLIER`, 
+		`ADDRESS_NAME`, 
+		`ADDRESS`, 
+		`CITY`, 
+		`STATE_PROVINCE`, 
+		`POSTAL_CODE`, 
+		`COUNTRY`, 
+		`TELEPHONE`, 
+		`FAX`, 
+		`CURRENCY`, 
+		`TERMS_OF_PAYMENT`, 
+		`FINANCIAL_SUPPLIER_GROUP`, 
+		`SUPPLIER_STATUS`, 
+		`LINE_OF_BUSINESS_CODE`, 
+		`PURCHASE_PRICE_LIST`, 
+		`PRICE_BOOK`, 
+		`SUPPLIER_NAME_1099`, 
+		`SUPPLIER_ADDRESS_CODE_1099`, 
+		`SUPPLIER_ADDRESS_1099`, 
+		`SUPPLIER_CITY_1099`, 
+		`SUPPLIER_POSTAL_CODE_1099`, 
+		`PAYEE_NAME_CONTROL`, 
+ 	 	CAST(`FOREIGN_ENTITY` AS NUMBER(38,10)) AS `FOREIGN_ENTITY`, 
+		`INCOME_TAX_TYPE`, 
+		`ACCOUNT_NO_1099`, 
+ 	 	CAST(`TIN_2ND` AS NUMBER(38,10)) AS `TIN_2ND`, 
+		`REASON_FOR_PAYMENT`, 
+		`BUSINESS_PARTNER_TYPE`, 
+		`TAX_NUMBER`, 
+ 	 	CAST(`VERIFICATION_DATE` AS TIMESTAMP_LTZ(9)) AS `VERIFICATION_DATE`, 
+		`COMMODITY_CODE`, 
+		`SUB_COMMODITY_CODE`, 
+		`GENERAL_BP_STATUS`
+	FROM transform_data
+)
+
+SELECT * FROM type_data

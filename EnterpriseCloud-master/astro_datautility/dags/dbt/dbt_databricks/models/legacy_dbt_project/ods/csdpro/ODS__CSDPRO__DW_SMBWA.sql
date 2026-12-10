@@ -1,0 +1,118 @@
+{{ config(
+    	materialized='incremental',
+    	incremental_strategy='insert_overwrite',
+    	alias='DW_SMBWA',
+    	transient=false
+) }}
+
+with source_data as (
+SELECT
+        try_variant_get(JSONFIELD, '$["Answer"]', 'STRING') AS `ANSWER`,
+        try_variant_get(JSONFIELD, '$["BU Code"]', 'STRING') AS `BU_CODE`,
+        try_variant_get(JSONFIELD, '$["Comment"]', 'STRING') AS `COMMENT`,
+        try_variant_get(JSONFIELD, '$["Customer"]', 'STRING') AS `CUSTOMER`,
+        try_variant_get(JSONFIELD, '$["Customer ID"]', 'STRING') AS `CUSTOMER_ID`,
+        try_variant_get(JSONFIELD, '$["FAB"]', 'STRING') AS `FAB`,
+        try_variant_get(JSONFIELD, '$["FAB ID"]', 'STRING') AS `FAB_ID`,
+        try_variant_get(JSONFIELD, '$["Good Catch"]', 'STRING') AS `GOOD_CATCH`,
+        try_variant_get(JSONFIELD, '$["Incident Address"]', 'STRING') AS `INCIDENT_ADDRESS`,
+        try_variant_get(JSONFIELD, '$["Incident Classification"]', 'STRING') AS `INCIDENT_CLASSIFICATION`,
+        try_variant_get(JSONFIELD, '$["Incident Report TIMESTAMP"]', 'STRING') AS `INCIDENT_REPORT_DATETIME`,
+        try_variant_get(JSONFIELD, '$["Incident Status"]', 'STRING') AS `INCIDENT_STATUS`,
+        try_variant_get(JSONFIELD, '$["Location Description"]', 'STRING') AS `LOCATION_DESCRIPTION`,
+        try_variant_get(JSONFIELD, '$["Location Type"]', 'STRING') AS `LOCATION_TYPE`,
+        try_variant_get(JSONFIELD, '$["Other Location Type"]', 'STRING') AS `OTHER_LOCATION_TYPE`,
+        try_variant_get(JSONFIELD, '$["Person Classification"]', 'STRING') AS `PERSON_CLASSIFICATION`,
+        try_variant_get(JSONFIELD, '$["Person Function"]', 'STRING') AS `PERSON_FUNCTION`,
+        try_variant_get(JSONFIELD, '$["Person Subsidiary"]', 'STRING') AS `PERSON_SUBSIDIARY`,
+        try_variant_get(JSONFIELD, '$["QMBWW Audited"]', 'STRING') AS `QMBWW_AUDITED`,
+        try_variant_get(JSONFIELD, '$["QMBWW Title"]', 'STRING') AS `QMBWW_TITLE`,
+        try_variant_get(JSONFIELD, '$["Question"]', 'STRING') AS `QUESTION`,
+        try_variant_get(JSONFIELD, '$["Question Number"]', 'STRING') AS `QUESTION_NUMBER`,
+        try_variant_get(JSONFIELD, '$["Regional Office"]', 'STRING') AS `REGIONAL_OFFICE`,
+        try_variant_get(JSONFIELD, '$["Report Number"]', 'STRING') AS `REPORT_NUMBER`,
+        try_variant_get(JSONFIELD, '$["Submitter"]', 'STRING') AS `SUBMITTER`,
+        try_variant_get(JSONFIELD, '$["Submitter Email"]', 'STRING') AS `SUBMITTER_EMAIL`,
+        try_variant_get(JSONFIELD, '$["Submitter EmployeeID"]', 'STRING') AS `SUBMITTER_EMPLOYEEID`,
+        try_variant_get(JSONFIELD, '$["Supervisor EmailAddress"]', 'STRING') AS `SUPERVISOR_EMAILADDRESS`,
+        try_variant_get(JSONFIELD, '$["Supervisor Name"]', 'STRING') AS `SUPERVISOR_NAME`,
+        try_variant_get(JSONFIELD, '$["TEL Subsidiary"]', 'STRING') AS `TEL_SUBSIDIARY`
+	FROM {{ source('CSDPRO','DW_SMBWA') }}
+	WHERE _FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('CSDPRO','DW_SMBWA') }})
+),
+
+transform_data as (
+SELECT
+        '{{ invocation_id }}' AS _AUDIT_LOG_ID,
+        SHA2('hash_me') AS _ROW_HASH,
+        `ANSWER`,
+        `BU_CODE`,
+        `COMMENT`,
+        `CUSTOMER`,
+        `CUSTOMER_ID`,
+        `FAB`,
+        `FAB_ID`,
+        `GOOD_CATCH`,
+        `INCIDENT_ADDRESS`,
+        `INCIDENT_CLASSIFICATION`,
+        `INCIDENT_REPORT_DATETIME`,
+        `INCIDENT_STATUS`,
+        `LOCATION_DESCRIPTION`,
+        `LOCATION_TYPE`,
+        `OTHER_LOCATION_TYPE`,
+        `PERSON_CLASSIFICATION`,
+        `PERSON_FUNCTION`,
+        `PERSON_SUBSIDIARY`,
+        `QMBWW_AUDITED`,
+        `QMBWW_TITLE`,
+        `QUESTION`,
+        `QUESTION_NUMBER`,
+        `REGIONAL_OFFICE`,
+        `REPORT_NUMBER`,
+        `SUBMITTER`,
+        `SUBMITTER_EMAIL`,
+        `SUBMITTER_EMPLOYEEID`,
+        `SUPERVISOR_EMAILADDRESS`,
+        `SUPERVISOR_NAME`,
+        `TEL_SUBSIDIARY`
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+        CAST(_AUDIT_LOG_ID AS VARCHAR(128)) AS _AUDIT_LOG_ID,
+        CAST(_ROW_HASH AS VARCHAR(128)) AS _ROW_HASH,
+        ANSWER,
+        BU_CODE,
+        COMMENT,
+        CUSTOMER,
+        CUSTOMER_ID,
+        FAB,
+        FAB_ID,
+        GOOD_CATCH,
+        INCIDENT_ADDRESS,
+        INCIDENT_CLASSIFICATION,
+        CAST(INCIDENT_REPORT_DATETIME AS DATE) AS INCIDENT_REPORT_DATETIME,
+        INCIDENT_STATUS,
+        LOCATION_DESCRIPTION,
+        LOCATION_TYPE,
+        OTHER_LOCATION_TYPE,
+        PERSON_CLASSIFICATION,
+        PERSON_FUNCTION,
+        PERSON_SUBSIDIARY,
+        QMBWW_AUDITED,
+        QMBWW_TITLE,
+        QUESTION,
+        QUESTION_NUMBER,
+        REGIONAL_OFFICE,
+        REPORT_NUMBER,
+        SUBMITTER,
+        SUBMITTER_EMAIL,
+        SUBMITTER_EMPLOYEEID,
+        SUPERVISOR_EMAILADDRESS,
+        SUPERVISOR_NAME,
+        TEL_SUBSIDIARY
+	FROM transform_data
+)
+
+SELECT * FROM type_data

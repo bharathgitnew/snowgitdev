@@ -1,0 +1,146 @@
+/************
+	Model file generated from gmxDbtTemplateUtility.ipynb 
+	*************/
+
+	
+	{{ config(
+    	  materialized='incremental',
+    	  incremental_strategy='merge',
+    	  alias='SAP_COM_EV_CSKS',
+    	  unique_key = ['KOKRS',
+    'KOSTL',
+    'DATBI'],
+    	  transient=false	,
+		  enabled=false
+) }} 
+
+	with source_data as (
+	SELECT
+		try_variant_get(JSONFIELD, '$["KOKRS"]', 'STRING') AS `KOKRS`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOSTL"]', 'STRING') AS `KOSTL`, 
+ 	 	try_variant_get(JSONFIELD, '$["DATBI"]', 'STRING') AS `DATBI`, 
+ 	 	try_variant_get(JSONFIELD, '$["DATAB"]', 'STRING') AS `DATAB`, 
+ 	 	try_variant_get(JSONFIELD, '$["BKZKP"]', 'STRING') AS `BKZKP`, 
+ 	 	try_variant_get(JSONFIELD, '$["PKZKP"]', 'STRING') AS `PKZKP`, 
+ 	 	try_variant_get(JSONFIELD, '$["BUKRS"]', 'STRING') AS `BUKRS`, 
+ 	 	try_variant_get(JSONFIELD, '$["GSBER"]', 'STRING') AS `GSBER`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOSAR"]', 'STRING') AS `KOSAR`, 
+ 	 	try_variant_get(JSONFIELD, '$["VERAK"]', 'STRING') AS `VERAK`, 
+ 	 	try_variant_get(JSONFIELD, '$["WAERS"]', 'STRING') AS `WAERS`, 
+ 	 	try_variant_get(JSONFIELD, '$["PRCTR"]', 'STRING') AS `PRCTR`, 
+ 	 	try_variant_get(JSONFIELD, '$["WERKS"]', 'STRING') AS `WERKS`, 
+ 	 	try_variant_get(JSONFIELD, '$["LOGSYSTEM"]', 'STRING') AS `LOGSYSTEM`, 
+ 	 	try_variant_get(JSONFIELD, '$["ERSDA"]', 'STRING') AS `ERSDA`, 
+ 	 	try_variant_get(JSONFIELD, '$["USNAM"]', 'STRING') AS `USNAM`, 
+ 	 	try_variant_get(JSONFIELD, '$["ABTEI"]', 'STRING') AS `ABTEI`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOSZSCHL"]', 'STRING') AS `KOSZSCHL`, 
+ 	 	try_variant_get(JSONFIELD, '$["LAND1"]', 'STRING') AS `LAND1`, 
+ 	 	try_variant_get(JSONFIELD, '$["KHINR"]', 'STRING') AS `KHINR`, 
+ 	 	try_variant_get(JSONFIELD, '$["CCKEY"]', 'STRING') AS `CCKEY`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOMPL"]', 'STRING') AS `KOMPL`, 
+ 	 	try_variant_get(JSONFIELD, '$["STAKZ"]', 'STRING') AS `STAKZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["OBJNR"]', 'STRING') AS `OBJNR`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZCCSRGKY"]', 'STRING') AS `ZCCSRGKY`, 
+ 	 	try_variant_get(JSONFIELD, '$["BKZKS"]', 'STRING') AS `BKZKS`, 
+ 	 	try_variant_get(JSONFIELD, '$["PKZKS"]', 'STRING') AS `PKZKS`, 
+ 	 	try_variant_get(JSONFIELD, '$["BKZER"]', 'STRING') AS `BKZER`, 
+ 	 	try_variant_get(JSONFIELD, '$["PKZER"]', 'STRING') AS `PKZER`, 
+ 	 	try_variant_get(JSONFIELD, '$["BKZOB"]', 'STRING') AS `BKZOB`, 
+ 	 	try_variant_get(JSONFIELD, '$["DELFLAG"]', 'STRING') AS `DELFLAG`, 
+ 	 	try_variant_get(JSONFIELD, '$["CDCHANGENR"]', 'STRING') AS `CDCHANGENR`, 
+ 	 	try_variant_get(JSONFIELD, '$["PSL_INSDATE"]', 'STRING') AS `PSL_INSDATE`, 
+ 	 	try_variant_get(JSONFIELD, '$["PSL_UPDDATE"]', 'STRING') AS `PSL_UPDDATE`,
+		_FILEDATE,
+		_FILENAME
+	from {{ source('SAPH','SAP_COM_EV_CSKS') }}
+	{% if is_incremental() %}WHERE  _FILENAME > IFNULL((SELECT MAX(_FILENAME) FROM {{ this }}),'1970-01-01'){% endif %}
+        QUALIFY (ROW_NUMBER() OVER (PARTITION BY try_variant_get(JSONFIELD, '$["KOKRS"]', 'STRING'),try_variant_get(JSONFIELD, '$["KOSTL"]', 'STRING'),try_variant_get(JSONFIELD, '$["DATBI"]', 'STRING')  ORDER BY _FILEDATE DESC)) = 1
+	),
+	
+	transform_data as (
+	SELECT 
+		`KOKRS`, 
+ 	 	`KOSTL`, 
+ 	 	`DATBI`, 
+ 	 	`DATAB`, 
+ 	 	`BKZKP`, 
+ 	 	`PKZKP`, 
+ 	 	`BUKRS`, 
+ 	 	`GSBER`, 
+ 	 	`KOSAR`, 
+ 	 	`VERAK`, 
+ 	 	`WAERS`, 
+ 	 	`PRCTR`, 
+ 	 	`WERKS`, 
+ 	 	`LOGSYSTEM`, 
+ 	 	`ERSDA`, 
+ 	 	`USNAM`, 
+ 	 	`ABTEI`, 
+ 	 	`KOSZSCHL`, 
+ 	 	`LAND1`, 
+ 	 	`KHINR`, 
+ 	 	`CCKEY`, 
+ 	 	`KOMPL`, 
+ 	 	`STAKZ`, 
+ 	 	`OBJNR`, 
+ 	 	`ZCCSRGKY`, 
+ 	 	`BKZKS`, 
+ 	 	`PKZKS`, 
+ 	 	`BKZER`, 
+ 	 	`PKZER`, 
+ 	 	`BKZOB`, 
+ 	 	`DELFLAG`, 
+ 	 	`CDCHANGENR`, 
+ 	 	`PSL_INSDATE`, 
+ 	 	`PSL_UPDDATE`,
+		_FILEDATE,
+		_FILENAME,
+		'{{ invocation_id }}' AS AUDIT_LOG_ID,
+        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+	from source_data
+	),
+	
+	type_data as (
+	SELECT
+		CAST(`KOKRS` AS NVARCHAR) AS `KOKRS`, 
+ 	 	CAST(`KOSTL` AS NVARCHAR) AS `KOSTL`, 
+ 	 	CAST(`DATBI` AS TIMESTAMP) AS `DATBI`, 
+ 	 	CAST(`DATAB` AS TIMESTAMP) AS `DATAB`, 
+ 	 	CAST(`BKZKP` AS NVARCHAR) AS `BKZKP`, 
+ 	 	CAST(`PKZKP` AS NVARCHAR) AS `PKZKP`, 
+ 	 	CAST(`BUKRS` AS NVARCHAR) AS `BUKRS`, 
+ 	 	CAST(`GSBER` AS NVARCHAR) AS `GSBER`, 
+ 	 	CAST(`KOSAR` AS NVARCHAR) AS `KOSAR`, 
+ 	 	CAST(`VERAK` AS NVARCHAR) AS `VERAK`, 
+ 	 	CAST(`WAERS` AS NVARCHAR) AS `WAERS`, 
+ 	 	CAST(`PRCTR` AS NVARCHAR) AS `PRCTR`, 
+ 	 	CAST(`WERKS` AS NVARCHAR) AS `WERKS`, 
+ 	 	CAST(`LOGSYSTEM` AS NVARCHAR) AS `LOGSYSTEM`, 
+ 	 	CAST(`ERSDA` AS TIMESTAMP) AS `ERSDA`, 
+ 	 	CAST(`USNAM` AS NVARCHAR) AS `USNAM`, 
+ 	 	CAST(`ABTEI` AS NVARCHAR) AS `ABTEI`, 
+ 	 	CAST(`KOSZSCHL` AS NVARCHAR) AS `KOSZSCHL`, 
+ 	 	CAST(`LAND1` AS NVARCHAR) AS `LAND1`, 
+ 	 	CAST(`KHINR` AS NVARCHAR) AS `KHINR`, 
+ 	 	CAST(`CCKEY` AS NVARCHAR) AS `CCKEY`, 
+ 	 	CAST(`KOMPL` AS NVARCHAR) AS `KOMPL`, 
+ 	 	CAST(`STAKZ` AS NVARCHAR) AS `STAKZ`, 
+ 	 	CAST(`OBJNR` AS NVARCHAR) AS `OBJNR`, 
+ 	 	CAST(`ZCCSRGKY` AS NVARCHAR) AS `ZCCSRGKY`, 
+ 	 	CAST(`BKZKS` AS NVARCHAR) AS `BKZKS`, 
+ 	 	CAST(`PKZKS` AS NVARCHAR) AS `PKZKS`, 
+ 	 	CAST(`BKZER` AS NVARCHAR) AS `BKZER`, 
+ 	 	CAST(`PKZER` AS NVARCHAR) AS `PKZER`, 
+ 	 	CAST(`BKZOB` AS NVARCHAR) AS `BKZOB`, 
+ 	 	CAST(`DELFLAG` AS BOOLEAN) AS `DELFLAG`, 
+ 	 	CAST(`CDCHANGENR` AS NVARCHAR) AS `CDCHANGENR`, 
+ 	 	CAST(`PSL_INSDATE` AS TIMESTAMP) AS `PSL_INSDATE`, 
+ 	 	CAST(`PSL_UPDDATE` AS TIMESTAMP) AS `PSL_UPDDATE`,
+		cast(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		cast(_FILENAME as varchar(128)) as _FILENAME,
+        cast(AUDIT_LOG_ID as varchar(128)) as AUDIT_LOG_ID,
+        cast(_ROW_HASH as varchar(128)) as _ROW_HASH
+	from transform_data
+	)
+
+	select * from type_data

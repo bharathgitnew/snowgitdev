@@ -1,0 +1,10 @@
+version: 2
+sources:
+- name: RTISS
+  description: Landing Zone - RTISS Schema
+  database: '{{ env_var(''DATABRICKS_LZ_CATALOG'') }}'
+  schema: RTISS
+  tables:
+  - name: TPS
+    identifier: TPS
+    description: Landing table for TPS.

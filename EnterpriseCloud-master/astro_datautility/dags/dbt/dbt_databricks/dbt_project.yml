@@ -318,6 +318,499 @@ models:
       bronze:
         +schema: bronze_ttca_quality
 
+    legacy_dbt_project:
+      common:
+        +materialized: table
+        activedirectory:
+          +schema: common_activedirectory
+          +tags: activedirectory
+        ariba:
+          +schema: common_ariba
+          +tags: ariba
+        azure_devops:
+          +schema: common_azure_devops
+          +tags: azure_devops
+        baan:
+          +schema: common_baan
+          +tags: baan
+        baan_tee:
+          +schema: common_baan_tee
+          +tags: baan_tee
+        carma:
+          +schema: common_carma
+          +tags: carma
+        crm:
+          +schema: common_crm
+          +tags: crm
+        csdpro:
+          +schema: common_csdpro
+          +tags: csdpro
+        de_sales_operations:
+          +schema: common_de_sales_operations
+        de_sap_master_data:
+          +schema: common_de_sap_master_data
+          +tags: de_sap_master_data
+        de_tel_reporting:
+          +schema: common_de_tel_reporting
+        de_threepl:
+          +schema: common_de_threepl
+        de_wisdom:
+          +schema: common_de_wisdom
+        de_wisdom_gmx:
+          +schema: common_de_wisdom_gmx
+          +tags: de_wisdom_gmx
+        gem:
+          +schema: common_gem
+          +tags: gem
+        kronos:
+          +schema: common_kronos
+          +tags: kronos
+        kronos_gmx:
+          +schema: common_kronos_gmx
+          +tags: kronos_gmx
+        legacy93:
+          +schema: common_legacy93
+          +tags: legacy93
+        mdm:
+          +schema: common_mdm
+          +tags: mdm
+        monday:
+          +schema: common_monday
+          +tags: monday
+        myskills:
+          +schema: common_myskills
+          +tags: myskills
+        now:
+          +schema: common_now
+          +tags: now
+        now_gmx:
+          +schema: common_now_gmx
+          +tags: now_gmx
+        opt:
+          +schema: common_opt
+          +tags: opt
+        outsystems:
+          +schema: common_outsystems
+          +tags: outsystems
+        prefect:
+          +schema: common_prefect
+          +tags: prefect
+        prophet:
+          +schema: common_prophet
+          +tags: prophet
+        qvics:
+          +schema: common_qvics
+          +tags: qvics
+        qvics_c_tmea:
+          +schema: common_qvics_c_tmea
+          +tags: qvics
+        reports:
+          +schema: common_reports
+        reports_fin01:
+          +schema: common_reports_fin01
+          +tags: reports_fin01
+        reports_gmx:
+          +schema: common_reports_gmx
+          +tags: reports_gmx
+        rosetta:
+          +schema: common_rosetta
+          +tags: rosetta
+        rtiss:
+          +schema: common_rtiss
+          +tags: rtiss
+        saph:
+          +schema: common_saph
+          +tags: sapapi
+        saph_gmx:
+          +schema: common_saph_gmx
+          +tags: saph_gmx
+        saph_new_acdoca:
+          +schema: common_saph_new_acdoca
+          +tags: saph_new_acdoca
+        sapo:
+          +schema: common_sapo
+          +tags: sapo
+        shared_datasets:
+          +schema: common_shared_datasets
+          +tags: shared_datasets
+        shared_datasets_gmx:
+          +schema: common_shared_datasets_gmx
+          +tags: shared_datasets_gmx
+        sharepoint:
+          +schema: common_sharepoint
+          +tags: sharepoint
+        supplier:
+          +schema: common_supplier
+          +tags: supplier
+        teacommon:
+          +schema: common_teacommon
+          +tags: teacommon
+        telcustomer:
+          +schema: common_telcustomer
+          +tags: telcustomer
+        telqs:
+          +schema: common_telqs
+          +tags: telqs
+        threepl:
+          +schema: common_threepl
+          +tags: threepl
+        tirs:
+          +schema: common_tirs
+          +tags: tirs
+        tmea_azure_devops:
+          +schema: common_tmea_azure_devops
+          +tags: tmea_azure_devops
+        wisdom:
+          +schema: common_wisdom
+          +tags: wisdom
+        workday:
+          +schema: common_workday
+          +tags: workday
+      ods:
+        +materialized: table
+        activedirectory:
+          +schema: ods_activedirectory
+          +tags: activedirectory
+        ariba:
+          +schema: ods_ariba
+          +tags: ariba
+        azure_devops:
+          +schema: ods_azure_devops
+          +tags: azure_devops
+        baan:
+          +schema: ods_baan
+          +tags: baan
+        baan_tee:
+          +schema: ods_baan_tee
+          +tags: baan_tee
+        carma:
+          +schema: ods_carma
+          +tags: carma
+        crm_file:
+          +schema: ods_crm_file
+          +tags: crm_file
+        csdpro:
+          +schema: ods_csdpro
+          +tags: csdpro
+        file:
+          +schema: ods_file
+          +tags: file
+        gem:
+          +schema: ods_gem
+          +tags: gem
+        knowbe4:
+          +schema: ods_knowbe4
+          +tags: knowbe4
+        kronos:
+          +schema: ods_kronos
+          +tags: kronos
+        lansweeper:
+          +schema: ods_lansweeper
+          +tags: lansweeper
+        legacy93:
+          +schema: ods_legacy93
+          +tags: legacy93
+        legacyprod1:
+          +schema: ods_legacyprod1
+          +tags: legacyprod1
+        mdm:
+          +schema: ods_mdm
+          +tags: mdm
+        monday:
+          +schema: ods_monday
+          +tags: monday
+        msdynamics:
+          +schema: ods_msdynamics
+          +tags: msdynamics
+        myskills:
+          +schema: ods_myskills
+          +tags: myskills
+        now:
+          +schema: ods_now
+          +tags: now
+        now_uat:
+          +schema: ods_now_uat
+          +tags: now_uat
+        opt:
+          +schema: ods_opt
+          +tags: opt
+        outsystems:
+          +schema: ods_outsystems
+          +tags: outsystems
+        powerbi:
+          +schema: ods_powerbi
+          +tags: powerbi
+        prefect:
+          +schema: ods_prefect
+          +tags: prefect
+        prophet:
+          +schema: ods_prophet
+          +tags: prophet
+        qvics:
+          +schema: ods_qvics
+          +tags: qvics
+        qvics_c_tmea:
+          +schema: ods_qvics_c_tmea
+          +tags: qvics
+        redgate:
+          +schema: ods_redgate
+          +tags: redgate
+        rosetta:
+          +schema: ods_rosetta
+          +tags: rosetta
+        rtiss:
+          +schema: ods_rtiss
+          +tags: rtiss
+        sapapi:
+          +schema: ods_sapapi
+          +tags: sapapi
+        sapapi_gmx:
+          +schema: ods_sapapi_gmx
+          +tags: sapapi_gmx
+        saph:
+          +schema: ods_saph
+          +tags: gmx
+        sapo:
+          +schema: ods_sapo
+          +tags: sapo
+        sharepoint:
+          +schema: ods_sharepoint
+          +tags: sharepoint
+        supplier:
+          +schema: ods_supplier
+          +tags: supplier
+        tea93fst_department:
+          +schema: ods_tea93fst_department
+          +tags: tea93fst_department
+        tea93tel_reporting:
+          +schema: ods_tea93tel_reporting
+          +tags: tea93tel_reporting
+        teacommon:
+          +schema: ods_teacommon
+          +tags: teacommon
+        telcustomer:
+          +schema: ods_telcustomer
+          +tags: telcustomer
+        telqs:
+          +schema: ods_telqs
+          +tags: telqs
+        telusdwprod1:
+          +schema: ods_telusdwprod1
+          +tags: telusdwprod1
+        threepl:
+          +schema: ods_threepl
+          +tags: threepl
+        tirs:
+          +schema: ods_tirs
+          +tags: tirs
+        tmea_azure_devops:
+          +schema: ods_tmea_azure_devops
+          +tags: tmea_azure_devops
+        wisdom:
+          +schema: ods_wisdom
+          +tags: wisdom
+        workday:
+          +schema: ods_workday
+          +tags: workday
+      pub:
+        +materialized: view
+        common_activedirectory:
+          +schema: pub_common_activedirectory
+          +tags: activedirectory
+        common_baan:
+          +schema: pub_common_baan
+          +tags: baan
+        common_baan_tee:
+          +schema: pub_common_baan_tee
+          +tags: baan_tee
+        common_carma:
+          +schema: pub_common_carma
+          +tags: carma
+        common_crm:
+          +schema: pub_common_crm
+          +tags: crm
+        common_csdpro:
+          +schema: pub_common_csdpro
+          +tags: csdpro
+        common_kronos:
+          +schema: pub_common_kronos
+          +tags: kronos
+        common_legacy93:
+          +schema: pub_common_legacy93
+          +tags: legacy93
+        common_mdm:
+          +schema: pub_common_mdm
+          +tags: mdm
+        common_monday:
+          +schema: pub_common_monday
+          +tags: monday
+        common_myskills:
+          +schema: pub_common_myskills
+          +tags: myskills
+        common_now:
+          +schema: pub_common_now
+          +tags: now
+        common_opt:
+          +schema: pub_common_opt
+          +tags: opt
+        common_prefect:
+          +schema: pub_common_prefect
+          +tags: prefect
+        common_prophet:
+          +schema: pub_common_prophet
+          +tags: prophet
+        common_rosetta:
+          +schema: pub_common_rosetta
+          +tags: rosetta
+        common_saph:
+          +schema: pub_common_saph
+          +tags: sapapi
+        common_sapo:
+          +schema: pub_common_sapo
+          +tags: sapo
+        common_sharepoint:
+          +schema: pub_common_sharepoint
+          +tags: sharepoint
+        common_supplier:
+          +schema: pub_common_supplier
+          +tags: supplier
+        common_system:
+          +schema: pub_common_system
+          +tags: system
+        common_teacommon:
+          +schema: pub_common_teacommon
+          +tags: teacommon
+        common_telcustomer:
+          +schema: pub_common_telcustomer
+          +tags: telcustomer
+        common_threepl:
+          +schema: pub_common_threepl
+          +tags: threepl
+        common_wisdom:
+          +schema: pub_common_wisdom
+          +tags: wisdom
+        common_workday:
+          +schema: pub_common_workday
+          +tags: workday
+        de_finance:
+          +schema: pub_de_finance
+        de_finance_fin01:
+          +schema: pub_de_finance_fin01
+          +tags: de_finance_fin01
+        de_finance_gmx:
+          +schema: pub_de_finance_gmx
+          +tags: de_finance_gmx
+        de_marketing:
+          +schema: pub_de_marketing
+        de_operations:
+          +schema: pub_de_operations
+        de_sap_master_data:
+          +schema: pub_de_sap_master_data
+        de_sap_revenue_cogs:
+          +schema: pub_de_sap_revenue_cogs
+        ods_activedirectory:
+          +schema: pub_ods_activedirectory
+          +tags: activedirectory
+        ods_ariba:
+          +schema: pub_ods_ariba
+          +tags: ariba
+        ods_baan:
+          +schema: pub_ods_baan
+          +tags: baan
+        ods_baan_tee:
+          +schema: pub_ods_baan_tee
+          +tags: baan_tee
+        ods_carma:
+          +schema: pub_ods_carma
+          +tags: carma
+        ods_crm:
+          +schema: pub_ods_crm
+          +tags: crm
+        ods_csdpro:
+          +schema: pub_ods_csdpro
+          +tags: csdpro
+        ods_file:
+          +schema: pub_ods_file
+          +tags: file
+        ods_gem:
+          +schema: pub_ods_gem
+          +tags: gem
+        ods_knowbe4:
+          +schema: pub_ods_knowbe4
+          +tags: knowbe4
+        ods_kronos:
+          +schema: pub_ods_kronos
+          +tags: kronos
+        ods_lansweeper:
+          +schema: pub_ods_lansweeper
+          +tags: lansweeper
+        ods_legacy93:
+          +schema: pub_ods_legacy93
+          +tags: legacy93
+        ods_legacyprod1:
+          +schema: pub_ods_legacyprod1
+          +tags: legacyprod1
+        ods_mdm:
+          +schema: pub_ods_mdm
+          +tags: mdm
+        ods_monday:
+          +schema: pub_ods_monday
+          +tags: monday
+        ods_msdynamics:
+          +schema: pub_ods_msdynamics
+          +tags: msdynamics
+        ods_myskills:
+          +schema: pub_ods_myskills
+          +tags: myskills
+        ods_now:
+          +schema: pub_ods_now
+          +tags: now
+        ods_prefect:
+          +schema: pub_ods_prefect
+          +tags: prefect
+        ods_prophet:
+          +schema: pub_ods_prophet
+          +tags: prophet
+        ods_redgate:
+          +schema: pub_ods_redgate
+          +tags: redgate
+        ods_sapapi:
+          +schema: pub_ods_sapapi
+          +tags: sapapi
+        ods_saph:
+          +schema: pub_ods_saph
+          +tags: gmx
+        ods_sapo:
+          +schema: pub_ods_sapo
+          +tags: sapo
+        ods_sharepoint:
+          +schema: pub_ods_sharepoint
+          +tags: sharepoint
+        ods_tea93fst_department:
+          +schema: pub_ods_tea93fst_department
+          +tags: tea93fst_department
+        ods_tea93tel_reporting:
+          +schema: pub_ods_tea93tel_reporting
+          +tags: tea93tel_reporting
+        ods_teacommon:
+          +schema: pub_ods_teacommon
+          +tags: teacommon
+        ods_telcustomer:
+          +schema: pub_ods_telcustomer
+          +tags: telcustomer
+        ods_telusdwprod1:
+          +schema: pub_ods_telusdwprod1
+          +tags: telusdwprod1
+        ods_threepl:
+          +schema: pub_ods_threepl
+          +tags: threepl
+        ods_wisdom:
+          +schema: pub_ods_wisdom
+          +tags: wisdom
+        ods_workday:
+          +schema: pub_ods_workday
+          +tags: workday
+
 # flags:
 #   require_generic_test_arguments_property: false
 
@@ -338,3 +831,7 @@ vars:
     FLOAT: .999999999999999
     ARRAY: "array('NULLFIELDVALUE')"
     BINARY: unhex(hex('NULLFIELDVALUE'))
+
+  # Ported from dbt_project's own vars: dbt_project: kanban_num_sprints: 3
+  # (project-scoped there; there's only one project here, so it's flat).
+  kanban_num_sprints: 3

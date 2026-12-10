@@ -1,0 +1,132 @@
+/************
+Model file generated from legacy93DbtTemplateUtility.ipynb 
+*************/
+
+
+{{ config(
+    	materialized='incremental',
+    	incremental_strategy='insert_overwrite',
+    	alias='BAANV_TEA_CONTRACTS',
+    	transient=false
+) }} 
+
+with source_data as (
+	SELECT
+		try_variant_get(JSONFIELD, '$["CONTRACT_NO"]', 'STRING') AS `CONTRACT_NO`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONTRACT_DESCRIPTION"]', 'STRING') AS `CONTRACT_DESCRIPTION`, 
+ 	 	try_variant_get(JSONFIELD, '$["SEARCH_ARGUMENT"]', 'STRING') AS `SEARCH_ARGUMENT`, 
+ 	 	try_variant_get(JSONFIELD, '$["INVOICETO_BPID"]', 'STRING') AS `INVOICETO_BPID`, 
+ 	 	try_variant_get(JSONFIELD, '$["INVOICETO_BP"]', 'STRING') AS `INVOICETO_BP`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONFIGURATION"]', 'STRING') AS `CONFIGURATION`, 
+ 	 	try_variant_get(JSONFIELD, '$["CUSTOMER_PO_NO"]', 'STRING') AS `CUSTOMER_PO_NO`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONTRACT_STATUS"]', 'STRING') AS `CONTRACT_STATUS`, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["EFFECTIVE_DATE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS EFFECTIVE_DATE, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["EXPIRATION_DATE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS EXPIRATION_DATE, 
+ 	 	try_variant_get(JSONFIELD, '$["SERVICE_TYPE"]', 'STRING') AS `SERVICE_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["COST_TYPE"]', 'STRING') AS `COST_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONTRACT_AMT"]', 'STRING') AS `CONTRACT_AMT`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONTRACT_TYPE"]', 'STRING') AS `CONTRACT_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["CONTRACT_TYPE_DESCRIPTION"]', 'STRING') AS `CONTRACT_TYPE_DESCRIPTION`, 
+ 	 	try_variant_get(JSONFIELD, '$["RENEWAL_TYPE"]', 'STRING') AS `RENEWAL_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["CURRENCY"]', 'STRING') AS `CURRENCY`, 
+ 	 	try_variant_get(JSONFIELD, '$["SALES_PRICE_LIST"]', 'STRING') AS `SALES_PRICE_LIST`, 
+ 	 	try_variant_get(JSONFIELD, '$["TERMS_OF_PAYMENT"]', 'STRING') AS `TERMS_OF_PAYMENT`, 
+ 	 	try_variant_get(JSONFIELD, '$["LATE_PAYMENT_SURCHARGE"]', 'STRING') AS `LATE_PAYMENT_SURCHARGE`, 
+ 	 	try_variant_get(JSONFIELD, '$["TAX_CODE"]', 'STRING') AS `TAX_CODE`, 
+ 	 	try_variant_get(JSONFIELD, '$["REFERENCE_B"]', 'STRING') AS `REFERENCE_B`, 
+ 	 	try_variant_get(JSONFIELD, '$["COVERED_TIME"]', 'STRING') AS `COVERED_TIME`, 
+ 	 	try_variant_get(JSONFIELD, '$["TERM_ID"]', 'STRING') AS `TERM_ID`, 
+ 	 	try_variant_get(JSONFIELD, '$["TERM_ID_TYPE"]', 'STRING') AS `TERM_ID_TYPE`, 
+ 	 	try_variant_get(JSONFIELD, '$["COST_COV_METHOD"]', 'STRING') AS `COST_COV_METHOD`, 
+ 	 	try_variant_get(JSONFIELD, '$["COST_COV_CEILING"]', 'STRING') AS `COST_COV_CEILING`, 
+ 	 	try_variant_get(JSONFIELD, '$["COST_COV_DISC_PCT"]', 'STRING') AS `COST_COV_DISC_PCT`, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["CHANGE_EFFECTIVE_DATE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS CHANGE_EFFECTIVE_DATE, 
+ 	 	try_variant_get(JSONFIELD, '$["SALES_REP"]', 'STRING') AS `SALES_REP`, 
+ 	 	try_variant_get(JSONFIELD, '$["SERVICE_CENTER"]', 'STRING') AS `SERVICE_CENTER`, 
+ 	 	try_variant_get(JSONFIELD, '$["BACKFILL"]', 'STRING') AS `BACKFILL`, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["CANCELLED_DATE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS CANCELLED_DATE
+	FROM {{ source('LEGACY93','BAANV_TEA_CONTRACTS') }}
+    WHERE _FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('LEGACY93','BAANV_TEA_CONTRACTS') }})
+),
+
+transform_data as (
+	SELECT 
+		`CONTRACT_NO`, 
+ 	 	`CONTRACT_DESCRIPTION`, 
+ 	 	`SEARCH_ARGUMENT`, 
+ 	 	`INVOICETO_BPID`, 
+ 	 	`INVOICETO_BP`, 
+ 	 	`CONFIGURATION`, 
+ 	 	`CUSTOMER_PO_NO`, 
+ 	 	`CONTRACT_STATUS`, 
+ 	 	`EFFECTIVE_DATE`, 
+ 	 	`EXPIRATION_DATE`, 
+ 	 	`SERVICE_TYPE`, 
+ 	 	`COST_TYPE`, 
+ 	 	`CONTRACT_AMT`, 
+ 	 	`CONTRACT_TYPE`, 
+ 	 	`CONTRACT_TYPE_DESCRIPTION`, 
+ 	 	`RENEWAL_TYPE`, 
+ 	 	`CURRENCY`, 
+ 	 	`SALES_PRICE_LIST`, 
+ 	 	`TERMS_OF_PAYMENT`, 
+ 	 	`LATE_PAYMENT_SURCHARGE`, 
+ 	 	`TAX_CODE`, 
+ 	 	`REFERENCE_B`, 
+ 	 	`COVERED_TIME`, 
+ 	 	`TERM_ID`, 
+ 	 	`TERM_ID_TYPE`, 
+ 	 	`COST_COV_METHOD`, 
+ 	 	`COST_COV_CEILING`, 
+ 	 	`COST_COV_DISC_PCT`, 
+ 	 	`CHANGE_EFFECTIVE_DATE`, 
+ 	 	`SALES_REP`, 
+ 	 	`SERVICE_CENTER`, 
+ 	 	`BACKFILL`, 
+ 	 	`CANCELLED_DATE`,
+		'{{ invocation_id }}' AS AUDIT_LOG_ID,
+		SHA2('hash_me') AS _ROW_HASH
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+		AUDIT_LOG_ID,
+		_ROW_HASH,
+		`CONTRACT_NO`, 
+		`CONTRACT_DESCRIPTION`, 
+		`SEARCH_ARGUMENT`, 
+		`INVOICETO_BPID`, 
+		`INVOICETO_BP`, 
+		`CONFIGURATION`, 
+		`CUSTOMER_PO_NO`, 
+		`CONTRACT_STATUS`, 
+ 	 	CAST(`EFFECTIVE_DATE` AS TIMESTAMP_LTZ(9)) AS `EFFECTIVE_DATE`, 
+ 	 	CAST(`EXPIRATION_DATE` AS TIMESTAMP_LTZ(9)) AS `EXPIRATION_DATE`, 
+		`SERVICE_TYPE`, 
+		`COST_TYPE`, 
+ 	 	CAST(`CONTRACT_AMT` AS NUMBER(38,0)) AS `CONTRACT_AMT`, 
+		`CONTRACT_TYPE`, 
+		`CONTRACT_TYPE_DESCRIPTION`, 
+		`RENEWAL_TYPE`, 
+		`CURRENCY`, 
+		`SALES_PRICE_LIST`, 
+		`TERMS_OF_PAYMENT`, 
+		`LATE_PAYMENT_SURCHARGE`, 
+		`TAX_CODE`, 
+		`REFERENCE_B`, 
+ 	 	CAST(`COVERED_TIME` AS NUMBER(38,0)) AS `COVERED_TIME`, 
+ 	 	CAST(`TERM_ID` AS NUMBER(38,0)) AS `TERM_ID`, 
+		`TERM_ID_TYPE`, 
+		`COST_COV_METHOD`, 
+ 	 	CAST(`COST_COV_CEILING` AS NUMBER(38,10)) AS `COST_COV_CEILING`, 
+ 	 	CAST(`COST_COV_DISC_PCT` AS NUMBER(38,10)) AS `COST_COV_DISC_PCT`, 
+ 	 	CAST(`CHANGE_EFFECTIVE_DATE` AS TIMESTAMP_LTZ(9)) AS `CHANGE_EFFECTIVE_DATE`, 
+		`SALES_REP`, 
+		`SERVICE_CENTER`, 
+ 	 	CAST(`BACKFILL` AS NUMBER(38,0)) AS `BACKFILL`, 
+ 	 	CAST(`CANCELLED_DATE` AS TIMESTAMP_LTZ(9)) AS `CANCELLED_DATE`
+	FROM transform_data
+)
+
+SELECT * FROM type_data

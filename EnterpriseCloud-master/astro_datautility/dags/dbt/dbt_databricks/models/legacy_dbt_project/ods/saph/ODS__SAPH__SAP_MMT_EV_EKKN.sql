@@ -1,0 +1,146 @@
+/************
+	Model file generated from gmxDbtTemplateUtility.ipynb 
+	*************/
+
+	
+	{{ config(
+    	  materialized='incremental',
+    	  incremental_strategy='merge',
+    	  alias='SAP_MMT_EV_EKKN',
+    	  unique_key = ['EBELN',
+    'EBELP',
+    'ZEKKN'],
+    	  transient=false	,
+	  enabled=false
+) }} 
+
+	with source_data as (
+	SELECT
+		try_variant_get(JSONFIELD, '$["EBELN"]', 'STRING') AS `EBELN`, 
+ 	 	try_variant_get(JSONFIELD, '$["EBELP"]', 'STRING') AS `EBELP`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZEKKN"]', 'STRING') AS `ZEKKN`, 
+ 	 	try_variant_get(JSONFIELD, '$["LOEKZ"]', 'STRING') AS `LOEKZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELN"]', 'STRING') AS `VBELN`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELP"]', 'STRING') AS `VBELP`, 
+ 	 	try_variant_get(JSONFIELD, '$["VETEN"]', 'STRING') AS `VETEN`, 
+ 	 	try_variant_get(JSONFIELD, '$["LIFNR"]', 'STRING') AS `LIFNR`, 
+ 	 	try_variant_get(JSONFIELD, '$["LOEKZ001"]', 'STRING') AS `LOEKZ001`, 
+ 	 	try_variant_get(JSONFIELD, '$["LOEKZ002"]', 'STRING') AS `LOEKZ002`, 
+ 	 	try_variant_get(JSONFIELD, '$["SAKTO"]', 'STRING') AS `SAKTO`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOKRS"]', 'STRING') AS `KOKRS`, 
+ 	 	try_variant_get(JSONFIELD, '$["KOSTL"]', 'STRING') AS `KOSTL`, 
+ 	 	try_variant_get(JSONFIELD, '$["AUFNR"]', 'STRING') AS `AUFNR`, 
+ 	 	try_variant_get(JSONFIELD, '$["PS_PSP_PNR"]', 'STRING') AS `PS_PSP_PNR`, 
+ 	 	try_variant_get(JSONFIELD, '$["ANLN1"]', 'STRING') AS `ANLN1`, 
+ 	 	try_variant_get(JSONFIELD, '$["ANLN2"]', 'STRING') AS `ANLN2`, 
+ 	 	try_variant_get(JSONFIELD, '$["PRCTR"]', 'STRING') AS `PRCTR`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZUPDDT"]', 'STRING') AS `ZZUPDDT`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZUPDTM"]', 'STRING') AS `ZZUPDTM`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZOFFSETACCOUNT"]', 'STRING') AS `ZZOFFSETACCOUNT`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZOFFSETDEPART"]', 'STRING') AS `ZZOFFSETDEPART`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZOFFSETWBS"]', 'STRING') AS `ZZOFFSETWBS`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZCORPRATNINFO"]', 'STRING') AS `ZZCORPRATNINFO`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZCORPORGRINFO"]', 'STRING') AS `ZZCORPORGRINFO`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZMATCHRESLT"]', 'STRING') AS `ZZMATCHRESLT`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZBDKEY"]', 'STRING') AS `ZZBDKEY`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZSEGMENTX"]', 'STRING') AS `ZZSEGMENTX`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZSEGMENTY"]', 'STRING') AS `ZZSEGMENTY`, 
+ 	 	try_variant_get(JSONFIELD, '$["ZZSEGMENTZ"]', 'STRING') AS `ZZSEGMENTZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["DELFLAG"]', 'STRING') AS `DELFLAG`, 
+ 	 	try_variant_get(JSONFIELD, '$["CDCHANGENR"]', 'STRING') AS `CDCHANGENR`, 
+ 	 	try_variant_get(JSONFIELD, '$["PSL_INSDATE"]', 'STRING') AS `PSL_INSDATE`, 
+ 	 	try_variant_get(JSONFIELD, '$["PSL_UPDDATE"]', 'STRING') AS `PSL_UPDDATE`,
+		_FILEDATE,
+		_FILENAME
+	from {{ source('SAPH','SAP_MMT_EV_EKKN') }}
+	{% if is_incremental() %}WHERE  _FILENAME > IFNULL((SELECT MAX(_FILENAME) FROM {{ this }}),'1970-01-01'){% endif %}
+        QUALIFY (ROW_NUMBER() OVER (PARTITION BY try_variant_get(JSONFIELD, '$["EBELN"]', 'STRING'),try_variant_get(JSONFIELD, '$["EBELP"]', 'STRING'),try_variant_get(JSONFIELD, '$["ZEKKN"]', 'STRING')  ORDER BY _FILEDATE DESC )) = 1
+	),
+	
+	transform_data as (
+	SELECT 
+		`EBELN`, 
+ 	 	`EBELP`, 
+ 	 	`ZEKKN`, 
+ 	 	`LOEKZ`, 
+ 	 	`VBELN`, 
+ 	 	`VBELP`, 
+ 	 	`VETEN`, 
+ 	 	`LIFNR`, 
+ 	 	`LOEKZ001`, 
+ 	 	`LOEKZ002`, 
+ 	 	`SAKTO`, 
+ 	 	`KOKRS`, 
+ 	 	`KOSTL`, 
+ 	 	`AUFNR`, 
+ 	 	`PS_PSP_PNR`, 
+ 	 	`ANLN1`, 
+ 	 	`ANLN2`, 
+ 	 	`PRCTR`, 
+ 	 	`ZZUPDDT`, 
+ 	 	`ZZUPDTM`, 
+ 	 	`ZZOFFSETACCOUNT`, 
+ 	 	`ZZOFFSETDEPART`, 
+ 	 	`ZZOFFSETWBS`, 
+ 	 	`ZZCORPRATNINFO`, 
+ 	 	`ZZCORPORGRINFO`, 
+ 	 	`ZZMATCHRESLT`, 
+ 	 	`ZZBDKEY`, 
+ 	 	`ZZSEGMENTX`, 
+ 	 	`ZZSEGMENTY`, 
+ 	 	`ZZSEGMENTZ`, 
+ 	 	`DELFLAG`, 
+ 	 	`CDCHANGENR`, 
+ 	 	`PSL_INSDATE`, 
+ 	 	`PSL_UPDDATE`,
+		_FILEDATE,
+		_FILENAME,
+		'{{ invocation_id }}' AS AUDIT_LOG_ID,
+        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+	from source_data
+	),
+	
+	type_data as (
+	SELECT
+		CAST(`EBELN` AS NVARCHAR) AS `EBELN`, 
+ 	 	CAST(`EBELP` AS VARCHAR) AS `EBELP`, 
+ 	 	CAST(`ZEKKN` AS VARCHAR) AS `ZEKKN`, 
+ 	 	CAST(`LOEKZ` AS NVARCHAR) AS `LOEKZ`, 
+ 	 	CAST(`VBELN` AS NVARCHAR) AS `VBELN`, 
+ 	 	CAST(`VBELP` AS VARCHAR) AS `VBELP`, 
+ 	 	CAST(`VETEN` AS VARCHAR) AS `VETEN`, 
+ 	 	CAST(`LIFNR` AS NVARCHAR) AS `LIFNR`, 
+ 	 	CAST(`LOEKZ001` AS NVARCHAR) AS `LOEKZ001`, 
+ 	 	CAST(`LOEKZ002` AS NVARCHAR) AS `LOEKZ002`, 
+ 	 	CAST(`SAKTO` AS NVARCHAR) AS `SAKTO`, 
+ 	 	CAST(`KOKRS` AS NVARCHAR) AS `KOKRS`, 
+ 	 	CAST(`KOSTL` AS NVARCHAR) AS `KOSTL`, 
+ 	 	CAST(`AUFNR` AS NVARCHAR) AS `AUFNR`, 
+ 	 	CAST(`PS_PSP_PNR` AS VARCHAR) AS `PS_PSP_PNR`, 
+ 	 	CAST(`ANLN1` AS NVARCHAR) AS `ANLN1`, 
+ 	 	CAST(`ANLN2` AS NVARCHAR) AS `ANLN2`, 
+ 	 	CAST(`PRCTR` AS NVARCHAR) AS `PRCTR`, 
+ 	 	CAST(`ZZUPDDT` AS TIMESTAMP) AS `ZZUPDDT`, 
+ 	 	CAST(`ZZUPDTM` AS VARCHAR) AS `ZZUPDTM`, 
+ 	 	CAST(`ZZOFFSETACCOUNT` AS NVARCHAR) AS `ZZOFFSETACCOUNT`, 
+ 	 	CAST(`ZZOFFSETDEPART` AS NVARCHAR) AS `ZZOFFSETDEPART`, 
+ 	 	CAST(`ZZOFFSETWBS` AS NVARCHAR) AS `ZZOFFSETWBS`, 
+ 	 	CAST(`ZZCORPRATNINFO` AS NVARCHAR) AS `ZZCORPRATNINFO`, 
+ 	 	CAST(`ZZCORPORGRINFO` AS NVARCHAR) AS `ZZCORPORGRINFO`, 
+ 	 	CAST(`ZZMATCHRESLT` AS NVARCHAR) AS `ZZMATCHRESLT`, 
+ 	 	CAST(`ZZBDKEY` AS NVARCHAR) AS `ZZBDKEY`, 
+ 	 	CAST(`ZZSEGMENTX` AS NVARCHAR) AS `ZZSEGMENTX`, 
+ 	 	CAST(`ZZSEGMENTY` AS NVARCHAR) AS `ZZSEGMENTY`, 
+ 	 	CAST(`ZZSEGMENTZ` AS NVARCHAR) AS `ZZSEGMENTZ`, 
+ 	 	CAST(`DELFLAG` AS BOOLEAN) AS `DELFLAG`, 
+ 	 	CAST(`CDCHANGENR` AS NVARCHAR) AS `CDCHANGENR`, 
+ 	 	CAST(`PSL_INSDATE` AS TIMESTAMP) AS `PSL_INSDATE`, 
+ 	 	CAST(`PSL_UPDDATE` AS TIMESTAMP) AS `PSL_UPDDATE`,
+		cast(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		cast(_FILENAME as varchar(128)) as _FILENAME,
+        cast(AUDIT_LOG_ID as varchar(128)) as AUDIT_LOG_ID,
+        cast(_ROW_HASH as varchar(128)) as _ROW_HASH
+	from transform_data
+	)
+
+	select * from type_data

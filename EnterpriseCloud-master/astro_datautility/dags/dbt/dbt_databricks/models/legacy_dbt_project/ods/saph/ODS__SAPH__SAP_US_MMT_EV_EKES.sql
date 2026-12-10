@@ -1,0 +1,146 @@
+/************
+	Model file generated from gmxDbtTemplateUtility.ipynb 
+	*************/
+
+	
+	{{ config(
+    	  materialized='incremental',
+    	  incremental_strategy='merge',
+    	  alias='SAP_US_MMT_EV_EKES',
+    	  unique_key = ['EBELN',
+    'EBELP',
+    'ETENS'],
+    	  transient=false	,
+	  enabled=false
+) }} 
+
+	with source_data as (
+	SELECT
+		try_variant_get(JSONFIELD, '$["EBELN"]', 'STRING') AS `EBELN`, 
+ 	 	try_variant_get(JSONFIELD, '$["EBELP"]', 'STRING') AS `EBELP`, 
+ 	 	try_variant_get(JSONFIELD, '$["ETENS"]', 'STRING') AS `ETENS`, 
+ 	 	try_variant_get(JSONFIELD, '$["EBTYP"]', 'STRING') AS `EBTYP`, 
+ 	 	try_variant_get(JSONFIELD, '$["EINDT"]', 'STRING') AS `EINDT`, 
+ 	 	try_variant_get(JSONFIELD, '$["LPEIN"]', 'STRING') AS `LPEIN`, 
+ 	 	try_variant_get(JSONFIELD, '$["UZEIT"]', 'STRING') AS `UZEIT`, 
+ 	 	try_variant_get(JSONFIELD, '$["ERDAT"]', 'STRING') AS `ERDAT`, 
+ 	 	try_variant_get(JSONFIELD, '$["EZEIT"]', 'STRING') AS `EZEIT`, 
+ 	 	try_variant_get(JSONFIELD, '$["MENGE"]', 'STRING') AS `MENGE`, 
+ 	 	try_variant_get(JSONFIELD, '$["MEINS"]', 'STRING') AS `MEINS`, 
+ 	 	try_variant_get(JSONFIELD, '$["DABMG"]', 'STRING') AS `DABMG`, 
+ 	 	try_variant_get(JSONFIELD, '$["MEINS001"]', 'STRING') AS `MEINS001`, 
+ 	 	try_variant_get(JSONFIELD, '$["ESTKZ"]', 'STRING') AS `ESTKZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["LOEKZ"]', 'STRING') AS `LOEKZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["KZDIS"]', 'STRING') AS `KZDIS`, 
+ 	 	try_variant_get(JSONFIELD, '$["XBLNR"]', 'STRING') AS `XBLNR`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELN"]', 'STRING') AS `VBELN`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELP"]', 'STRING') AS `VBELP`, 
+ 	 	try_variant_get(JSONFIELD, '$["MPROF"]', 'STRING') AS `MPROF`, 
+ 	 	try_variant_get(JSONFIELD, '$["EMATN"]', 'STRING') AS `EMATN`, 
+ 	 	try_variant_get(JSONFIELD, '$["MAHNZ"]', 'STRING') AS `MAHNZ`, 
+ 	 	try_variant_get(JSONFIELD, '$["CHARG"]', 'STRING') AS `CHARG`, 
+ 	 	try_variant_get(JSONFIELD, '$["UECHA"]', 'STRING') AS `UECHA`, 
+ 	 	try_variant_get(JSONFIELD, '$["REF_ETENS"]', 'STRING') AS `REF_ETENS`, 
+ 	 	try_variant_get(JSONFIELD, '$["IMWRK"]', 'STRING') AS `IMWRK`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELN_ST"]', 'STRING') AS `VBELN_ST`, 
+ 	 	try_variant_get(JSONFIELD, '$["VBELP_ST"]', 'STRING') AS `VBELP_ST`, 
+ 	 	try_variant_get(JSONFIELD, '$["HANDOVERDATE"]', 'STRING') AS `HANDOVERDATE`, 
+ 	 	try_variant_get(JSONFIELD, '$["HANDOVERTIME"]', 'STRING') AS `HANDOVERTIME`, 
+ 	 	try_variant_get(JSONFIELD, '$["EKORG"]', 'STRING') AS `EKORG`, 
+ 	 	try_variant_get(JSONFIELD, '$["DELFLAG"]', 'STRING') AS `DELFLAG`, 
+ 	 	try_variant_get(JSONFIELD, '$["CDCHANGENR"]', 'STRING') AS `CDCHANGENR`, 
+ 	 	try_variant_get(JSONFIELD, '$["PSL_INSDATE"]', 'STRING') AS `PSL_INSDATE`,
+		_FILEDATE,
+		_FILENAME
+	from {{ source('SAPH','SAP_US_MMT_EV_EKES') }}
+	{% if is_incremental() %}WHERE  _FILENAME > IFNULL((SELECT MAX(_FILENAME) FROM {{ this }}),'1970-01-01'){% endif %}
+        QUALIFY (ROW_NUMBER() OVER (PARTITION BY try_variant_get(JSONFIELD, '$["EBELN"]', 'STRING'),try_variant_get(JSONFIELD, '$["EBELP"]', 'STRING'),try_variant_get(JSONFIELD, '$["ETENS"]', 'STRING')  ORDER BY _FILEDATE DESC )) = 1
+	),
+	
+	transform_data as (
+	SELECT 
+		`EBELN`, 
+ 	 	`EBELP`, 
+ 	 	`ETENS`, 
+ 	 	`EBTYP`, 
+ 	 	`EINDT`, 
+ 	 	`LPEIN`, 
+ 	 	`UZEIT`, 
+ 	 	`ERDAT`, 
+ 	 	`EZEIT`, 
+ 	 	`MENGE`, 
+ 	 	`MEINS`, 
+ 	 	`DABMG`, 
+ 	 	`MEINS001`, 
+ 	 	`ESTKZ`, 
+ 	 	`LOEKZ`, 
+ 	 	`KZDIS`, 
+ 	 	`XBLNR`, 
+ 	 	`VBELN`, 
+ 	 	`VBELP`, 
+ 	 	`MPROF`, 
+ 	 	`EMATN`, 
+ 	 	`MAHNZ`, 
+ 	 	`CHARG`, 
+ 	 	`UECHA`, 
+ 	 	`REF_ETENS`, 
+ 	 	`IMWRK`, 
+ 	 	`VBELN_ST`, 
+ 	 	`VBELP_ST`, 
+ 	 	`HANDOVERDATE`, 
+ 	 	`HANDOVERTIME`, 
+ 	 	`EKORG`, 
+ 	 	`DELFLAG`, 
+ 	 	`CDCHANGENR`, 
+ 	 	`PSL_INSDATE`,
+		_FILEDATE,
+		_FILENAME,
+		'{{ invocation_id }}' AS AUDIT_LOG_ID,
+        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+	from source_data
+	),
+	
+	type_data as (
+	SELECT
+		CAST(`EBELN` AS NVARCHAR) AS `EBELN`, 
+ 	 	CAST(`EBELP` AS VARCHAR) AS `EBELP`, 
+ 	 	CAST(`ETENS` AS VARCHAR) AS `ETENS`, 
+ 	 	CAST(`EBTYP` AS NVARCHAR) AS `EBTYP`, 
+ 	 	CAST(`EINDT` AS TIMESTAMP) AS `EINDT`, 
+ 	 	CAST(`LPEIN` AS NVARCHAR) AS `LPEIN`, 
+ 	 	CAST(`UZEIT` AS VARCHAR) AS `UZEIT`, 
+ 	 	CAST(`ERDAT` AS TIMESTAMP) AS `ERDAT`, 
+ 	 	CAST(`EZEIT` AS VARCHAR) AS `EZEIT`, 
+ 	 	CAST(`MENGE` AS DOUBLE) AS `MENGE`, 
+ 	 	CAST(`MEINS` AS NVARCHAR) AS `MEINS`, 
+ 	 	CAST(`DABMG` AS DOUBLE) AS `DABMG`, 
+ 	 	CAST(`MEINS001` AS NVARCHAR) AS `MEINS001`, 
+ 	 	CAST(`ESTKZ` AS NVARCHAR) AS `ESTKZ`, 
+ 	 	CAST(`LOEKZ` AS NVARCHAR) AS `LOEKZ`, 
+ 	 	CAST(`KZDIS` AS NVARCHAR) AS `KZDIS`, 
+ 	 	CAST(`XBLNR` AS NVARCHAR) AS `XBLNR`, 
+ 	 	CAST(`VBELN` AS NVARCHAR) AS `VBELN`, 
+ 	 	CAST(`VBELP` AS VARCHAR) AS `VBELP`, 
+ 	 	CAST(`MPROF` AS NVARCHAR) AS `MPROF`, 
+ 	 	CAST(`EMATN` AS NVARCHAR) AS `EMATN`, 
+ 	 	CAST(`MAHNZ` AS DOUBLE) AS `MAHNZ`, 
+ 	 	CAST(`CHARG` AS NVARCHAR) AS `CHARG`, 
+ 	 	CAST(`UECHA` AS VARCHAR) AS `UECHA`, 
+ 	 	CAST(`REF_ETENS` AS VARCHAR) AS `REF_ETENS`, 
+ 	 	CAST(`IMWRK` AS NVARCHAR) AS `IMWRK`, 
+ 	 	CAST(`VBELN_ST` AS NVARCHAR) AS `VBELN_ST`, 
+ 	 	CAST(`VBELP_ST` AS VARCHAR) AS `VBELP_ST`, 
+ 	 	CAST(`HANDOVERDATE` AS TIMESTAMP) AS `HANDOVERDATE`, 
+ 	 	CAST(`HANDOVERTIME` AS VARCHAR) AS `HANDOVERTIME`, 
+ 	 	CAST(`EKORG` AS NVARCHAR) AS `EKORG`, 
+ 	 	CAST(`DELFLAG` AS BOOLEAN) AS `DELFLAG`, 
+ 	 	CAST(`CDCHANGENR` AS NVARCHAR) AS `CDCHANGENR`, 
+ 	 	CAST(`PSL_INSDATE` AS TIMESTAMP) AS `PSL_INSDATE`,
+		cast(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		cast(_FILENAME as varchar(128)) as _FILENAME,
+        cast(AUDIT_LOG_ID as varchar(128)) as AUDIT_LOG_ID,
+        cast(_ROW_HASH as varchar(128)) as _ROW_HASH
+	from transform_data
+	)
+
+	select * from type_data
