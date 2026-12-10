@@ -151,3 +151,27 @@ All paths are relative to `astro_datautility/dags/dbt/dbt_databricks/models/`.
 - `tmea_product_support_group/bronze/BRONZE__TMEA_PRODUCT_SUPPORT_GROUP__SHAREPOINT_REQUEST_FOR_QUOTE.SQL` -- LATERAL FLATTEN
 - `tmea_quality/bronze/BRONZE__TMEA_QUALITY__SHAREPOINT_ENGINEERING_ACTION_REQUEST_HIST.SQL` -- LATERAL FLATTEN
 - `tmea_supply_chain/bronze/BRONZE__TMEA_SUPPLY_CHAIN__SHAREPOINT_ENGINEERING_ACTION_REQUEST_HIST.SQL` -- LATERAL FLATTEN
+
+## DAG layer: driver DAGs with an unconverted extract import
+
+All 37 domain `DRIVER_*_DBX.py` DAGs in `astro_datautility/dags/dbx/` have
+their dbt-execution path (and `TelTools_SQLServer`, where used) pointed at
+the dbx helpers. The files below also call an extract script that has not
+been converted yet (see `migration/BLOCKERS.md` items 11-13) -- their
+extract `PythonOperator`/`@task` calls still import the *original*
+Snowflake-writing module, flagged with a comment in the file itself:
+
+- `DRIVER_TEA_GCE_AFS_DBX.py` -- `getCopyFile`
+- `DRIVER_TEA_INTEL_SMS_DBX.py` -- `getCopyFile`
+- `DRIVER_TEA_LOGISTICS_DBX.py` -- `getCopyFile`, and a legacy (`dbt_project`-targeting) `dbt_run_operator` import, left untouched
+- `DRIVER_TEA_STRATEGIC_BUSINESS_OPERATIONS_DBX.py` -- `getKanbanize`
+- `DRIVER_TEA_THREEPL_OPERATIONS_DBX.py` -- `getCopyFile`
+- `DRIVER_TEH_DATA_OPS_DBX.py` -- `getKanbanize`
+- `DRIVER_TEH_EQUIPMENT_SALES_DBX.py` -- `getCRMFile`, and a legacy `dbt_run_operator` import, left untouched
+- `DRIVER_TEH_FINANCE_DBX.py` -- `getSapData`
+- `DRIVER_TEH_HUMAN_RESOURCES_DBX.py` -- `getCopyFile`, `getSFTPFile`
+- `DRIVER_TEH_INFOSEC_DBX.py` -- `getCopyFile`, `getMobileIronData`, `getKnowBe4Data`
+- `DRIVER_TEH_INTERNATIONAL_TRADE_DBX.py` -- `getSharePointFile`
+
+Every other domain DAG (26 of 37) converts cleanly with no unconverted
+extract import.

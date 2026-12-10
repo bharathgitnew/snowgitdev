@@ -141,3 +141,90 @@ succeeds, flagged here for a real decision):
    `bronze_teh_sales_to_installation` instead. This is a real translation
    (not a placeholder) but worth a second look once that domain is reached,
    since it's the only cross-domain `source()` reference found project-wide.
+
+## Update (DAG layer + Python extract layer, first pass)
+
+Converted so far, in `astro_datautility/dags/dbx/` and
+`astro_datautility/include/Python/dbx/`:
+
+- Shared dbt-execution infra: `dbt_run_operator_new_platform_dbx.py`
+  (targets `dbt_databricks` via a separate `dbt_venv_dbx`, see Dockerfile),
+  the 3 trigger-able `DBT_*_NEW_PLATFORM_DBX` DAGs, and `dag_failure_alert.py`
+  (see item 9 below).
+- `TELTools_dbx.py` / `TelTools_SQLServer_dbx.py`: the two most-imported
+  shared Python helpers (70 importers across the project use one or the
+  other), with the Snowflake-write core (`getSnowFlakeConn`,
+  `putSnowflakeDataFrame`, `loadControlTable`) replaced by Databricks
+  equivalents (`databricks-sql-connector`, OAuth client-credential auth
+  matching the dbt profiles, writing into `DATABRICKS_LZ_CATALOG`). The
+  non-Snowflake-specific functions (Azure Key Vault, email, blob upload,
+  Atlan client) are copied unchanged.
+- All 37 domain `DRIVER_*_DBX.py` DAGs: dag/function renamed `_DBX`, dbt
+  task calls repointed at the dbx helper, `TelTools_SQLServer` imports
+  repointed at the dbx version where used, `on_failure_callback` added, and
+  the 2 files with an *active* (uncommented) `TriggerDagRunOperator` target
+  of `DBT_EXECUTION_NEW_PLATFORM`/`DBT_TEST_NEW_PLATFORM`
+  (`DRIVER_TEA_THREEPL_OPERATIONS`, `DRIVER_TEH_REVENUE_COGS`) repointed at
+  the `_DBX` DAGs.
+
+**9. No failure-alert destination decided.** No Snowflake DAG in this
+project wires up `on_failure_callback` at all -- there was nothing to port.
+`dag_failure_alert.py` just logs a structured error for now. Needs a human
+decision on where real alerts should go (Slack webhook, distro list,
+PagerDuty, ...) before it does anything beyond the task log.
+
+**10. Atlan cataloging of Databricks assets is blocked.**
+`TELTools.update_atlan_domain` and `TELTools.dbt_to_atlan` both hardcode the
+Atlan qualifiedName prefix for the registered Snowflake connector
+(`default/snowflake/1754682100/...`), and `dbt_to_atlan` additionally
+queries a Snowflake-only `TEL_DBT_LOG` control table. Neither was ported to
+`TELTools_dbx.py`. Cataloging the Databricks assets in Atlan needs a
+Databricks connector registered in Atlan first (an Atlan admin action), plus
+its qualifiedName prefix, before this can be written. Until then, every
+`_DBX` driver DAG's `..._ATLAN_UPLOAD` task is left pointing at the
+*original* `SYSTEM_UPDATE_ATLAN` DAG (which still only catalogs the
+Snowflake assets -- harmless no-op for the Databricks side, not broken).
+
+**11. `include/Python/dbx/TELTools_dbx.py` is untested against a live
+Databricks warehouse.** No Databricks workspace actions were taken while
+converting this project (per the explicit instruction not to create
+anything in Databricks), so `getDatabricksConn`/`putDatabricksDataFrame`/
+the control-table functions are syntax-checked only, not run. Verify against
+a real SQL warehouse before relying on them.
+
+**12. Not yet converted at all (Python extract scripts):** `getCopyFile.py`,
+`getKanbanize.py`, `getCRMFile.py`, `getSapData.py`, `getSFTPFile.py`,
+`getMobileIronData.py`, `getKnowBe4Data.py`, `getSharePointFile.py`, and the
+other 6 files that write to Snowflake directly rather than through
+TELTools/TelTools_SQLServer (`GMX_Validator.py`, `Prefect_Flow_View.py`,
+`cleanupMondayUpdatesSync.py`, `getDevOpsData.py`, `getGMXFile.py`,
+`getGMXFileSAS.py`, `getMondayDotComUpdates.py`, `getOutlookAttachment.py`,
+`postMondayDotCom.py`, `postMondayUpdatesToDevOps.py`, `snowchange.py`,
+`snowflake_intricity.py`). The `_DBX` driver DAGs that call these still
+import the *original* (Snowflake-writing) versions -- flagged with a
+comment in each affected DAG file. See
+`migration/MANUAL_REVIEW.md` for the exact list of affected DAGs.
+
+**13. Not yet converted at all (DAG layer, non-domain DAGs):** the other 41
+source-system `DRIVER_*` DAGs (`DRIVER_MONDAY`, `DRIVER_SIRFIS`,
+`DRIVER_POWERBI`, `DRIVER_AZUREAD`, etc. -- extraction-only, shared across
+multiple domains rather than 1:1) and the 30 `SYSTEM_*` DAGs
+(`SYSTEM_UPDATE_ATLAN`, `SYSTEM_GET_ATLAN_DATA`, `SYSTEM_GET_BOX_FILES`,
+`SYSTEM_GET_SFTP_FILES`, `SYSTEM_GET_SERVICENOW_DATA`, etc.). These follow
+the same conversion recipe but depend on the Python extract scripts in item
+12 being converted first.
+
+**14. Config JSON layer needs no conversion, with one exception.** Surveyed
+all 99 files in `include/Configuration/`: the large majority describe
+SOURCE systems (SQL Server/Oracle connection details, table/schema lists)
+and are target-platform-agnostic -- reused as-is. 12 files
+(`TelTools_Monday.json`, `TelTools_AzureDevops_Monday.json`,
+`TelTools_AzureDevops_WorkItemDetails.json`,
+`TelTools_AzureDevops_WorkItemDetails_mini.json`, `TelTools_ITHD.json`, and
+the 7 `FileUploader_*.json` files) embed `SNOWFLAKE_DATABASE_NAME` /
+`SNOWFLAKE_SCHEMA_NAME` / `SNOWFLAKE_TABLE_NAME` keys as their landing
+destination descriptor and need a `_DBX`-suffixed counterpart (or an
+equivalent `DATABRICKS_*` key set) once the extract script that reads each
+one (item 12) is converted -- doing the config without the script would be
+pointless. `TelTools_Environment_DBX.json` (the one genuinely-needed
+environment-variable-mapping file) is already ported.
