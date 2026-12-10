@@ -1,0 +1,64 @@
+# Databricks / Unity Catalog target project for the EnterpriseCloud migration.
+# This is the ONLY target dbt project for the Snowflake -> Databricks migration
+# (see migration/DECISIONS.md). The Snowflake projects (dbt_tel, dbt_project)
+# are untouched and keep running until cut-over.
+name: 'tel_databricks'
+version: '1.0.0'
+config-version: 2
+profile: 'tel_databricks'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+on-run-start:
+  - "{{ log('COMMAND_INVOCATION_ID: ' ~ invocation_id, info=True) }}"
+
+# Configuring models
+# One Unity Catalog catalog per environment (dev/qa/prod, set via the profile's
+# `catalog`); schema = "<layer>_<domain>" per migration/DECISIONS.md, so that
+# the bronze/silver/gold copies that today live in separate per-domain Snowflake
+# schemas don't collide when they land in one catalog per env.
+models:
+  tel_databricks:
+    +on_schema_change: 'fail'
+    +materialized: tel_incremental
+    +persist_docs:
+      relation: true
+      columns: true
+
+    tea_direct_purchasing:
+      bronze:
+        +schema: bronze_tea_direct_purchasing
+      silver:
+        +schema: silver_tea_direct_purchasing
+      gold:
+        +schema: gold_tea_direct_purchasing
+
+# flags:
+#   require_generic_test_arguments_property: false
+
+vars:
+  # Business-day boundaries (incremental filters, "today"/"yesterday" cutoffs)
+  # stay in America/Chicago to match Snowflake's current behavior exactly --
+  # this is unrelated to the UTC-storage/Chicago-display convention, which
+  # applies to how new DAG schedules and report-layer displays are written,
+  # not to this parity-critical business-day boundary. See migration/DECISIONS.md.
+  dbt_date:time_zone: 'America/Chicago'
+  NullTypeValues:
+    STRING: '''NULLFIELDVALUE'''
+    DATE: CAST('1900-01-01' AS DATE)
+    TIMESTAMP: CAST('1900-01-01' AS TIMESTAMP)
+    TIMESTAMP_NTZ: CAST('1900-01-01' AS TIMESTAMP_NTZ)
+    BOOLEAN: false
+    NUMBER: -999999999999999999
+    FLOAT: .999999999999999
+    ARRAY: "array('NULLFIELDVALUE')"
+    BINARY: unhex(hex('NULLFIELDVALUE'))

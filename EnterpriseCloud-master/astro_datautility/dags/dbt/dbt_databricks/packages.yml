@@ -1,0 +1,10 @@
+# dbt_artifacts is intentionally dropped here (see migration/BLOCKERS.md):
+# its Snowflake-specific upload/model_executions setup hasn't been ported
+# yet, and the recently_run generic test that depends on it is blocked
+# until that's done.
+packages:
+  - package: dbt-labs/dbt_utils
+    version: [">=1.1.0", "<=1.3.3"]
+
+  - package: metaplane/dbt_expectations
+    version: [">=0.10.0", "<=0.10.10"]
