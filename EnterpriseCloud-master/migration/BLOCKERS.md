@@ -293,3 +293,59 @@ the Snowflake side either (this would already fail if invoked with
 `config_file="merge"` on Snowflake today), so this is a pre-existing
 Snowflake-side defect, not something introduced by this migration. Noted,
 not fabricated.
+
+**18. `SNOWFLAKE_ADMIN` sources (`ADMIN__ACCESSCONTROL`/`ADMIN__SECURITY`
+in the legacy `dbt_project`) have no Unity Catalog equivalent.** These are
+genuinely Snowflake-governance-specific tables (`COLUMNMASKDEFINITION`,
+`SERVICEACCOUNTGRANTDEFINITION`, `COMPANYGROUPING`) -- not a landing-zone
+or self-referenced source like the rest of the project's sources. Current
+placeholder: pointed at `DATABRICKS_LZ_CATALOG` so parsing doesn't break.
+Needs a decision on whether/how Databricks-side governance metadata
+(Unity Catalog's own `information_schema`/system tables) should replace
+these models, or whether they're simply dropped for the Databricks target.
+
+**19. `SNOWFLAKE_EDW` source (`EDW__DE` in the legacy `dbt_project`) is a
+wholly separate Enterprise Data Warehouse.** External to both `dbt_tel` and
+`dbt_project` themselves -- not produced by either project, just read from.
+No Databricks-side equivalent identified. Current placeholder: pointed at
+`DATABRICKS_LZ_CATALOG`. Needs a decision on where (or whether) this EDW's
+data lands on the Databricks side.
+
+## Update (legacy dbt_project port)
+
+Ported the legacy Snowflake dbt project (`dags/dbt/dbt_project/`, profile
+`dbt_project`) into `dbt_databricks` (`tel_databricks`), the only target
+project per `CLAUDE.md` -- see `migration/dbt_project/PLAN.md` for the full
+scope and every decision made. In short: 3,872 model `.sql`/`.SQL` files
+(reused `migration/tools/convert_dbt_sql.py` unchanged; 44 flagged for
+manual review, same categories -- LISTAGG, unmapped date format,
+`TO_VARCHAR(`, `LATERAL FLATTEN`, `PARSE_JSON` -- as `dbt_tel`'s own
+flagged files) and 197 YAML files landed under
+`dbt_databricks/models/legacy_dbt_project/{common,ods,pub}/<source>/...`;
+a new `legacy_dbt_project:` model-config block (schema + `+tags`, per
+real folder) added to `dbt_project.yml`; `kanban_num_sprints` ported as a
+flat global var; sources repointed per the breakdown in `PLAN.md`
+decision 9, including the two new blockers above (18, 19) and one
+externally-populated exception (`COMMON__DE_FIELD_SERVICE`, noted in
+`PLAN.md` decision 9, not a new blocker).
+
+With the models in place, the 29 driver DAGs whose dbt step still
+targeted the legacy project (`migration/MANUAL_REVIEW.md`'s list, plus
+the 2 domain drivers already flagged there) were repointed: the
+`dbt_run_operator.create_dbt_task` import/call sites now use
+`dbt_run_operator_new_platform_dbx.create_dbt_task_dbx` (with the
+`Base_directory` path-depth fix), and literal
+`trigger_dag_id='DBT_EXECUTION'`/`'DBT_DEPS'` now read
+`'DBT_EXECUTION_NEW_PLATFORM_DBX'`/`'DBT_DEPS_NEW_PLATFORM_DBX'`. Model
+selector strings are unchanged -- the ported `+tags` make them resolve
+identically against the merged project. A full post-repoint sweep of all
+102 `dags/dbx/*.py` files for any remaining live (uncommented) legacy
+`dbt_run_operator` import or literal `DBT_EXECUTION`/`DBT_DEPS` trigger
+found one more: `DRIVER_TEA_THREEPL_OPERATIONS_DBX.py`, a domain driver
+not in the original 29/2 count, with a live `trigger_dag_id='DBT_EXECUTION'`
+that an earlier pass missed -- fixed the same way. All 102 files verified
+with `python3 -m py_compile` (`fail=0`) after every change.
+
+`DRIVER_IPR_DBX.py`'s `create_dbt_task` import was unused in both the
+Snowflake original and this file (dead code, not a live dbt step) --
+removed the unused import rather than repointing something never called.

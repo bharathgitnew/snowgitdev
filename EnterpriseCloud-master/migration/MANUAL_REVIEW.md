@@ -152,6 +152,60 @@ All paths are relative to `astro_datautility/dags/dbt/dbt_databricks/models/`.
 - `tmea_quality/bronze/BRONZE__TMEA_QUALITY__SHAREPOINT_ENGINEERING_ACTION_REQUEST_HIST.SQL` -- LATERAL FLATTEN
 - `tmea_supply_chain/bronze/BRONZE__TMEA_SUPPLY_CHAIN__SHAREPOINT_ENGINEERING_ACTION_REQUEST_HIST.SQL` -- LATERAL FLATTEN
 
+## Legacy dbt_project: 44 more flagged files
+
+Same converter (`migration/tools/convert_dbt_sql.py`), same categories, run
+against the legacy `dbt_project` port (3,872 models total; see
+`migration/dbt_project/PLAN.md` and `migration/BLOCKERS.md`, "Update
+(legacy dbt_project port)"): 34 LATERAL FLATTEN, 9 PARSE_JSON, 3 LISTAGG,
+2 TO_VARCHAR(, 1 unmapped date format. All paths are relative to
+`astro_datautility/dags/dbt/dbt_databricks/models/legacy_dbt_project/`.
+
+- `common/prefect/COMMON__PREFECT__DETAILED_LOGS.sql` -- LISTAGG
+- `common/reports/COMMON__REPORTS__CONSIGNMENT_REPLENISHMENT.sql` -- unmapped date format
+- `common/reports/COMMON__REPORTS__NCDR_NON_CONSUMED_REPORT_SNAPSHOTS.sql` -- TO_VARCHAR(
+- `common/reports/COMMON__REPORTS__TEA_UPS_TRANSACTION_HISTORY.sql` -- LISTAGG
+- `common/saph/COMMON__SAPH__DETAILED_LOGS.sql` -- LISTAGG
+- `common/wisdom/COMMON__WISDOM__FCN_ANNOUNCEMENT_EVIDENCE_US.sql` -- TO_VARCHAR(
+- `ods/ariba/ODS__ARIBA__INVOICEHEADER.sql` -- PARSE_JSON
+- `ods/ariba/ODS__ARIBA__INVOICELINEITEM.sql` -- LATERAL FLATTEN, PARSE_JSON
+- `ods/ariba/ODS__ARIBA__PURCHASEORDERHEADER.sql` -- PARSE_JSON
+- `ods/ariba/ODS__ARIBA__PURCHASEORDERLINEITEM.sql` -- LATERAL FLATTEN, PARSE_JSON
+- `ods/ariba/ODS__ARIBA__PURCHASEORDERSPLITACCOUNTING.sql` -- LATERAL FLATTEN, PARSE_JSON
+- `ods/ariba/ODS__ARIBA__RECEIPTLINEITEM.sql` -- LATERAL FLATTEN, PARSE_JSON
+- `ods/ariba/ODS__ARIBA__REQUISITIONHEADER.sql` -- PARSE_JSON
+- `ods/ariba/ODS__ARIBA__REQUISITIONLINEITEM.sql` -- LATERAL FLATTEN, PARSE_JSON
+- `ods/azure_devops/ODS__AZURE_DEVOPS__PULL_REQUESTS.sql` -- LATERAL FLATTEN
+- `ods/knowbe4/ODS__KNOWBE4__REPORTING_ACCOUNT.sql` -- LATERAL FLATTEN
+- `ods/knowbe4/ODS__KNOWBE4__REPORTING_PHISHING_CAMPAIGNS.sql` -- LATERAL FLATTEN
+- `ods/knowbe4/ODS__KNOWBE4__REPORTING_PHISHING_SECURITY_TESTS.sql` -- LATERAL FLATTEN
+- `ods/powerbi/ODS__POWERBI__DATASETS.sql` -- LATERAL FLATTEN
+- `ods/powerbi/ODS__POWERBI__DATASOURCES.sql` -- LATERAL FLATTEN
+- `ods/powerbi/ODS__POWERBI__GATEWAYS.sql` -- LATERAL FLATTEN
+- `ods/powerbi/ODS__POWERBI__GROUPS.sql` -- LATERAL FLATTEN
+- `ods/prefect/ODS__PREFECT__FLOW.sql` -- LATERAL FLATTEN
+- `ods/prefect/ODS__PREFECT__FLOW_RUN.sql` -- LATERAL FLATTEN
+- `ods/prefect/ODS__PREFECT__LOGS.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__CUE_REPAIR_TICKET.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__CUSTOMER_DEMO.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__DESIGN_CONTROL.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__GROUPS.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__INCOMING_PART_INSPECTION.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_CUSTOMER.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_DEPARTMENT.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_GL_ACCOUNT.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_PC_MGMT_HIERARCHY.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_REGION.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_SALES_CATEGORY.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__ORACLE_SEGMENT.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__PAIDSERVICEQUOTE.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__PAIDSERVICESOREQUEST.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__PAID_SERVICE_CUSTOMER_PO.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__REQUEST_FOR_QUOTE.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__SERVICECONTRACTSFLEXTSRS.sql` -- LATERAL FLATTEN
+- `ods/sharepoint/ODS__SHAREPOINT__USERREQUESTS.sql` -- LATERAL FLATTEN
+- `ods/tmea_azure_devops/ODS__TMEA_AZURE_DEVOPS__WORK_ITEM_DETAILS.sql` -- PARSE_JSON
+
 ## DAG layer: driver DAGs with an unconverted extract import
 
 **Resolved.** All 37 domain `DRIVER_*_DBX.py` DAGs in
@@ -166,12 +220,13 @@ once the extract scripts and `SYSTEM_*` DAGs were converted (see
 -- all 37 domain driver DAGs now repoint cleanly, with the two remaining,
 genuinely-unconvertible exceptions below.
 
-Still left unconverted, and still flagged with a comment in the file
-itself, because the target is the legacy `dbt_project` (no Databricks
-port exists):
-
-- `DRIVER_TEA_LOGISTICS_DBX.py` -- a `dbt_run_operator.create_dbt_task` import (legacy `dbt_project`), left untouched
-- `DRIVER_TEH_EQUIPMENT_SALES_DBX.py` -- same, left untouched
+**Resolved.** `DRIVER_TEA_LOGISTICS_DBX.py` and
+`DRIVER_TEH_EQUIPMENT_SALES_DBX.py`'s `dbt_run_operator.create_dbt_task`
+calls (legacy `dbt_project` target) now use the dbx-aliased
+`create_dbt_task_dbx`, since `dbt_project` has a Databricks port now (see
+`migration/BLOCKERS.md`, "Update (legacy dbt_project port)"). Both files
+still leave their live `SYSTEM_UPDATE_ATLAN` trigger unconverted -- a
+separate, still-open gap (item 10), unrelated to the dbt step.
 
 ## DAG layer: the 41 source-system driver DAGs (non-domain)
 
@@ -181,11 +236,12 @@ repointed only where it already targeted the NEW_PLATFORM project,
 `SYSTEM_*` trigger targets repointed to `_DBX` for the 21 now-converted
 DAGs, `on_failure_callback` added, function/call-site renamed `_DBX`.
 
-Of the 41, the following still have a dbt step pointing at the legacy
-`dbt_project` (via the `dbt_run_operator.create_dbt_task` helper, or a
-literal `trigger_dag_id='DBT_EXECUTION'`/`'DBT_DEPS'`), left untouched and
-flagged in each file's header, same reasoning as the 2 domain drivers
-above -- `dbt_project` has no Databricks port:
+**Resolved.** The following 29 originally had a dbt step pointing at the
+legacy `dbt_project` (via the `dbt_run_operator.create_dbt_task` helper,
+or a literal `trigger_dag_id='DBT_EXECUTION'`/`'DBT_DEPS'`); all 29 are
+now repointed at the ported project (`create_dbt_task_dbx` /
+`DBT_EXECUTION_NEW_PLATFORM_DBX`), model selector strings unchanged --
+see `migration/BLOCKERS.md`, "Update (legacy dbt_project port)":
 
 `DRIVER_AZUREAD`, `DRIVER_AZURE_DEVOPS`, `DRIVER_CARMA`, `DRIVER_CSDPRO`,
 `DRIVER_FILE`, `DRIVER_FINANCE_RUNS`, `DRIVER_GEM`, `DRIVER_GMX`,
@@ -194,9 +250,11 @@ above -- `dbt_project` has no Databricks port:
 `DRIVER_POWERBI`, `DRIVER_PROPHET`, `DRIVER_QVICS`, `DRIVER_ROSETTA`,
 `DRIVER_RTISS`, `DRIVER_SPO`, `DRIVER_SUPPLIER`, `DRIVER_TEACOMMON`,
 `DRIVER_TELQS`, `DRIVER_TGIS`, `DRIVER_TIRS`, `DRIVER_WISDOM`,
-`DRIVER_WORKDAY` (29 files).
+`DRIVER_WORKDAY` (29 files). Of these, `DRIVER_IPR`'s `create_dbt_task`
+import was actually unused (dead code, same in the Snowflake original) --
+removed the unused import rather than repointing something never called.
 
-The remaining 12 convert cleanly end-to-end: `DRIVER_DEVOPS_SF_MONDAY`,
+12 of the 41 converted cleanly end-to-end from the start: `DRIVER_DEVOPS_SF_MONDAY`,
 `DRIVER_MONDAY`, `DRIVER_OUTLOOK_ATTACHMENT`, `DRIVER_PARTS_SIRFIS`,
 `DRIVER_SIRFIS`, `DRIVER_TELCUSTOMER` (its only dbt reference was already
 commented out in the Snowflake original -- nothing live to flag),
@@ -209,3 +267,10 @@ or have no dbt step at all -- pure Oracle extraction).
 `DRIVER_TMEA_FINANCE_ADHOC`, `DRIVER_TMEA_MANUFACTURING_ADHOC`) also have a
 live `SYSTEM_UPDATE_ATLAN` trigger reference, left unconverted (see
 `migration/BLOCKERS.md` item 10).
+
+A full post-repoint sweep across all 102 `dags/dbx/*.py` files for any
+remaining live (uncommented) legacy `dbt_run_operator` import or literal
+`DBT_EXECUTION`/`DBT_DEPS` trigger found one more file outside both lists
+above: `DRIVER_TEA_THREEPL_OPERATIONS_DBX.py`, a 38th domain driver DAG
+with a live `trigger_dag_id='DBT_EXECUTION'` an earlier pass missed --
+fixed the same way (`'DBT_EXECUTION_NEW_PLATFORM_DBX'`).
