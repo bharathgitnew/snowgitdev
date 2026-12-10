@@ -29,7 +29,7 @@ from boxsdk import Client, JWTAuth
 from azure.storage.blob import ContainerClient, BlobClient
 from datetime import timedelta
 from include.Python.dbx.TELTools_dbx import getAzureSecret, putDatabricksDataFrame, getDatabricksConn
-from include.Python.getBoxFile import _open_configurations, _get_connection_client
+from include.Python.dbx.getBoxFile_dbx import _open_configurations, _get_connection_client
 
 #364222667712 testing ─────────────────────────────────────────────
 # CONFIG
