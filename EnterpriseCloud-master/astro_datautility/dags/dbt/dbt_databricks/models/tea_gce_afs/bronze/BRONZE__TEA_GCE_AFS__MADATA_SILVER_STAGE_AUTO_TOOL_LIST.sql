@@ -1,0 +1,141 @@
+/************
+Model file generated from Python utility
+*************/
+
+{{ config(
+	materialized='tel_incremental',
+	incremental_strategy='insert_overwrite',
+	alias='MADATA_SILVER_STAGE_AUTO_TOOL_LIST',
+	transient=false
+) }}
+
+with source_data as (
+	SELECT
+		_FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		try_variant_get(JSONFIELD, '$["Serial_Number"]', 'STRING') AS SERIAL_NUMBER,
+		try_variant_get(JSONFIELD, '$["PF"]', 'STRING') AS PF,
+		try_variant_get(JSONFIELD, '$["ENTITY"]', 'STRING') AS ENTITY,
+		try_variant_get(JSONFIELD, '$["Parent_SN"]', 'STRING') AS PARENT_SN,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["Warranty_Start"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS WARRANTY_START,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["Warranty_End"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS WARRANTY_END,
+		try_variant_get(JSONFIELD, '$["Location"]', 'STRING') AS LOCATION,
+		try_variant_get(JSONFIELD, '$["CEID"]', 'STRING') AS CEID,
+		try_variant_get(JSONFIELD, '$["Process_Node"]', 'STRING') AS PROCESS_NODE,
+		try_variant_get(JSONFIELD, '$["Type"]', 'STRING') AS TYPE,
+		try_variant_get(JSONFIELD, '$["WW"]', 'STRING') AS WW,
+		try_variant_get(JSONFIELD, '$["MOM_ENTITY"]', 'STRING') AS MOM_ENTITY,
+		try_variant_get(JSONFIELD, '$["Fab"]', 'STRING') AS FAB,
+		try_variant_get(JSONFIELD, '$["Bay"]', 'STRING') AS BAY,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["SMOVE_I"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS SMOVE_I,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["AMOVE_I"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS AMOVE_I,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["ASL1"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS ASL1,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["ASL2"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS ASL2,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["AHANDOFF"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS AHANDOFF,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["AACCEPTANCE"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS AACCEPTANCE,
+		try_variant_get(JSONFIELD, '$["install_sts"]', 'STRING') AS INSTALL_STS,
+		try_variant_get(JSONFIELD, '$["Three_CEID"]', 'STRING') AS THREE_CEID,
+		try_variant_get(JSONFIELD, '$["Move_In"]', 'STRING') AS MOVE_IN,
+		try_variant_get(JSONFIELD, '$["wtyE_ww"]', 'STRING') AS WTYE_WW,
+		try_variant_get(JSONFIELD, '$["wtyS_ww"]', 'STRING') AS WTYS_WW,
+		try_variant_get(JSONFIELD, '$["Smove_ww"]', 'STRING') AS SMOVE_WW,
+		try_variant_get(JSONFIELD, '$["Amove_ww"]', 'STRING') AS AMOVE_WW,
+		try_variant_get(JSONFIELD, '$["ASL1_ww"]', 'STRING') AS ASL1_WW,
+		try_variant_get(JSONFIELD, '$["ASL2_ww"]', 'STRING') AS ASL2_WW,
+		try_variant_get(JSONFIELD, '$["AHANDOFF_ww"]', 'STRING') AS AHANDOFF_WW,
+		try_variant_get(JSONFIELD, '$["AACCEPTANCE_ww"]', 'STRING') AS AACCEPTANCE_WW,
+		try_variant_get(JSONFIELD, '$["Move_In_ww"]', 'STRING') AS MOVE_IN_WW,
+		try_variant_get(JSONFIELD, '$["Warranty_Check"]', 'STRING') AS WARRANTY_CHECK
+	FROM {{ source("ADS", "MADATA_SILVER_STAGE_AUTO_TOOL_LIST") }}
+WHERE
+	_FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('ADS', 'MADATA_SILVER_STAGE_AUTO_TOOL_LIST') }} ) 
+),
+
+transform_data as (
+	SELECT
+		_FILEDATE AS _FILEDATE,
+		_FILENAME AS _FILENAME,
+		_UPLOADDATE AS _UPLOADDATE,
+		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
+		SHA2('hash_me') AS _ROW_HASH,
+		SERIAL_NUMBER,
+		PF,
+		ENTITY,
+		PARENT_SN,
+		WARRANTY_START,
+		WARRANTY_END,
+		LOCATION,
+		CEID,
+		PROCESS_NODE,
+		TYPE,
+		WW,
+		MOM_ENTITY,
+		FAB,
+		BAY,
+		SMOVE_I,
+		AMOVE_I,
+		ASL1,
+		ASL2,
+		AHANDOFF,
+		AACCEPTANCE,
+		INSTALL_STS,
+		THREE_CEID,
+		MOVE_IN,
+		WTYE_WW,
+		WTYS_WW,
+		SMOVE_WW,
+		AMOVE_WW,
+		ASL1_WW,
+		ASL2_WW,
+		AHANDOFF_WW,
+		AACCEPTANCE_WW,
+		MOVE_IN_WW,
+		WARRANTY_CHECK
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+		CAST(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		CAST(_AUDIT_LOG_ID AS VARCHAR(128)) AS _AUDIT_LOG_ID,
+		CAST(_ROW_HASH AS VARCHAR(128)) AS _ROW_HASH,
+		SERIAL_NUMBER,
+		PF,
+		ENTITY,
+		PARENT_SN,
+		CAST(WARRANTY_START AS TIMESTAMP_NTZ) AS WARRANTY_START,
+		CAST(WARRANTY_END AS TIMESTAMP_NTZ) AS WARRANTY_END,
+		LOCATION,
+		CEID,
+		PROCESS_NODE,
+		TYPE,
+		WW,
+		MOM_ENTITY,
+		FAB,
+		BAY,
+		CAST(SMOVE_I AS TIMESTAMP_NTZ) AS SMOVE_I,
+		CAST(AMOVE_I AS TIMESTAMP_NTZ) AS AMOVE_I,
+		CAST(ASL1 AS TIMESTAMP_NTZ) AS ASL1,
+		CAST(ASL2 AS TIMESTAMP_NTZ) AS ASL2,
+		CAST(AHANDOFF AS TIMESTAMP_NTZ) AS AHANDOFF,
+		CAST(AACCEPTANCE AS TIMESTAMP_NTZ) AS AACCEPTANCE,
+		INSTALL_STS,
+		THREE_CEID,
+		MOVE_IN,
+		WTYE_WW,
+		WTYS_WW,
+		SMOVE_WW,
+		AMOVE_WW,
+		ASL1_WW,
+		ASL2_WW,
+		AHANDOFF_WW,
+		AACCEPTANCE_WW,
+		MOVE_IN_WW,
+		WARRANTY_CHECK
+	FROM transform_data
+)
+
+SELECT * FROM type_data

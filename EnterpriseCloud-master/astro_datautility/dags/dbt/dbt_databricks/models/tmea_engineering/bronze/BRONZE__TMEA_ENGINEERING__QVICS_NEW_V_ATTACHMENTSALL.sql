@@ -1,0 +1,103 @@
+/************
+Model file generated from Python utility
+*************/
+
+{{ config(
+	materialized='tel_incremental',
+	incremental_strategy='insert_overwrite',
+	alias='QVICS_NEW_V_ATTACHMENTSALL',
+	transient=false,
+	tags=["QVICS"]
+) }}
+
+with source_data as (
+	SELECT
+		_FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		try_variant_get(JSONFIELD, '$["ApplicationID"]', 'NUMBER(38,10)') AS APPLICATIONID,
+		try_variant_get(JSONFIELD, '$["id"]', 'NUMBER(38,10)') AS ID,
+		try_variant_get(JSONFIELD, '$["setid"]', 'NUMBER(38,10)') AS SETID,
+		try_variant_get(JSONFIELD, '$["AttachmentType"]', 'NUMBER(38,10)') AS ATTACHMENTTYPE,
+		try_variant_get(JSONFIELD, '$["name"]', 'STRING') AS NAME,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["createdAt"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS CREATEDAT,
+		try_variant_get(JSONFIELD, '$["createdBy"]', 'STRING') AS CREATEDBY,
+		try_variant_get(JSONFIELD, '$["createdName"]', 'STRING') AS CREATEDNAME,
+		try_variant_get(JSONFIELD, '$["uri"]', 'STRING') AS URI,
+		try_variant_get(JSONFIELD, '$["qvicsNumber"]', 'NUMBER(38,10)') AS QVICSNUMBER,
+		try_variant_get(JSONFIELD, '$["issueSubject"]', 'STRING') AS ISSUESUBJECT,
+		try_variant_get(JSONFIELD, '$["machineModelName"]', 'STRING') AS MACHINEMODELNAME,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["issueCreatedAt"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS ISSUECREATEDAT,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["issueUpdatedAt"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS ISSUEUPDATEDAT,
+		try_variant_get(JSONFIELD, '$["country"]', 'STRING') AS COUNTRY,
+		try_variant_get(JSONFIELD, '$["TroubleID"]', 'NUMBER(38,10)') AS TROUBLEID,
+		try_variant_get(JSONFIELD, '$["MessageID"]', 'NUMBER(38,10)') AS MESSAGEID,
+		try_variant_get(JSONFIELD, '$["messagecategory"]', 'NUMBER(38,10)') AS MESSAGECATEGORY,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["MessageUpdatedAt"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS MESSAGEUPDATEDAT,
+		try_variant_get(JSONFIELD, '$["category"]', 'NUMBER(38,10)') AS CATEGORY
+	FROM {{ source("QVICS", "V_ATTACHMENTSALL") }}
+WHERE
+	_FILEDATE = (SELECT MAX(RUN_TIME) FROM {{ source('QVICS', 'CONTROLTABLE') }} WHERE TABLE_NAME ilike 'V_ATTACHMENTSALL' ) 
+),
+
+transform_data as (
+	SELECT
+		_FILEDATE AS _FILEDATE,
+		_FILENAME AS _FILENAME,
+		_UPLOADDATE AS _UPLOADDATE,
+		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
+		SHA2('hash_me') AS _ROW_HASH,
+		APPLICATIONID,
+		ID,
+		SETID,
+		ATTACHMENTTYPE,
+		NAME,
+		CREATEDAT,
+		CREATEDBY,
+		CREATEDNAME,
+		URI,
+		QVICSNUMBER,
+		ISSUESUBJECT,
+		MACHINEMODELNAME,
+		ISSUECREATEDAT,
+		ISSUEUPDATEDAT,
+		COUNTRY,
+		TROUBLEID,
+		MESSAGEID,
+		MESSAGECATEGORY,
+		MESSAGEUPDATEDAT,
+		CATEGORY
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+		CAST(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		CAST(_AUDIT_LOG_ID AS VARCHAR(128)) AS _AUDIT_LOG_ID,
+		CAST(_ROW_HASH AS VARCHAR(128)) AS _ROW_HASH,
+		CAST(APPLICATIONID AS NUMBER(38,10)) AS APPLICATIONID,
+		CAST(ID AS NUMBER(38,10)) AS ID,
+		CAST(SETID AS NUMBER(38,10)) AS SETID,
+		CAST(ATTACHMENTTYPE AS NUMBER(38,10)) AS ATTACHMENTTYPE,
+		NAME,
+		CAST(CREATEDAT AS TIMESTAMP_NTZ) AS CREATEDAT,
+		CREATEDBY,
+		CREATEDNAME,
+		URI,
+		CAST(QVICSNUMBER AS NUMBER(38,10)) AS QVICSNUMBER,
+		ISSUESUBJECT,
+		MACHINEMODELNAME,
+		CAST(ISSUECREATEDAT AS TIMESTAMP_NTZ) AS ISSUECREATEDAT,
+		CAST(ISSUEUPDATEDAT AS TIMESTAMP_NTZ) AS ISSUEUPDATEDAT,
+		COUNTRY,
+		CAST(TROUBLEID AS NUMBER(38,10)) AS TROUBLEID,
+		CAST(MESSAGEID AS NUMBER(38,10)) AS MESSAGEID,
+		CAST(MESSAGECATEGORY AS NUMBER(38,10)) AS MESSAGECATEGORY,
+		CAST(MESSAGEUPDATEDAT AS TIMESTAMP_NTZ) AS MESSAGEUPDATEDAT,
+		CAST(CATEGORY AS NUMBER(38,10)) AS CATEGORY
+	FROM transform_data
+)
+
+SELECT * FROM type_data

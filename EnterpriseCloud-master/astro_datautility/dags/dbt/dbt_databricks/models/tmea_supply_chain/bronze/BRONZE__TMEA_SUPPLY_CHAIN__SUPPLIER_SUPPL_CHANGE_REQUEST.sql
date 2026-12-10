@@ -1,0 +1,75 @@
+/************
+    Model file generated from TelTool SQL SERVER Ingestion Utility 
+    *************/
+    
+    {{ config(
+            materialized='tel_incremental',
+            incremental_strategy='insert_overwrite',
+            alias='SUPPLIER_SUPPL_CHANGE_REQUEST',
+            unique_key=[],
+            transient=false    
+) }} 
+    
+    with source_data as (
+        SELECT
+        try_variant_get(JSONFIELD, '$["REQUEST_ID"]', 'DECIMAL(38,9)') AS REQUEST_ID, 
+ 	 	try_variant_get(JSONFIELD, '$["ISSUE_NBR"]', 'STRING') AS ISSUE_NBR, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["CREATED_DT"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS CREATED_DT, 
+ 	 	try_variant_get(JSONFIELD, '$["REQUESTER_ID"]', 'DECIMAL(38,9)') AS REQUESTER_ID, 
+ 	 	try_variant_get(JSONFIELD, '$["STATUS"]', 'STRING') AS STATUS, 
+ 	 	try_variant_get(JSONFIELD, '$["HAS_PURCHASING_SPEC"]', 'DECIMAL(38,9)') AS HAS_PURCHASING_SPEC, 
+ 	 	try_variant_get(JSONFIELD, '$["REASON_OTHER"]', 'STRING') AS REASON_OTHER, 
+ 	 	try_variant_get(JSONFIELD, '$["DETAILED_DESCR"]', 'STRING') AS DETAILED_DESCR, 
+ 	 	try_variant_get(JSONFIELD, '$["IS_DATA_ATTACHED"]', 'DECIMAL(38,9)') AS IS_DATA_ATTACHED, 
+ 	 	try_variant_get(JSONFIELD, '$["HAS_ALTERNATIVE_PART"]', 'DECIMAL(38,9)') AS HAS_ALTERNATIVE_PART, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["REQUESTED_CHANGE_DT"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS REQUESTED_CHANGE_DT, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["LAST_ORDER_DURATION"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS LAST_ORDER_DURATION, 
+ 	 	REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["EXPECTED_REPLY_DT"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP AS EXPECTED_REPLY_DT,
+        _FILEDATE,
+		_FILENAME
+        FROM {{ source('SUPPLIER', 'SUPPL_CHANGE_REQUEST') }} AS SUPPL_CHANGE_REQUEST
+        WHERE _FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('SUPPLIER', 'SUPPL_CHANGE_REQUEST') }})
+    ),
+    transform_data as (
+        SELECT
+		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
+        SHA2('hash_me') as _ROW_HASH,
+        _FILEDATE,
+		_FILENAME,
+        REQUEST_ID, 
+ 	 	ISSUE_NBR, 
+ 	 	CREATED_DT, 
+ 	 	REQUESTER_ID, 
+ 	 	STATUS, 
+ 	 	HAS_PURCHASING_SPEC, 
+ 	 	REASON_OTHER, 
+ 	 	DETAILED_DESCR, 
+ 	 	IS_DATA_ATTACHED, 
+ 	 	HAS_ALTERNATIVE_PART, 
+ 	 	REQUESTED_CHANGE_DT, 
+ 	 	LAST_ORDER_DURATION, 
+ 	 	EXPECTED_REPLY_DT
+        FROM source_data
+    ),
+    type_data as (
+        SELECT
+        CAST(_AUDIT_LOG_ID AS VARCHAR(128)) AS _AUDIT_LOG_ID,
+        CAST(_ROW_HASH AS VARCHAR(128)) AS _ROW_HASH,
+        CAST(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		CAST(_FILENAME AS VARCHAR(128)) AS _FILENAME,
+        CAST(REQUEST_ID AS NUMBER(38,0)) AS REQUEST_ID, 
+ 	 	CAST(ISSUE_NBR AS VARCHAR(16777216)) AS ISSUE_NBR, 
+ 	 	CAST(CREATED_DT AS TIMESTAMP_NTZ) AS CREATED_DT, 
+ 	 	CAST(REQUESTER_ID AS NUMBER(38,0)) AS REQUESTER_ID, 
+ 	 	CAST(STATUS AS VARCHAR(16777216)) AS STATUS, 
+ 	 	CAST(HAS_PURCHASING_SPEC AS NUMBER(38,0)) AS HAS_PURCHASING_SPEC, 
+ 	 	CAST(REASON_OTHER AS VARCHAR(16777216)) AS REASON_OTHER, 
+ 	 	CAST(DETAILED_DESCR AS VARCHAR(16777216)) AS DETAILED_DESCR, 
+ 	 	CAST(IS_DATA_ATTACHED AS NUMBER(38,0)) AS IS_DATA_ATTACHED, 
+ 	 	CAST(HAS_ALTERNATIVE_PART AS NUMBER(38,0)) AS HAS_ALTERNATIVE_PART, 
+ 	 	CAST(REQUESTED_CHANGE_DT AS TIMESTAMP_NTZ) AS REQUESTED_CHANGE_DT, 
+ 	 	CAST(LAST_ORDER_DURATION AS TIMESTAMP_NTZ) AS LAST_ORDER_DURATION, 
+ 	 	CAST(EXPECTED_REPLY_DT AS TIMESTAMP_NTZ) AS EXPECTED_REPLY_DT
+        FROM transform_data
+    )
+    SELECT * FROM type_data

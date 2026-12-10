@@ -1,0 +1,57 @@
+{{ config(
+    materialized='tel_incremental',
+    incremental_strategy='insert_overwrite',
+    alias='TELQS_OSUSR_BN7_ADDTIONALDETAILS'
+) }}
+
+with source_data as
+(
+SELECT
+try_variant_get(JSONFIELD, '$["ID"]', 'STRING') AS ID,
+try_variant_get(JSONFIELD, '$["SERVICECONTRACTQUOTEMASTERID"]', 'STRING') AS SERVICECONTRACTQUOTEMASTERID,
+try_variant_get(JSONFIELD, '$["DESCRIPTIONOFWORK"]', 'STRING') AS DESCRIPTIONOFWORK,
+try_variant_get(JSONFIELD, '$["IS_ACTIVE"]', 'STRING') AS IS_ACTIVE,
+try_variant_get(JSONFIELD, '$["CREADTEDBY"]', 'STRING') AS CREADTEDBY,
+try_variant_get(JSONFIELD, '$["UPDATEDBY"]', 'STRING') AS UPDATEDBY,
+try_variant_get(JSONFIELD, '$["CREATEDON"]', 'STRING') AS CREATEDON,
+try_variant_get(JSONFIELD, '$["UPDATEDON"]', 'STRING') AS UPDATEDON,
+try_variant_get(JSONFIELD, '$["AGGREMENTNOTES"]', 'STRING') AS AGGREMENTNOTES
+
+FROM {{ source('LZ_TELQS', 'OSUSR_BN7_ADDTIONALDETAILS') }}
+    WHERE _Filedate = (SELECT MAX(_FileDate) FROM {{ source('LZ_TELQS', 'OSUSR_BN7_ADDTIONALDETAILS') }})
+)
+
+,transform_data as
+(
+SELECT
+'{{ invocation_id }}' AS _AUDIT_LOG_ID,
+ SHA2('hash_me') AS _ROW_HASH,
+ID,
+SERVICECONTRACTQUOTEMASTERID,
+DESCRIPTIONOFWORK,
+IS_ACTIVE,
+CREADTEDBY,
+UPDATEDBY,
+CREATEDON,
+UPDATEDON,
+AGGREMENTNOTES
+FROM source_data
+)
+
+,type_data as 
+(
+SELECT
+_AUDIT_LOG_ID,
+_ROW_HASH,
+ID,
+SERVICECONTRACTQUOTEMASTERID,
+DESCRIPTIONOFWORK,
+IS_ACTIVE,
+CREADTEDBY,
+UPDATEDBY,
+CREATEDON,
+UPDATEDON,
+AGGREMENTNOTES
+from transform_data 
+)
+SELECT * from type_data

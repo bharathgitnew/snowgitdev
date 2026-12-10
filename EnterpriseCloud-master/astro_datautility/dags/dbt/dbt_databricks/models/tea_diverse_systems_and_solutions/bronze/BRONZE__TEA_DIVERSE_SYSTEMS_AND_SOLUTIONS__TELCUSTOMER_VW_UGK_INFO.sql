@@ -1,0 +1,81 @@
+/************
+Model file generated from Python utility
+*************/
+
+{{ config(
+	materialized='tel_incremental',
+	incremental_strategy='insert_overwrite',
+	alias='TELCUSTOMER_VW_UGK_INFO',
+	transient=false
+) }}
+
+with source_data as (
+	SELECT
+		_FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		try_variant_get(JSONFIELD, '$["TEL_REGION"]', 'STRING') AS TEL_REGION,
+		try_variant_get(JSONFIELD, '$["BUSINESS_PARTNER_ID"]', 'NUMBER(38,10)') AS BUSINESS_PARTNER_ID,
+		try_variant_get(JSONFIELD, '$["EMPLOYER_ID"]', 'NUMBER(38,10)') AS EMPLOYER_ID,
+		try_variant_get(JSONFIELD, '$["BIS_CUSTOMER_CODE"]', 'STRING') AS BIS_CUSTOMER_CODE,
+		try_variant_get(JSONFIELD, '$["COMPANY_NAME"]', 'STRING') AS COMPANY_NAME,
+		try_variant_get(JSONFIELD, '$["FIRST_NAME"]', 'STRING') AS FIRST_NAME,
+		try_variant_get(JSONFIELD, '$["LAST_NAME"]', 'STRING') AS LAST_NAME,
+		try_variant_get(JSONFIELD, '$["EMAIL"]', 'STRING') AS EMAIL,
+		REGEXP_REPLACE(try_variant_get(JSONFIELD, '$["VIEW_DT"]', 'STRING'), '\/Date\\(|\\)\/', '')::TIMESTAMP_NTZ AS VIEW_DT,
+		try_variant_get(JSONFIELD, '$["BU"]', 'STRING') AS BU,
+		try_variant_get(JSONFIELD, '$["DOC_NUMBER"]', 'STRING') AS DOC_NUMBER,
+		try_variant_get(JSONFIELD, '$["TITLE"]', 'STRING') AS TITLE,
+		try_variant_get(JSONFIELD, '$["LANGUAGE"]', 'STRING') AS LANGUAGE
+	FROM {{ source("TELCUSTOMER_DIVERSESYSTEMS", "VW_UGK_INFO") }}
+WHERE
+	_FILEDATE = (SELECT MAX(RUN_TIME) FROM {{ source('TELCUSTOMER_DIVERSESYSTEMS', 'CONTROLTABLE') }} WHERE TABLE_NAME = 'VW_UGK_INFO' ) 
+),
+
+transform_data as (
+	SELECT
+		_FILEDATE AS _FILEDATE,
+		_FILENAME AS _FILENAME,
+		_UPLOADDATE AS _UPLOADDATE,
+		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
+		SHA2('hash_me') AS _ROW_HASH,
+		TEL_REGION,
+		BUSINESS_PARTNER_ID,
+		EMPLOYER_ID,
+		BIS_CUSTOMER_CODE,
+		COMPANY_NAME,
+		FIRST_NAME,
+		LAST_NAME,
+		EMAIL,
+		VIEW_DT,
+		BU,
+		DOC_NUMBER,
+		TITLE,
+		LANGUAGE
+	FROM source_data
+),
+
+type_data as (
+	SELECT
+		CAST(_FILEDATE AS TIMESTAMP_NTZ) AS _FILEDATE,
+		_FILENAME,
+		_UPLOADDATE,
+		CAST(_AUDIT_LOG_ID AS VARCHAR(128)) AS _AUDIT_LOG_ID,
+		CAST(_ROW_HASH AS VARCHAR(128)) AS _ROW_HASH,
+		TEL_REGION,
+		CAST(BUSINESS_PARTNER_ID AS NUMBER(38,10)) AS BUSINESS_PARTNER_ID,
+		CAST(EMPLOYER_ID AS NUMBER(38,10)) AS EMPLOYER_ID,
+		BIS_CUSTOMER_CODE,
+		COMPANY_NAME,
+		FIRST_NAME,
+		LAST_NAME,
+		EMAIL,
+		CAST(VIEW_DT AS TIMESTAMP_NTZ) AS VIEW_DT,
+		BU,
+		DOC_NUMBER,
+		TITLE,
+		LANGUAGE
+	FROM transform_data
+)
+
+SELECT * FROM type_data

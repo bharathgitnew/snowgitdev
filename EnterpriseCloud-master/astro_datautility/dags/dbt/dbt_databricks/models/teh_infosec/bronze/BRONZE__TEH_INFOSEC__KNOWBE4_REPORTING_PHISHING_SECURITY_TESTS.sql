@@ -1,0 +1,135 @@
+{{ config(
+    materialized='tel_incremental',
+    incremental_strategy='insert_overwrite',
+    alias='KNOWBE4_REPORTING_PHISHING_SECURITY_TESTS'
+) }}
+
+with source_data as
+(
+    SELECT
+        _FILENAME,
+        _FILEDATE,
+        try_variant_get(JSONFIELD, '$["attachment_open_count"]', 'STRING') as ATTACHMENT_OPEN_COUNT,
+        try_variant_get(JSONFIELD, '$["bounced_count"]', 'STRING') as BOUNCED_COUNT,
+        try_variant_get(JSONFIELD, '$["campaign_id"]', 'STRING') as CAMPAIGN_ID,
+        categories_data.value:category_id::string as CATEGORY_ID,
+        categories_data.value:name::string as CATEGORY_NAME,
+        try_variant_get(JSONFIELD, '$["clicked_count"]', 'STRING') as CLICKED_COUNT,
+        try_variant_get(JSONFIELD, '$["data_entered_count"]', 'STRING') as DATA_ENTERED_COUNT,
+        try_variant_get(JSONFIELD, '$["delivered_count"]', 'STRING') as DELIVERED_COUNT,
+        try_variant_get(JSONFIELD, '$["duration"]', 'STRING') as DURATION,
+        groups_data.value:group_id::string as GROUP_ID,
+        groups_data.value:name::string as GROUP_NAME,        
+        try_variant_get(JSONFIELD, '$["landing_page.id"]', 'STRING') as LANDING_PAGE_ID,
+        try_variant_get(JSONFIELD, '$["landing_page.name"]', 'STRING') as LANDING_PAGE_NAME,
+        try_variant_get(JSONFIELD, '$["macro_enabled_count"]', 'STRING') as MACRO_ENABLED_COUNT,
+        try_variant_get(JSONFIELD, '$["name"]', 'STRING') as NAME,
+        try_variant_get(JSONFIELD, '$["opened_count"]', 'STRING') as OPENED_COUNT,
+        try_variant_get(JSONFIELD, '$["phish_prone_percentage"]', 'STRING') as PHISH_PRONE_PERCENTAGE,
+        try_variant_get(JSONFIELD, '$["pst_id"]', 'STRING') as PST_ID,      
+        try_variant_get(JSONFIELD, '$["qr_code_scanned_count"]', 'STRING') as QR_CODE_SCANNED_COUNT, 
+        try_variant_get(JSONFIELD, '$["replied_count"]', 'STRING') as REPLIED_COUNT,
+        try_variant_get(JSONFIELD, '$["reported_count"]', 'STRING') as REPORTED_COUNT,
+        try_variant_get(JSONFIELD, '$["scheduled_count"]', 'STRING') as SCHEDULED_COUNT,
+        try_variant_get(JSONFIELD, '$["started_at"]', 'STRING') as STARTED_AT,
+        try_variant_get(JSONFIELD, '$["status"]', 'STRING') as STATUS,
+        try_variant_get(JSONFIELD, '$["template.difficulty"]', 'STRING') as TEMPLATE_DIFFICULTY,
+        try_variant_get(JSONFIELD, '$["template.id"]', 'STRING') as TEMPLATE_ID,
+        try_variant_get(JSONFIELD, '$["template.name"]', 'STRING') as TEMPLATE_NAME,
+        try_variant_get(JSONFIELD, '$["template.type"]', 'STRING') as TEMPLATE_TYPE
+    FROM {{ source("KNOWBE4", "REPORTING_PHISHING_SECURITY_TESTS") }} Security_Tests,
+        LATERAL FLATTEN (input => Security_Tests.try_variant_get(JSONFIELD, '$["categories"]', 'STRING')) categories_data,
+        LATERAL FLATTEN (input => Security_Tests.try_variant_get(JSONFIELD, '$["groups"]', 'STRING')) groups_data
+    QUALIFY (ROW_NUMBER() OVER (PARTITION BY try_variant_get(JSONFIELD, '$["campaign_id"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["name"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["landing_page"]', 'STRING').id,
+                                    try_variant_get(JSONFIELD, '$["landing_page"]', 'STRING').name,
+                                    try_variant_get(JSONFIELD, '$["phish_prone_percentage"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["pst_id"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["started_at"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["status"]', 'STRING'),
+                                    try_variant_get(JSONFIELD, '$["template"]', 'STRING').id,
+                                    try_variant_get(JSONFIELD, '$["template"]', 'STRING').name,
+                                    try_variant_get(JSONFIELD, '$["template"]', 'STRING').type,
+                                    categories_data.value:category_id,
+                                    categories_data.value:name,
+                                    groups_data.value:group_id,
+                                    groups_data.value:name
+                                ORDER BY _filedate DESC) = 1)
+)
+
+,transform_data as
+(
+    SELECT
+        _FILENAME,
+        _FILEDATE,
+        '{{ invocation_id }}' AS _AUDIT_LOG_ID,
+        SHA2('hash_me') as _ROW_HASH,
+        CAMPAIGN_ID,
+        NAME,
+        STARTED_AT,
+        STATUS,
+        TEMPLATE_DIFFICULTY,
+        TEMPLATE_ID,
+        TEMPLATE_NAME,
+        TEMPLATE_TYPE,
+        LANDING_PAGE_ID,
+        LANDING_PAGE_NAME,
+        CATEGORY_ID,
+        CATEGORY_NAME,
+        GROUP_ID,
+        GROUP_NAME,  
+        PST_ID,    
+        PHISH_PRONE_PERCENTAGE,    
+        ATTACHMENT_OPEN_COUNT,
+        BOUNCED_COUNT,
+        CLICKED_COUNT,
+        DATA_ENTERED_COUNT,
+        DELIVERED_COUNT,
+        DURATION,    
+        MACRO_ENABLED_COUNT,
+        OPENED_COUNT,
+        QR_CODE_SCANNED_COUNT, 
+        REPLIED_COUNT,
+        REPORTED_COUNT,
+        SCHEDULED_COUNT
+    FROM source_data
+)
+,type_data as 
+(
+    select
+        _FILENAME,
+        _FILEDATE,
+        cast(_AUDIT_LOG_ID as varchar(128)) as _AUDIT_LOG_ID,
+        cast(_ROW_HASH as varchar(128)) as _ROW_HASH,
+        CAMPAIGN_ID,
+        NAME,
+        STARTED_AT,
+        STATUS,
+        TEMPLATE_DIFFICULTY,
+        TEMPLATE_ID,
+        TEMPLATE_NAME,
+        TEMPLATE_TYPE,
+        LANDING_PAGE_ID,
+        LANDING_PAGE_NAME,
+        CATEGORY_ID,
+        CATEGORY_NAME,
+        GROUP_ID,
+        GROUP_NAME,  
+        PST_ID,    
+        PHISH_PRONE_PERCENTAGE,    
+        ATTACHMENT_OPEN_COUNT,
+        BOUNCED_COUNT,
+        CLICKED_COUNT,
+        DATA_ENTERED_COUNT,
+        DELIVERED_COUNT,
+        DURATION,    
+        MACRO_ENABLED_COUNT,
+        OPENED_COUNT,
+        QR_CODE_SCANNED_COUNT, 
+        REPLIED_COUNT,
+        REPORTED_COUNT,
+        SCHEDULED_COUNT
+    from transform_data
+    )
+select * from type_data

@@ -1,0 +1,151 @@
+/************
+	Model file generated from SAPAPIUtility 
+	*************/
+
+	
+	{{ config(
+    	  materialized='tel_incremental',
+    	  incremental_strategy='insert_overwrite',
+    	  alias='SAPAPI_ZCDV_T_CMTU222_AUAK',
+    	  unique_key = [''],
+    	  tags=["finance"],
+    	  transient=false	
+) }} 
+
+	with source_data as ( 
+    SELECT
+        _FILEDATE,
+        _FILENAME,
+		try_variant_get(JSONFIELD, '$["Mandt"]', 'STRING') AS MANDT,
+		try_variant_get(JSONFIELD, '$["belnr"]', 'STRING') AS BELNR,
+		try_variant_get(JSONFIELD, '$["KOKRS"]', 'STRING') AS KOKRS,
+		try_variant_get(JSONFIELD, '$["BUDAT"]', 'STRING') AS BUDAT,
+		try_variant_get(JSONFIELD, '$["BZDAT"]', 'STRING') AS BZDAT,
+		try_variant_get(JSONFIELD, '$["CPUDT"]', 'STRING') AS CPUDT,
+		try_variant_get(JSONFIELD, '$["WSDAT"]', 'STRING') AS WSDAT,
+		try_variant_get(JSONFIELD, '$["KURST"]', 'STRING') AS KURST,
+		try_variant_get(JSONFIELD, '$["GJAHR"]', 'STRING') AS GJAHR,
+		try_variant_get(JSONFIELD, '$["PERIO"]', 'STRING') AS PERIO,
+		try_variant_get(JSONFIELD, '$["PERBZ"]', 'STRING') AS PERBZ,
+		try_variant_get(JSONFIELD, '$["OBJNR"]', 'STRING') AS OBJNR,
+		try_variant_get(JSONFIELD, '$["STFLG"]', 'STRING') AS STFLG,
+		try_variant_get(JSONFIELD, '$["STBEL"]', 'STRING') AS STBEL,
+		try_variant_get(JSONFIELD, '$["STOKZ"]', 'STRING') AS STOKZ,
+		try_variant_get(JSONFIELD, '$["ABSCH"]', 'STRING') AS ABSCH,
+		try_variant_get(JSONFIELD, '$["URSCH"]', 'STRING') AS URSCH,
+		try_variant_get(JSONFIELD, '$["GMENG"]', 'STRING') AS GMENG,
+		try_variant_get(JSONFIELD, '$["GEINH"]', 'STRING') AS GEINH,
+		try_variant_get(JSONFIELD, '$["ANALG"]', 'STRING') AS ANALG,
+		try_variant_get(JSONFIELD, '$["ABRNR"]', 'STRING') AS ABRNR,
+		try_variant_get(JSONFIELD, '$["KSTAR"]', 'STRING') AS KSTAR,
+		try_variant_get(JSONFIELD, '$["ERSCH"]', 'STRING') AS ERSCH,
+		try_variant_get(JSONFIELD, '$["SAPRL"]', 'STRING') AS SAPRL,
+		try_variant_get(JSONFIELD, '$["AWSYS"]', 'STRING') AS AWSYS,
+		try_variant_get(JSONFIELD, '$["CO_VAART"]', 'STRING') AS CO_VAART,
+		try_variant_get(JSONFIELD, '$["BUPERIO"]', 'STRING') AS BUPERIO,
+		try_variant_get(JSONFIELD, '$["BUGJAHR"]', 'STRING') AS BUGJAHR,
+		try_variant_get(JSONFIELD, '$["TIMESTMP"]', 'STRING') AS TIMESTMP,
+		try_variant_get(JSONFIELD, '$["PERIO_F"]', 'STRING') AS PERIO_F,
+		try_variant_get(JSONFIELD, '$["PERIO_T"]', 'STRING') AS PERIO_T,
+		try_variant_get(JSONFIELD, '$["VERSN"]', 'STRING') AS VERSN,
+		try_variant_get(JSONFIELD, '$["WRTTP"]', 'STRING') AS WRTTP,
+		try_variant_get(JSONFIELD, '$["BLDAT"]', 'STRING') AS BLDAT,
+		try_variant_get(JSONFIELD, '$["ADDCURR"]', 'STRING') AS ADDCURR,
+		try_variant_get(JSONFIELD, '$["LDGRP"]', 'STRING') AS LDGRP
+    FROM {{ source('SAPAPI','ZCDV_T_CMTU222_AUAK') }}
+    where _FILEDATE = (select ifnull(try_to_timestamp_ntz(max(MAX_FILE_DATE), 'YYYY-MM-DD_hh_mi_ss_ff6'), '1970-01-01') from {{ source('SAPAPI', 'CONTROLTABLE') }} where TABLE_NAME = 'ZCDV_T_CMTU222')
+
+	),
+	
+	transform_data as (
+    SELECT
+        _FILEDATE AS _FILEDATE,
+        _FILENAME AS _FILENAME,
+        '{{ invocation_id }}' AS AUDIT_LOG_ID,
+        SHA2('hash_me') AS _ROW_HASH,
+		MANDT as MANDT,
+		BELNR as BELNR,
+		PERIO as PERIO,
+		PERBZ as PERBZ,
+		OBJNR as OBJNR,
+		STFLG as STFLG,
+		STBEL as STBEL,
+		STOKZ as STOKZ,
+		ABSCH as ABSCH,
+		URSCH as URSCH,
+		GMENG as GMENG,
+		GEINH as GEINH,
+		ANALG as ANALG,
+		ABRNR as ABRNR,
+		KSTAR as KSTAR,
+		ERSCH as ERSCH,
+		SAPRL as SAPRL,
+		AWSYS as AWSYS,
+		CO_VAART as CO_VAART,
+		BUPERIO as BUPERIO,
+		BUGJAHR as BUGJAHR,
+		TIMESTMP as TIMESTMP,
+		KOKRS as KOKRS,
+		PERIO_F as PERIO_F,
+		PERIO_T as PERIO_T,
+		VERSN as VERSN,
+		WRTTP as WRTTP,
+		BLDAT as BLDAT,
+		ADDCURR as ADDCURR,
+		LDGRP as LDGRP,
+		BUDAT as BUDAT,
+		BZDAT as BZDAT,
+		CPUDT as CPUDT,
+		WSDAT as WSDAT,
+		KURST as KURST,
+		GJAHR as GJAHR
+    FROM source_data 
+),
+
+type_data as (
+    SELECT
+        _FILEDATE,
+        _FILENAME,
+        AUDIT_LOG_ID,
+        _ROW_HASH,
+		MANDT,
+		BELNR,
+		PERIO,
+		PERBZ,
+		OBJNR,
+		STFLG,
+		STBEL,
+		STOKZ,
+		ABSCH,
+		URSCH,
+		GMENG,
+		GEINH,
+		ANALG,
+		ABRNR,
+		KSTAR,
+		ERSCH,
+		SAPRL,
+		AWSYS,
+		CO_VAART,
+		BUPERIO,
+		BUGJAHR,
+		TIMESTMP,
+		KOKRS,
+		PERIO_F,
+		PERIO_T,
+		VERSN,
+		WRTTP,
+		BLDAT,
+		ADDCURR,
+		LDGRP,
+		BUDAT,
+		BZDAT,
+		CPUDT,
+		WSDAT,
+		KURST,
+		GJAHR
+    FROM transform_data 
+)
+
+	select * from type_data
+

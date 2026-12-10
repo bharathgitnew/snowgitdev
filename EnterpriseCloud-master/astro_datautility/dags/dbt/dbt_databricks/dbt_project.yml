@@ -42,6 +42,282 @@ models:
       gold:
         +schema: gold_tea_direct_purchasing
 
+    tea_diverse_systems_and_solutions:
+      bronze:
+        +schema: bronze_tea_diverse_systems_and_solutions
+
+    tea_gce_afs:
+      bronze:
+        +schema: bronze_tea_gce_afs
+      silver:
+        +schema: silver_tea_gce_afs
+      gold:
+        +schema: gold_tea_gce_afs
+
+    tea_intel_sms:
+      bronze:
+        +schema: bronze_tea_intel_sms
+      silver:
+        +schema: silver_tea_intel_sms
+      gold:
+        +schema: gold_tea_intel_sms
+
+    tea_logistics:
+      bronze:
+        +schema: bronze_tea_logistics
+      silver:
+        +schema: silver_tea_logistics
+      gold:
+        +schema: gold_tea_logistics
+
+    tea_planning:
+      bronze:
+        +schema: bronze_tea_planning
+      silver:
+        +schema: silver_tea_planning
+      gold:
+        +schema: gold_tea_planning
+
+    tea_sales_revenue:
+      bronze:
+        +schema: bronze_tea_sales_revenue
+      silver:
+        +schema: silver_tea_sales_revenue
+      gold:
+        +schema: gold_tea_sales_revenue
+
+    tea_service:
+      bronze:
+        +schema: bronze_tea_service
+      silver:
+        +schema: silver_tea_service
+      gold:
+        +schema: gold_tea_service
+
+    tea_spares_revenue:
+      bronze:
+        +schema: bronze_tea_spares_revenue
+      silver:
+        +schema: silver_tea_spares_revenue
+      gold:
+        +schema: gold_tea_spares_revenue
+
+    tea_strategic_business_operations:
+      bronze:
+        +schema: bronze_tea_strategic_business_operations
+      silver:
+        +schema: silver_tea_strategic_business_operations
+      gold:
+        +schema: gold_tea_strategic_business_operations
+
+    tea_technical_support:
+      bronze:
+        +schema: bronze_tea_technical_support
+      silver:
+        +schema: silver_tea_technical_support
+      gold:
+        +schema: gold_tea_technical_support
+
+    tea_technical_training:
+      bronze:
+        +schema: bronze_tea_technical_training
+      silver:
+        +schema: silver_tea_technical_training
+      gold:
+        +schema: gold_tea_technical_training
+
+    tea_threepl_operations:
+      bronze:
+        +schema: bronze_tea_threepl_operations
+      silver:
+        +schema: silver_tea_threepl_operations
+      gold:
+        +schema: gold_tea_threepl_operations
+
+    tee_sales_service_admin:
+      bronze:
+        +schema: bronze_tee_sales_service_admin
+      silver:
+        +schema: silver_tee_sales_service_admin
+      gold:
+        +schema: gold_tee_sales_service_admin
+
+    tee_spares_support:
+      bronze:
+        +schema: bronze_tee_spares_support
+      silver:
+        +schema: silver_tee_spares_support
+
+    teh_applications:
+      bronze:
+        +schema: bronze_teh_applications
+      silver:
+        +schema: silver_teh_applications
+      gold:
+        +schema: gold_teh_applications
+
+    teh_data_ops:
+      bronze:
+        +schema: bronze_teh_data_ops
+      silver:
+        +schema: silver_teh_data_ops
+      gold:
+        +schema: gold_teh_data_ops
+
+    teh_ehs:
+      bronze:
+        +schema: bronze_teh_ehs
+      silver:
+        +schema: silver_teh_ehs
+      gold:
+        +schema: gold_teh_ehs
+
+    teh_equipment_sales:
+      bronze:
+        +schema: bronze_teh_equipment_sales
+      silver:
+        +schema: silver_teh_equipment_sales
+      gold:
+        +schema: gold_teh_equipment_sales
+
+    teh_finance:
+      bronze:
+        +schema: bronze_teh_finance
+      silver:
+        +schema: silver_teh_finance
+      gold:
+        +schema: gold_teh_finance
+
+    teh_human_resources:
+      bronze:
+        +schema: bronze_teh_human_resources
+      silver:
+        +schema: silver_teh_human_resources
+
+    teh_infosec:
+      bronze:
+        +schema: bronze_teh_infosec
+      silver:
+        +schema: silver_teh_infosec
+      gold:
+        +schema: gold_teh_infosec
+
+    teh_international_trade:
+      bronze:
+        +schema: bronze_teh_international_trade
+      silver:
+        +schema: silver_teh_international_trade
+      gold:
+        +schema: gold_teh_international_trade
+
+    teh_procurement:
+      bronze:
+        +schema: bronze_teh_procurement
+      silver:
+        +schema: silver_teh_procurement
+      gold:
+        +schema: gold_teh_procurement
+
+    teh_product_support:
+      bronze:
+        +schema: bronze_teh_product_support
+      silver:
+        +schema: silver_teh_product_support
+      gold:
+        +schema: gold_teh_product_support
+
+    teh_revenue_cogs:
+      bronze:
+        +schema: bronze_teh_revenue_cogs
+      silver:
+        +schema: silver_teh_revenue_cogs
+      gold:
+        +schema: gold_teh_revenue_cogs
+
+    teh_sales_to_installation:
+      bronze:
+        +schema: bronze_teh_sales_to_installation
+      silver:
+        +schema: silver_teh_sales_to_installation
+      gold:
+        +schema: gold_teh_sales_to_installation
+
+    teh_support_services:
+      bronze:
+        +schema: bronze_teh_support_services
+      silver:
+        +schema: silver_teh_support_services
+      gold:
+        +schema: gold_teh_support_services
+
+    tmea_engineering:
+      bronze:
+        +schema: bronze_tmea_engineering
+      silver:
+        +schema: silver_tmea_engineering
+      gold:
+        +schema: gold_tmea_engineering
+
+    tmea_equipment_sales:
+      bronze:
+        +schema: bronze_tmea_equipment_sales
+      silver:
+        +schema: silver_tmea_equipment_sales
+      gold:
+        +schema: gold_tmea_equipment_sales
+
+    tmea_finance:
+      bronze:
+        +schema: bronze_tmea_finance
+      silver:
+        +schema: silver_tmea_finance
+      gold:
+        +schema: gold_tmea_finance
+
+    tmea_manufacturing:
+      bronze:
+        +schema: bronze_tmea_manufacturing
+      silver:
+        +schema: silver_tmea_manufacturing
+      gold:
+        +schema: gold_tmea_manufacturing
+
+    tmea_product_support_group:
+      bronze:
+        +schema: bronze_tmea_product_support_group
+      silver:
+        +schema: silver_tmea_product_support_group
+      gold:
+        +schema: gold_tmea_product_support_group
+
+    tmea_quality:
+      bronze:
+        +schema: bronze_tmea_quality
+      silver:
+        +schema: silver_tmea_quality
+      gold:
+        +schema: gold_tmea_quality
+
+    tmea_safety:
+      bronze:
+        +schema: bronze_tmea_safety
+      silver:
+        +schema: silver_tmea_safety
+      gold:
+        +schema: gold_tmea_safety
+
+    tmea_supply_chain:
+      bronze:
+        +schema: bronze_tmea_supply_chain
+      silver:
+        +schema: silver_tmea_supply_chain
+      gold:
+        +schema: gold_tmea_supply_chain
+
+    ttca_quality:
+      bronze:
+        +schema: bronze_ttca_quality
+
 # flags:
 #   require_generic_test_arguments_property: false
 

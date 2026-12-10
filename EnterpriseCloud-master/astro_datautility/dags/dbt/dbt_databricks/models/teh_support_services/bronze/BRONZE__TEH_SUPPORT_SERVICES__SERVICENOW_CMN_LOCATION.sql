@@ -1,0 +1,102 @@
+{{ config(
+    alias = 'SERVICENOW_CMN_LOCATION',
+    materialized = 'tel_incremental',
+    incremental_strategy = 'merge',
+    unique_key = ['SYS_ID'],
+) }}
+
+with source_data as (
+    select
+        _FILEDATE,
+        try_variant_get(JSONFIELD, '$["sys_id"]', 'VARCHAR(16777216)') as SYS_ID,
+        try_variant_get(JSONFIELD, '$["sys_created_on"]', 'STRING') as SYS_CREATED_ON,
+        try_variant_get(JSONFIELD, '$["sys_created_by"]', 'STRING') as SYS_CREATED_BY,
+        try_variant_get(JSONFIELD, '$["sys_updated_on"]', 'STRING') as SYS_UPDATED_ON,
+        try_variant_get(JSONFIELD, '$["sys_updated_by"]', 'STRING') as SYS_UPDATED_BY,
+        try_variant_get(JSONFIELD, '$["sys_mod_count"]', 'STRING') as SYS_MOD_COUNT,        
+        try_variant_get(JSONFIELD, '$["country"]', 'STRING') as COUNTRY,
+        try_variant_get(JSONFIELD, '$["parent"]', 'STRING') as PARENT,
+        try_variant_get(JSONFIELD, '$["cmn_location_type"]', 'STRING') as CMN_LOCATION_TYPE,
+        try_variant_get(JSONFIELD, '$["city"]', 'STRING') as CITY,
+        try_variant_get(JSONFIELD, '$["latitude"]', 'STRING') as LATITUDE,
+        try_variant_get(JSONFIELD, '$["primary_location"]', 'STRING') as PRIMARY_LOCATION,
+        try_variant_get(JSONFIELD, '$["managed_by_group"]', 'STRING') as MANAGED_BY_GROUP,
+        try_variant_get(JSONFIELD, '$["life_cycle_stage_status"]', 'STRING') as LIFE_CYCLE_STAGE_STATUS,
+        try_variant_get(JSONFIELD, '$["stock_room"]', 'STRING') as STOCK_ROOM,
+        try_variant_get(JSONFIELD, '$["street"]', 'STRING') as STREET,
+        try_variant_get(JSONFIELD, '$["contact"]', 'STRING') as CONTACT,
+        try_variant_get(JSONFIELD, '$["phone_territory"]', 'STRING') as PHONE_TERRITORY,
+        try_variant_get(JSONFIELD, '$["company"]', 'STRING') as COMPANY,
+        try_variant_get(JSONFIELD, '$["lat_long_error"]', 'STRING') as LAT_LONG_ERROR,
+        try_variant_get(JSONFIELD, '$["state"]', 'STRING') as STATE,
+        try_variant_get(JSONFIELD, '$["longitude"]', 'STRING') as LONGITUDE,
+        try_variant_get(JSONFIELD, '$["zip"]', 'STRING') as ZIP,
+        try_variant_get(JSONFIELD, '$["duplicate"]', 'STRING') as DUPLICATE,
+        try_variant_get(JSONFIELD, '$["sys_tags"]', 'STRING') as SYS_TAGS,
+        try_variant_get(JSONFIELD, '$["time_zone"]', 'STRING') as TIME_ZONE,
+        try_variant_get(JSONFIELD, '$["cmn_location_source"]', 'STRING') as CMN_LOCATION_SOURCE,
+        try_variant_get(JSONFIELD, '$["full_name"]', 'STRING') as FULL_NAME,
+        try_variant_get(JSONFIELD, '$["fax_phone"]', 'STRING') as FAX_PHONE,
+        try_variant_get(JSONFIELD, '$["phone"]', 'STRING') as PHONE,
+        try_variant_get(JSONFIELD, '$["name"]', 'STRING') as NAME,
+        try_variant_get(JSONFIELD, '$["parent_hp1"]', 'STRING') as PARENT_HP1,
+        try_variant_get(JSONFIELD, '$["life_cycle_stage"]', 'STRING') as LIFE_CYCLE_STAGE,
+        try_variant_get(JSONFIELD, '$["coordinates_retrieved_on"]', 'STRING') as COORDINATES_RETRIEVED_ON,
+    from {{ source('SERVICENOW', 'CMN_LOCATION') }} 
+    where _FILEDATE > ifnull((select max(_FILEDATE) from {{ this }}), '1970-01-01')
+    qualify row_number() over (partition by SYS_ID order by _FILEDATE desc, _UPLOADDATE desc) = 1
+),
+
+transform_data as (
+    select 
+        '{{ invocation_id }}' AS _AUDIT_LOG_ID,
+        SHA2('hash_me') AS _ROW_HASH,
+        current_timestamp()::timestamp_ntz as _REFRESHDATE,
+        *,
+    from source_data
+),
+
+type_data as (
+    select 
+        _AUDIT_LOG_ID,
+        _ROW_HASH,
+        _FILEDATE,
+        _REFRESHDATE,
+        SYS_ID::VARCHAR(16777216) as SYS_ID,
+        convert_timezone('UTC', 'America/Chicago', SYS_CREATED_ON) as SYS_CREATED_ON,
+        SYS_CREATED_BY::VARCHAR(16777216) as SYS_CREATED_BY,
+        convert_timezone('UTC', 'America/Chicago', SYS_UPDATED_ON) as SYS_UPDATED_ON,
+        SYS_UPDATED_BY::VARCHAR(16777216) as SYS_UPDATED_BY,
+        SYS_MOD_COUNT::NUMBER(38,0) as SYS_MOD_COUNT,
+        COUNTRY::VARCHAR(16777216) as COUNTRY,
+        PARENT::VARCHAR(16777216) as PARENT,
+        CMN_LOCATION_TYPE::VARCHAR(16777216) as CMN_LOCATION_TYPE,
+        CITY::VARCHAR(16777216) as CITY,
+        LATITUDE::NUMBER(38,10) as LATITUDE,
+        PRIMARY_LOCATION::VARCHAR(16777216) as PRIMARY_LOCATION,
+        MANAGED_BY_GROUP::VARCHAR(16777216) as MANAGED_BY_GROUP,
+        LIFE_CYCLE_STAGE_STATUS::VARCHAR(16777216) as LIFE_CYCLE_STAGE_STATUS,
+        STOCK_ROOM::BOOLEAN as STOCK_ROOM,
+        STREET::VARCHAR(16777216) as STREET,
+        CONTACT::VARCHAR(16777216) as CONTACT,
+        PHONE_TERRITORY::VARCHAR(16777216) as PHONE_TERRITORY,
+        COMPANY::VARCHAR(16777216) as COMPANY,
+        LAT_LONG_ERROR::VARCHAR(16777216) as LAT_LONG_ERROR,
+        STATE::VARCHAR(16777216) as STATE,
+        LONGITUDE::NUMBER(38,10) as LONGITUDE,
+        ZIP::VARCHAR(16777216) as ZIP,
+        DUPLICATE::BOOLEAN as DUPLICATE,
+        SYS_TAGS::VARCHAR(16777216) as SYS_TAGS,
+        TIME_ZONE::VARCHAR(16777216) as TIME_ZONE,
+        CMN_LOCATION_SOURCE::VARCHAR(16777216) as CMN_LOCATION_SOURCE,
+        FULL_NAME::VARCHAR(16777216) as FULL_NAME,
+        FAX_PHONE::VARCHAR(16777216) as FAX_PHONE,
+        PHONE::VARCHAR(16777216) as PHONE,
+        NAME::VARCHAR(16777216) as NAME,
+        PARENT_HP1::VARCHAR(16777216) as PARENT_HP1,
+        LIFE_CYCLE_STAGE::VARCHAR(16777216) as LIFE_CYCLE_STAGE,
+        convert_timezone('UTC', 'America/Chicago', COORDINATES_RETRIEVED_ON) as COORDINATES_RETRIEVED_ON,
+    from transform_data
+)
+
+select * from type_data
