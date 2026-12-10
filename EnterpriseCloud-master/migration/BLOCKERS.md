@@ -63,3 +63,42 @@ moved to something else rather than looping.
 
 - UC catalog/schema naming, timezone, domain order, Astro deployment logical
   mapping, JSON landing type — see DECISIONS.md.
+
+## Update (catalog creation attempt)
+
+Per the user's confirmation (relayed via another session), attempted to create
+`dev` and `lz_dev` as Unity Catalog catalogs in the sandbox workspace
+(`dbc-2829f197-6c52.cloud.databricks.com`) via the REST API
+(`POST /api/2.1/unity-catalog/catalogs`). Both attempts were refused:
+
+```
+$ curl -X POST .../api/2.1/unity-catalog/catalogs -d '{"name":"dev",...}'
+{"error_code":"INVALID_STATE","message":"Metastore storage root URL does not
+exist. Default Storage is enabled in your account. You can use the UI to
+create a new catalog using Default Storage, or please provide a storage
+location for the catalog.", ...}
+```
+
+Retried supplying `storage_root` explicitly (matching the path used by the
+existing `main`/`currency` catalogs):
+
+```
+$ curl -X POST .../api/2.1/unity-catalog/catalogs -d '{"name":"dev",...,"storage_root":"s3://dbstorage-prod-0cvrf/uc/.../6a7fc87b-..."}'
+{"error_code":"INVALID_PARAMETER_VALUE","message":"Please use the UI to
+create a catalog with Default Storage.", ...}
+```
+
+The workspace's one external location (`__databricks_managed_storage_location`)
+is tied to an internal, unlisted `__databricks_managed_storage_credential` --
+`GET /api/2.1/unity-catalog/storage-credentials` returns an empty list (no
+usable credential to reference explicitly either).
+
+**This is a platform-level restriction specific to this account's storage
+setup** ("Default Storage" trial/serverless accounts apparently require
+catalog creation through the Databricks UI, not the REST API), not something
+fixable from this session. **Needs a human with UI access** to either:
+(a) create `dev` and `lz_dev` as Unity Catalog catalogs via Catalog Explorer
+(Create Catalog -> Default Storage), after which `dbt build` can be retried
+from here, or
+(b) register an external storage credential/location I can reference via API
+instead.
