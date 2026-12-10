@@ -1,0 +1,15 @@
+version: 2
+sources:
+- name: STATIC_OBJECTS
+  description: BRONZE-TEH_SALES_TO_INSTALLATION Schema
+  # Cross-domain reference into teh_sales_to_installation's own bronze layer
+  # (a source() pointer instead of ref(), as in the Snowflake original).
+  # Databricks has no per-layer database env var -- catalog is one per env
+  # (DATABRICKS_CATALOG) and schema is the literal <layer>_<domain> name
+  # per migration/DECISIONS.md, so this points at the literal schema
+  # instead of an env_var('...BRONZE') substitution.
+  database: "{{ env_var('DATABRICKS_CATALOG') }}"
+  schema: bronze_teh_sales_to_installation
+  tables:
+  - name: STATIC_LEGACY_INTEL_GLOBAL_MACHINE_HISTORY_SNAPSHOT
+    identifier: STATIC_LEGACY_INTEL_GLOBAL_MACHINE_HISTORY_SNAPSHOT

@@ -102,3 +102,42 @@ fixable from this session. **Needs a human with UI access** to either:
 from here, or
 (b) register an external storage credential/location I can reference via API
 instead.
+
+## Update (full-project source port, all 37 domains)
+
+Ported all 60 `_src/*.yml` files (of 70 in Snowflake's `dbt_tel`) needed across
+every domain's models -- the other 10 declare sources no domain actually
+references (e.g. `admin_sources.yml`'s ADMIN__* sources: 0 references) and
+were left unported. Three more edge cases beyond the already-documented HVR
+ones, same treatment (placeholder pointing at an existing env var so parsing
+succeeds, flagged here for a real decision):
+
+6. **`ODS_SAPH` / `DE_OPERATIONS` / `DE_SAP_REVENUE_COGS` sources**
+   (`_temp_old_arch.yml`, `de_operations_sources.yml`,
+   `de_sap_revenue_cogs.yml` -- 14 referencing models total). These point at
+   `SNOWFLAKE_ODS`/`SNOWFLAKE_PUB`, the legacy `dbt_project` Snowflake
+   project's output databases (a different, untouched Snowflake project --
+   not `dbt_tel`). There's no Databricks equivalent of that project at all
+   yet. Placeholder: pointed at `DATABRICKS_LZ_CATALOG`. Needs a decision on
+   whether/when the legacy `dbt_project` gets its own Databricks port, and
+   where these 14 models should really read from until then.
+
+7. **`SF_ACCOUNTUSAGE` source** (`snowflake_sources.yml`, 1 referencing
+   model). Points at Snowflake's own `ACCOUNT_USAGE` system schema (query
+   history, storage usage, etc.) -- genuinely Snowflake-specific, with no
+   source()-level Databricks equivalent (Databricks exposes similar data via
+   differently-shaped `system.*` tables). Placeholder: pointed at
+   `DATABRICKS_LZ_CATALOG`, clearly commented. The one model that consumes
+   this source still needs a human rewrite against `system.*` tables, not
+   just a source-pointer fix -- flagging it specifically when that model is
+   reached in its domain's PLAN.md.
+
+8. **`teh_sales_to_installation_sources.yml` / `STATIC_OBJECTS`
+   (cross-domain)**. The Snowflake original uses `source()` (not `ref()`) to
+   read another domain's own BRONZE output, via a per-layer database env var
+   (`SNOWFLAKE_BRONZE`) that Databricks doesn't have (catalog is one per env;
+   schema carries the layer+domain). Pointed this one at
+   `env_var('DATABRICKS_CATALOG')` + the literal schema
+   `bronze_teh_sales_to_installation` instead. This is a real translation
+   (not a placeholder) but worth a second look once that domain is reached,
+   since it's the only cross-domain `source()` reference found project-wide.
