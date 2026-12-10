@@ -39,7 +39,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "CKIS",
+            "databricks_table": "CKIS",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "MANDT,LEDNR,BZOBJ,KALNR,KALKA,KADKY,TVERS,BWVAR,KKZMA,POSNR",
             "query_filter_function": "get_kadky_filter",
             "query_filter_column": "KADKY"

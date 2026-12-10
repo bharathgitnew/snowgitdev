@@ -40,7 +40,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "COSS",
+            "databricks_table": "COSS",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "query_filter_function": "get_gjahr_filter",
             "query_filter_column": "GJAHR"
@@ -52,7 +54,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "COSP",
+            "databricks_table": "COSP",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "query_filter_function": "get_gjahr_filter",
             "query_filter_column": "GJAHR"

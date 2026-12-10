@@ -40,7 +40,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "LTAP",
+            "databricks_table": "LTAP",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": ""
         },
         "COSS": {
@@ -51,7 +53,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "COSS",
+            "databricks_table": "COSS",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "query_filter_function": "get_gjahr_filter",
             "query_filter_column": "GJAHR"
@@ -64,7 +68,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "MSEG",
+            "databricks_table": "MSEG",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": ""
         },
         "COEP": {
@@ -75,7 +81,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "COEP",
+            "databricks_table": "COEP",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": ""
         },
         "JEST": {
@@ -86,7 +94,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "JEST",
+            "databricks_table": "JEST",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": ""
         },
         "KEPH": {
@@ -96,7 +106,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "KEPH",
+            "databricks_table": "KEPH",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "MANDT,BZOBJ,KALNR,KALKA,KADKY,TVERS,BWVAR,KKZMA,PATNR,KEART,LOSFX,KKZST,KKZMM,DIPA",
             "query_filter_function": "get_kadky_filter",
             "query_filter_column": "KADKY"
@@ -108,7 +120,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "KEKO",
+            "databricks_table": "KEKO",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "MANDT,BZOBJ,KALNR,KALKA,KADKY,TVERS,BWVAR,KKZMA",
             "query_filter_function": "get_kadky_filter",
             "query_filter_column": "KADKY"
@@ -120,7 +134,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "BSEG",
+            "databricks_table": "BSEG",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "MANDT,BUKRS,BELNR,GJAHR,BUZEI",
             "query_filter_function": "get_gjahr_filter",
             "query_filter_column": "GJAHR"
@@ -132,7 +148,9 @@
             "schema": "SAPR3",
             "incremental_strategy": "insert_overwrite",
             "snowflake_table": "COSP",
+            "databricks_table": "COSP",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "query_filter_function": "get_gjahr_filter",
             "query_filter_column": "GJAHR"
@@ -144,7 +162,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "MARC",
+            "databricks_table": "MARC",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "chunk_size": 100000
         },
@@ -156,7 +176,9 @@
             "incremental_strategy": "insert_overwrite",
             "use_safe_string_fallback": true,
             "snowflake_table": "COVP",
+            "databricks_table": "COVP",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "MANDT,KOKRS,BELNR,BUZEI"
         },
         "RESB": {
@@ -167,7 +189,9 @@
             "use_safe_string_fallback": true,
             "normalize_object_none_and_numeric_nan": true,
             "snowflake_table": "RESB",
+            "databricks_table": "RESB",
             "snowflake_schema": "SAP_ORACLE_LIVE",
+            "databricks_schema": "sap_oracle_live",
             "primary_key": "",
             "chunk_size": 100000
         }
