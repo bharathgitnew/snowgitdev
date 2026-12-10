@@ -1,0 +1,151 @@
+/************
+	Model file generated from SAPAPIUtility 
+	*************/
+
+	
+	{{ config(
+    	  materialized='tel_incremental',
+    	  incremental_strategy='merge',
+    	  alias='SAPAPI_ZCDV_T_CMTU187_ZSDT0165',
+    	  unique_key = ['ZZREQID',
+    'ZZDVONO',
+    'ZZDVOINO',
+    'ZZCOMPID'],
+    	  transient=false	
+) }} 
+
+	with source_data as ( 
+    SELECT
+        _FILEDATE,
+        _FILENAME,
+		try_variant_get(JSONFIELD, '$["MANDT"]', 'STRING') AS MANDT,
+		try_variant_get(JSONFIELD, '$["ZZREQID"]', 'STRING') AS ZZREQID,
+		try_variant_get(JSONFIELD, '$["ZZDVONO"]', 'STRING') AS ZZDVONO,
+		try_variant_get(JSONFIELD, '$["ZZDVOINO"]', 'STRING') AS ZZDVOINO,
+		try_variant_get(JSONFIELD, '$["ZZCOMPID"]', 'STRING') AS ZZCOMPID,
+		try_variant_get(JSONFIELD, '$["ZZMATNR"]', 'STRING') AS ZZMATNR,
+		try_variant_get(JSONFIELD, '$["ZZCOMPCD"]', 'STRING') AS ZZCOMPCD,
+		try_variant_get(JSONFIELD, '$["ZZNEWFLG"]', 'STRING') AS ZZNEWFLG,
+		try_variant_get(JSONFIELD, '$["ZZGCST"]', 'STRING') AS ZZGCST,
+		try_variant_get(JSONFIELD, '$["ZZGRSZ"]', 'STRING') AS ZZGRSZ,
+		try_variant_get(JSONFIELD, '$["ZZGDSZ"]', 'STRING') AS ZZGDSZ,
+		try_variant_get(JSONFIELD, '$["ZZGDMZ"]', 'STRING') AS ZZGDMZ,
+		try_variant_get(JSONFIELD, '$["ZZHZMT"]', 'STRING') AS ZZHZMT,
+		try_variant_get(JSONFIELD, '$["ZZHSEP"]', 'STRING') AS ZZHSEP,
+		try_variant_get(JSONFIELD, '$["ZZHSIP"]', 'STRING') AS ZZHSIP,
+		try_variant_get(JSONFIELD, '$["ZZCLSS"]', 'STRING') AS ZZCLSS,
+		try_variant_get(JSONFIELD, '$["ZZECCN"]', 'STRING') AS ZZECCN,
+		try_variant_get(JSONFIELD, '$["ZZSHREI"]', 'STRING') AS ZZSHREI,
+		try_variant_get(JSONFIELD, '$["ZZHSDESEX"]', 'STRING') AS ZZHSDESEX,
+		try_variant_get(JSONFIELD, '$["ZZHSDESIM"]', 'STRING') AS ZZHSDESIM,
+		try_variant_get(JSONFIELD, '$["ZZELNO"]', 'STRING') AS ZZELNO,
+		try_variant_get(JSONFIELD, '$["ZZELTY"]', 'STRING') AS ZZELTY,
+		try_variant_get(JSONFIELD, '$["ZZATMA"]', 'STRING') AS ZZATMA,
+		try_variant_get(JSONFIELD, '$["ZZEXPC"]', 'STRING') AS ZZEXPC,
+		try_variant_get(JSONFIELD, '$["ZZIMPC"]', 'STRING') AS ZZIMPC,
+		try_variant_get(JSONFIELD, '$["ZREGDTM"]', 'STRING') AS ZREGDTM,
+		try_variant_get(JSONFIELD, '$["ZUPDDTM"]', 'STRING') AS ZUPDDTM,
+		try_variant_get(JSONFIELD, '$["DELFLG"]', 'STRING') AS DELFLG,
+		try_variant_get(JSONFIELD, '$["CDATE"]', 'STRING') AS CDATE,
+		try_variant_get(JSONFIELD, '$["CTIME"]', 'STRING') AS CTIME,
+		try_variant_get(JSONFIELD, '$["CUSER"]', 'STRING') AS CUSER,
+		try_variant_get(JSONFIELD, '$["CPGM"]', 'STRING') AS CPGM,
+		try_variant_get(JSONFIELD, '$["UDATE"]', 'STRING') AS UDATE,
+		try_variant_get(JSONFIELD, '$["UTIME"]', 'STRING') AS UTIME,
+		try_variant_get(JSONFIELD, '$["UUSER"]', 'STRING') AS UUSER,
+		try_variant_get(JSONFIELD, '$["UPGM"]', 'STRING') AS UPGM
+    FROM {{ source('SAPH','SAP_SDT_EV_ZSDT0165_GMX') }}
+	{% if is_tel_incremental() %}WHERE  _FILEDATE >= IFNULL((SELECT MAX(_FILEDATE) FROM {{ this }}),'1970-01-01'){% endif %}
+        QUALIFY (ROW_NUMBER() OVER (PARTITION BY ZZREQID,ZZDVONO,ZZDVOINO,ZZCOMPID  ORDER BY  _FILEDATE DESC )) = 1
+
+	),
+	
+	transform_data as (
+    SELECT
+        _FILEDATE AS _FILEDATE,
+        _FILENAME AS _FILENAME,
+        '{{ invocation_id }}' AS _AUDIT_LOG_ID,
+        SHA2('hash_me') AS _ROW_HASH,
+		ZZREQID as ZZREQID,
+		ZZDVONO as ZZDVONO,
+		ZZDVOINO as ZZDVOINO,
+		ZZCOMPID as ZZCOMPID,
+		ZZMATNR as ZZMATNR,
+		ZZCOMPCD as ZZCOMPCD,
+		ZZNEWFLG as ZZNEWFLG,
+		ZZGCST as ZZGCST,
+		ZZGRSZ as ZZGRSZ,
+		ZZGDSZ as ZZGDSZ,
+		ZZGDMZ as ZZGDMZ,
+		ZZHZMT as ZZHZMT,
+		ZZHSEP as ZZHSEP,
+		ZZHSIP as ZZHSIP,
+		ZZCLSS as ZZCLSS,
+		ZZECCN as ZZECCN,
+		ZZSHREI as ZZSHREI,
+		ZZHSDESEX as ZZHSDESEX,
+		ZZHSDESIM as ZZHSDESIM,
+		ZZELNO as ZZELNO,
+		ZZELTY as ZZELTY,
+		ZZATMA as ZZATMA,
+		ZZEXPC as ZZEXPC,
+		ZZIMPC as ZZIMPC,
+		ZREGDTM as ZREGDTM,
+		ZUPDDTM as ZUPDDTM,
+		DELFLG as DELFLG,
+		CDATE as CDATE,
+		CTIME as CTIME,
+		CUSER as CUSER,
+		CPGM as CPGM,
+		UTIME as UTIME,
+		UUSER as UUSER,
+		UPGM as UPGM,
+		UDATE as UDATE
+    FROM source_data 
+),
+
+type_data as (
+    SELECT
+        _FILEDATE,
+        _FILENAME,
+        _AUDIT_LOG_ID,
+        _ROW_HASH,
+		ZZREQID,
+		ZZDVONO,
+		ZZDVOINO,
+		ZZCOMPID,
+		ZZMATNR,
+		ZZCOMPCD,
+		ZZNEWFLG,
+		ZZGCST,
+		ZZGRSZ,
+		ZZGDSZ,
+		ZZGDMZ,
+		ZZHZMT,
+		ZZHSEP,
+		ZZHSIP,
+		ZZCLSS,
+		ZZECCN,
+		ZZSHREI,
+		ZZHSDESEX,
+		ZZHSDESIM,
+		ZZELNO,
+		ZZELTY,
+		ZZATMA,
+		ZZEXPC,
+		ZZIMPC,
+		ZREGDTM,
+		ZUPDDTM,
+		DELFLG,
+		CDATE,
+		CTIME,
+		CUSER,
+		CPGM,
+		UTIME,
+		UUSER,
+		UPGM,
+		UDATE
+    FROM transform_data 
+)
+
+	select * from type_data
