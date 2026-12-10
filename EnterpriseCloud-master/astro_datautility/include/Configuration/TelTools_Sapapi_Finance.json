@@ -14,7 +14,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU236_AFIH"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU236_AFIH",
+        "databricks_table": "ZCDV_T_CMTU236_AFIH"
     },
     "ZCDV_T_CMTU222": {
         "active": "false",
@@ -31,7 +33,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU222_AUAK"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU222_AUAK",
+        "databricks_table": "ZCDV_T_CMTU222_AUAK"
     },
     "ZCDV_T_CMTU009": {
         "active": "true",
@@ -48,7 +52,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU009_VBAK"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU009_VBAK",
+        "databricks_table": "ZCDV_T_CMTU009_VBAK"
     },
     "ZCDV_T_CMTU012": {
         "active": "true",
@@ -65,7 +71,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU012_LIKP"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU012_LIKP",
+        "databricks_table": "ZCDV_T_CMTU012_LIKP"
     },
     "ZCDV_T_CMTU013": {
         "active": "false",
@@ -82,7 +90,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU013_LIPS"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU013_LIPS",
+        "databricks_table": "ZCDV_T_CMTU013_LIPS"
     },
     "ZCDV_T_CMTU014": {
         "active": "true",
@@ -99,7 +109,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU014_VBRK"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU014_VBRK",
+        "databricks_table": "ZCDV_T_CMTU014_VBRK"
     },
     "ZCDV_T_CMTU015": {
         "active": "true",
@@ -116,7 +128,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU015_VBRP"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU015_VBRP",
+        "databricks_table": "ZCDV_T_CMTU015_VBRP"
     },
     "ZCDV_T_CMTU017": {
         "active": "true",
@@ -133,7 +147,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU017_MARA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU017_MARA",
+        "databricks_table": "ZCDV_T_CMTU017_MARA"
     },
     "ZCDV_T_CMTU020": {
         "active": "false",
@@ -150,7 +166,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU020_KNA1"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU020_KNA1",
+        "databricks_table": "ZCDV_T_CMTU020_KNA1"
     },
     "ZCDV_T_CMTU021": {
         "active": "false",
@@ -167,7 +185,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU021_KNVV"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU021_KNVV",
+        "databricks_table": "ZCDV_T_CMTU021_KNVV"
     },
     "ZCDV_CM0080_11": {
         "active": "true",
@@ -184,7 +204,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0080_11_KNVV"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0080_11_KNVV",
+        "databricks_table": "ZCDV_CM0080_11_KNVV"
     },
     "ZCDV_T_CMTU023": {
         "active": "false",
@@ -201,7 +223,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU023_TVAKT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU023_TVAKT",
+        "databricks_table": "ZCDV_T_CMTU023_TVAKT"
     },
     "ZCDV_T_CMTU024_selective": {
         "active": "false",
@@ -218,7 +242,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA",
+        "databricks_table": "ZCDV_T_CMTU024_ACDOCA"
     },
     "ZCDV_T_CMTU024": {
         "active": "false",
@@ -235,7 +261,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA",
+        "databricks_table": "ZCDV_T_CMTU024_ACDOCA"
     },
     "ZCDV_T_CMTU026": {
         "active": "true",
@@ -252,7 +280,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU026_MARC"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU026_MARC",
+        "databricks_table": "ZCDV_T_CMTU026_MARC"
     },
     "ZCDV_T_CMTU037": {
         "active": "true",
@@ -269,7 +299,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU037_BKPF"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU037_BKPF",
+        "databricks_table": "ZCDV_T_CMTU037_BKPF"
     },
     "ZCDV_T_CMTU038": {
         "active": "true",
@@ -286,9 +318,11 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU038_BSEG"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU038_BSEG",
+        "databricks_table": "ZCDV_T_CMTU038_BSEG"
     },
-	"ZCDV_T_CMTU038_AUGCP": {
+    "ZCDV_T_CMTU038_AUGCP": {
         "active": "true",
         "cds_view_name": "ZCDV_T_CMTU038",
         "base_table_name": "BSEG",
@@ -303,7 +337,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU038_BSEG"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU038_BSEG",
+        "databricks_table": "ZCDV_T_CMTU038_BSEG"
     },
     "ZCDV_T_CMTU040": {
         "active": "true",
@@ -320,7 +356,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU040_PRPS"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU040_PRPS",
+        "databricks_table": "ZCDV_T_CMTU040_PRPS"
     },
     "ZCDV_T_CMTU047": {
         "active": "true",
@@ -337,7 +375,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU047_VBPA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU047_VBPA",
+        "databricks_table": "ZCDV_T_CMTU047_VBPA"
     },
     "ZCDV_T_CMTU053": {
         "active": "false",
@@ -354,7 +394,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU053_BUT000"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU053_BUT000",
+        "databricks_table": "ZCDV_T_CMTU053_BUT000"
     },
     "ZCDV_T_CMTU061": {
         "active": "true",
@@ -371,7 +413,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU061_LFA1"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU061_LFA1",
+        "databricks_table": "ZCDV_T_CMTU061_LFA1"
     },
     "ZCDV_T_CMTU064": {
         "active": "true",
@@ -388,7 +432,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU064_VBFA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU064_VBFA",
+        "databricks_table": "ZCDV_T_CMTU064_VBFA"
     },
     "ZCDV_T_CMTU089": {
         "active": "true",
@@ -405,7 +451,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU089_AFVC"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU089_AFVC",
+        "databricks_table": "ZCDV_T_CMTU089_AFVC"
     },
     "ZCDV_T_CMTU090": {
         "active": "true",
@@ -422,7 +470,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU090_AUFK"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU090_AUFK",
+        "databricks_table": "ZCDV_T_CMTU090_AUFK"
     },
     "ZCDV_T_CMTU098": {
         "active": "false",
@@ -439,7 +489,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU098_LFB1"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU098_LFB1",
+        "databricks_table": "ZCDV_T_CMTU098_LFB1"
     },
     "ZCDV_T_CMTU100": {
         "active": "false",
@@ -456,7 +508,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU100_LFM1"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU100_LFM1",
+        "databricks_table": "ZCDV_T_CMTU100_LFM1"
     },
     "ZCDV_CM0090_03": {
         "active": "true",
@@ -473,7 +527,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0090_03_LFM1"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0090_03_LFM1",
+        "databricks_table": "ZCDV_CM0090_03_LFM1"
     },
     "ZCDV_T_CMTU119": {
         "active": "false",
@@ -490,7 +546,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU119_AFKO"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU119_AFKO",
+        "databricks_table": "ZCDV_T_CMTU119_AFKO"
     },
     "ZCDV_CM0700_05": {
         "active": "true",
@@ -507,7 +565,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0700_05_AFKO"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0700_05_AFKO",
+        "databricks_table": "ZCDV_CM0700_05_AFKO"
     },
     "ZCDV_T_CMTU160": {
         "active": "false",
@@ -524,7 +584,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU160_TVAUT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU160_TVAUT",
+        "databricks_table": "ZCDV_T_CMTU160_TVAUT"
     },
     "ZCDV_T_CMTU163": {
         "active": "false",
@@ -541,7 +603,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU163_TVFKT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU163_TVFKT",
+        "databricks_table": "ZCDV_T_CMTU163_TVFKT"
     },
     "ZCDV_T_CMTU196": {
         "active": "true",
@@ -558,7 +622,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU196_AUAA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU196_AUAA",
+        "databricks_table": "ZCDV_T_CMTU196_AUAA"
     },
     "ZCDV_T_CMTU201": {
         "active": "true",
@@ -575,7 +641,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU201_BUT0ID"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU201_BUT0ID",
+        "databricks_table": "ZCDV_T_CMTU201_BUT0ID"
     },
     "ZCDV_T_CMTU206": {
         "active": "false",
@@ -592,7 +660,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU206_LFBW"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU206_LFBW",
+        "databricks_table": "ZCDV_T_CMTU206_LFBW"
     },
     "ZCDV_T_CMTU210": {
         "active": "true",
@@ -609,7 +679,9 @@
         "inlinecount": "",
         "orderby": "Udate",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU210_CDHDR"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU210_CDHDR",
+        "databricks_table": "ZCDV_T_CMTU210_CDHDR"
     },
     "ZCDV_T_CMTU121": {
         "active": "false",
@@ -626,7 +698,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU121_SKAT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU121_SKAT",
+        "databricks_table": "ZCDV_T_CMTU121_SKAT"
     },
     "ZCDV_CM0280_10": {
         "active": "true",
@@ -643,7 +717,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0280_10_SKAT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0280_10_SKAT",
+        "databricks_table": "ZCDV_CM0280_10_SKAT"
     },
     "ZCDV_CM0610_01": {
         "active": "true",
@@ -660,7 +736,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0610_01_VBAP"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0610_01_VBAP",
+        "databricks_table": "ZCDV_CM0610_01_VBAP"
     },
     "ZCDV_T_CMTU013_SECT": {
         "active": "false",
@@ -677,7 +755,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU013_LIPS_SECT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU013_LIPS_SECT",
+        "databricks_table": "ZCDV_T_CMTU013_LIPS_SECT"
     },
     "ZCDV_CM0610_01_SECT": {
         "active": "true",
@@ -694,7 +774,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_CM0610_01_VBAP_SECT"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_CM0610_01_VBAP_SECT",
+        "databricks_table": "ZCDV_CM0610_01_VBAP_SECT"
     },
     "ZCDV_T_CMTU024_SECT": {
         "active": "false",
@@ -711,7 +793,9 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU024_ACDOCA",
+        "databricks_table": "ZCDV_T_CMTU024_ACDOCA"
     },
     "ZCDV_T_CMTU024_01": {
         "active": "true",
@@ -728,6 +812,8 @@
         "inlinecount": "",
         "orderby": "",
         "snowflake_schema": "SAPAPI",
-        "snowflake_table": "ZCDV_T_CMTU024_01_ACDOCA"
+        "databricks_schema": "sapapi",
+        "snowflake_table": "ZCDV_T_CMTU024_01_ACDOCA",
+        "databricks_table": "ZCDV_T_CMTU024_01_ACDOCA"
     }
 }

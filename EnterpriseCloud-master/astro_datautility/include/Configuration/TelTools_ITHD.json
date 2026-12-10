@@ -16,127 +16,175 @@
             "THREADS": "8",
             "RUN_FILE": "/usr/local/airflow/include/Python/RuntimeConfig/ithd.FILE_EXTRACTS.json"
         }
-    }, 
+    },
     "DataSets": {
         "ADX_PORTALCOMMENT": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "ADX_PORTALCOMMENT"
+            "SNOWFLAKE_TABLE_NAME": "ADX_PORTALCOMMENT",
+            "DATABRICKS_TABLE_NAME": "ADX_PORTALCOMMENT"
         },
         "ANNOTATION": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "ANNOTATION"
+            "SNOWFLAKE_TABLE_NAME": "ANNOTATION",
+            "DATABRICKS_TABLE_NAME": "ANNOTATION"
         },
         "BUSINESSUNIT": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "BUSINESSUNIT"
+            "SNOWFLAKE_TABLE_NAME": "BUSINESSUNIT",
+            "DATABRICKS_TABLE_NAME": "BUSINESSUNIT"
         },
         "CATEGORY": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "CATEGORY"
+            "SNOWFLAKE_TABLE_NAME": "CATEGORY",
+            "DATABRICKS_TABLE_NAME": "CATEGORY"
         },
         "CONTACT": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "CONTACT"
+            "SNOWFLAKE_TABLE_NAME": "CONTACT",
+            "DATABRICKS_TABLE_NAME": "CONTACT"
         },
         "INCIDENT": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "INCIDENT"
+            "SNOWFLAKE_TABLE_NAME": "INCIDENT",
+            "DATABRICKS_TABLE_NAME": "INCIDENT"
         },
         "MCA_EXTERNALCASESUBTYPE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_EXTERNALCASESUBTYPE"
+            "SNOWFLAKE_TABLE_NAME": "MCA_EXTERNALCASESUBTYPE",
+            "DATABRICKS_TABLE_NAME": "MCA_EXTERNALCASESUBTYPE"
         },
         "MCA_EXTERNALCASETYPE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_EXTERNALCASETYPE"
+            "SNOWFLAKE_TABLE_NAME": "MCA_EXTERNALCASETYPE",
+            "DATABRICKS_TABLE_NAME": "MCA_EXTERNALCASETYPE"
         },
         "MCA_INTERNALCASETYPE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALCASETYPE"
+            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALCASETYPE",
+            "DATABRICKS_TABLE_NAME": "MCA_INTERNALCASETYPE"
         },
         "MCA_INTERNALSYSTEMMODULE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALSYSTEMMODULE"
+            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALSYSTEMMODULE",
+            "DATABRICKS_TABLE_NAME": "MCA_INTERNALSYSTEMMODULE"
         },
         "MCA_INTERNALSYSTEMNAME": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALSYSTEMNAME"
+            "SNOWFLAKE_TABLE_NAME": "MCA_INTERNALSYSTEMNAME",
+            "DATABRICKS_TABLE_NAME": "MCA_INTERNALSYSTEMNAME"
         },
         "MCA_LOCATION": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_LOCATION"
+            "SNOWFLAKE_TABLE_NAME": "MCA_LOCATION",
+            "DATABRICKS_TABLE_NAME": "MCA_LOCATION"
         },
         "MCA_REGION": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_REGION"
+            "SNOWFLAKE_TABLE_NAME": "MCA_REGION",
+            "DATABRICKS_TABLE_NAME": "MCA_REGION"
         },
         "MCA_SUBSIDIARY": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "MCA_SUBSIDIARY"
+            "SNOWFLAKE_TABLE_NAME": "MCA_SUBSIDIARY",
+            "DATABRICKS_TABLE_NAME": "MCA_SUBSIDIARY"
         },
         "QUEUE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "QUEUE"
+            "SNOWFLAKE_TABLE_NAME": "QUEUE",
+            "DATABRICKS_TABLE_NAME": "QUEUE"
         },
         "QUEUEITEM": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "QUEUEITEM"
+            "SNOWFLAKE_TABLE_NAME": "QUEUEITEM",
+            "DATABRICKS_TABLE_NAME": "QUEUEITEM"
         },
         "SLAKPIINSTANCE": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "SLAKPIINSTANCE"
+            "SNOWFLAKE_TABLE_NAME": "SLAKPIINSTANCE",
+            "DATABRICKS_TABLE_NAME": "SLAKPIINSTANCE"
         },
         "SYSTEMUSER": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "SYSTEMUSER"
+            "SNOWFLAKE_TABLE_NAME": "SYSTEMUSER",
+            "DATABRICKS_TABLE_NAME": "SYSTEMUSER"
         },
         "ATTRIBUTEMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "ATTRIBUTEMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "ATTRIBUTEMETADATA",
+            "DATABRICKS_TABLE_NAME": "ATTRIBUTEMETADATA"
         },
         "GLOBALOPTIONSETMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "GLOBALOPTIONSETMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "GLOBALOPTIONSETMETADATA",
+            "DATABRICKS_TABLE_NAME": "GLOBALOPTIONSETMETADATA"
         },
         "OPTIONSETMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "OPTIONSETMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "OPTIONSETMETADATA",
+            "DATABRICKS_TABLE_NAME": "OPTIONSETMETADATA"
         },
         "STATEMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "STATEMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "STATEMETADATA",
+            "DATABRICKS_TABLE_NAME": "STATEMETADATA"
         },
         "STATUSMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "STATUSMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "STATUSMETADATA",
+            "DATABRICKS_TABLE_NAME": "STATUSMETADATA"
         },
         "TARGETMETADATA": {
             "SNOWFLAKE_SCHEMA_NAME": "ITHD",
+            "DATABRICKS_SCHEMA_NAME": "ithd",
             "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-            "SNOWFLAKE_TABLE_NAME": "TARGETMETADATA"
+            "SNOWFLAKE_TABLE_NAME": "TARGETMETADATA",
+            "DATABRICKS_TABLE_NAME": "TARGETMETADATA"
         }
     }
 }

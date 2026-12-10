@@ -1,21 +1,28 @@
-
 {
-    "POWERBILOGS":{
-		"ACTIVITY":{
-            "snowflake_schema":"POWERBI",
-            "snowflake_table":"ACTIVITY"
-		},
-		"DATASETS":{
-            "snowflake_schema":"POWERBI",
-            "snowflake_table":"DATASETS"
-		},
-		"GATEWAYS":{
-            "snowflake_schema":"POWERBI",
-            "snowflake_table":"GATEWAYS"
-		},
-		"GROUPS":{
-            "snowflake_schema":"POWERBI",
-            "snowflake_table":"GROUPS"
-		}
+    "POWERBILOGS": {
+        "ACTIVITY": {
+            "snowflake_schema": "POWERBI",
+            "databricks_schema": "powerbi",
+            "snowflake_table": "ACTIVITY",
+            "databricks_table": "ACTIVITY"
+        },
+        "DATASETS": {
+            "snowflake_schema": "POWERBI",
+            "databricks_schema": "powerbi",
+            "snowflake_table": "DATASETS",
+            "databricks_table": "DATASETS"
+        },
+        "GATEWAYS": {
+            "snowflake_schema": "POWERBI",
+            "databricks_schema": "powerbi",
+            "snowflake_table": "GATEWAYS",
+            "databricks_table": "GATEWAYS"
+        },
+        "GROUPS": {
+            "snowflake_schema": "POWERBI",
+            "databricks_schema": "powerbi",
+            "snowflake_table": "GROUPS",
+            "databricks_table": "GROUPS"
+        }
     }
 }

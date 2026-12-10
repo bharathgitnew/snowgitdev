@@ -4,7 +4,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "FILELIST",
+        "DATABRICKS_TABLE_NAME": "FILELIST",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -13,7 +15,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "PARTS_EXPORTIMPORT_CONTROL",
+        "DATABRICKS_TABLE_NAME": "PARTS_EXPORTIMPORT_CONTROL",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -22,7 +26,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLB",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLB",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -31,7 +37,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLBZW_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLBZW_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -40,7 +48,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLC_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLC_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -49,7 +59,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLH_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLH_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -58,7 +70,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLU_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLU_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -67,7 +81,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_ANLZ_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_ANLZ_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -76,7 +92,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_T090NAT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_T090NAT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -85,7 +103,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAM_EV_T093T_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_AAM_EV_T093T_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -94,7 +114,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAT_EV_ANEK",
+        "DATABRICKS_TABLE_NAME": "SAP_AAT_EV_ANEK",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -103,7 +125,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_AAT_EV_ANEP",
+        "DATABRICKS_TABLE_NAME": "SAP_AAT_EV_ANEP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -112,7 +136,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_CEPC",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_CEPC",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -121,7 +147,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_CEPCT",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_CEPCT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -130,7 +158,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_CSKS",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_CSKS",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -139,7 +169,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_CSKT",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_CSKT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -148,7 +180,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_PRHI_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_PRHI_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -157,7 +191,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_PROJ",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_PROJ",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -166,7 +202,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_PRTE",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_PRTE",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -175,7 +213,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_T006A_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_T006A_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -184,7 +224,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_TKA01",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_TKA01",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -193,7 +235,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_COM_EV_TKA02",
+        "DATABRICKS_TABLE_NAME": "SAP_COM_EV_TKA02",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -202,7 +246,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_ANLA",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_ANLA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -211,7 +257,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_BNKA",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_BNKA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -220,7 +268,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_DFKKBPTAXNUM_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_DFKKBPTAXNUM_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -229,7 +279,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_KNB1",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_KNB1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -238,7 +290,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_LFB1",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_LFB1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -247,7 +301,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_LFBW_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_LFBW_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -256,7 +312,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_SKA1",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_SKA1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -265,7 +323,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_SKAT",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_SKAT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -274,7 +334,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_SKB1",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_SKB1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -283,7 +345,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T001",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T001",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -292,7 +356,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T007S_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T007S_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -301,7 +367,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T052",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T052",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -310,7 +378,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T052S_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T052S_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -319,7 +389,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T052U",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T052U",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -328,7 +400,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T059ZT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T059ZT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -337,7 +411,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_T880",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_T880",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -346,7 +422,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TABW",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TABW",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -355,7 +433,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TABWT",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TABWT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -364,7 +444,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TSKDT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TSKDT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -373,7 +455,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TSKMT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TSKMT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -382,7 +466,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TSKM_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TSKM_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -391,7 +477,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIM_EV_TSTL_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIM_EV_TSTL_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -400,7 +488,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIT_EV_BSET",
+        "DATABRICKS_TABLE_NAME": "SAP_FIT_EV_BSET",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -409,7 +499,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_FIT_EV_ZFIT0034_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_FIT_EV_ZFIT0034_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -418,7 +510,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_EINA",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_EINA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -427,7 +521,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_EINE",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_EINE",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -436,7 +532,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_LFA1",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_LFA1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -445,7 +543,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_LFM1_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_LFM1_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -454,7 +554,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_MAKT",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_MAKT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -463,7 +565,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_MARA_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_MARA_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -472,7 +576,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_MARM_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_MARM_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -481,7 +587,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_MDMA_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_MDMA_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -490,7 +598,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_MLAN_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_MLAN_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -499,7 +609,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T001K",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T001K",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -508,7 +620,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T001L",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T001L",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -517,7 +631,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T001W",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T001W",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -526,7 +642,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T023",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T023",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -535,7 +653,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T023T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T023T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -544,7 +664,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T024",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T024",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -553,7 +675,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T024E",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T024E",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -562,7 +686,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T134",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T134",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -571,7 +697,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T134T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T134T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -580,7 +708,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T156",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T156",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -589,7 +719,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T156T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T156T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -598,7 +730,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T161",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T161",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -607,7 +741,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T161T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T161T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -616,7 +752,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T163I",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T163I",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -625,7 +763,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T163K",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T163K",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -634,7 +774,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_T163Y",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_T163Y",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -643,7 +785,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_TVM1",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_TVM1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -652,7 +796,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_TVM1T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_TVM1T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -661,7 +807,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_TVM2",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_TVM2",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -670,7 +818,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_TVM2T",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_TVM2T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -679,7 +829,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_ZMAT0002_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_ZMAT0002_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -688,7 +840,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMT_EV_EKKN",
+        "DATABRICKS_TABLE_NAME": "SAP_MMT_EV_EKKN",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -697,7 +851,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMT_EV_ZCSV_CM1560_00_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMT_EV_ZCSV_CM1560_00_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -706,7 +862,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_QMT_EV_AUSP",
+        "DATABRICKS_TABLE_NAME": "SAP_QMT_EV_AUSP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -715,7 +873,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A114_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A114_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -724,7 +884,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A901_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A901_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -733,7 +895,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A902_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A902_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -742,7 +906,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A904_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A904_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -751,7 +917,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A910_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A910_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -760,7 +928,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_KNA1",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_KNA1",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -769,7 +939,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_KNMT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_KNMT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -778,7 +950,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_KNVI_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_KNVI_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -787,7 +961,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_KNVP",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_KNVP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -796,7 +972,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_KNVV",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_KNVV",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -805,7 +983,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_T171",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_T171",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -814,7 +994,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_T171T",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_T171T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -823,7 +1005,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_T685T_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_T685T_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -832,7 +1016,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_T685_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_T685_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -841,7 +1027,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAK",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAK",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -850,7 +1038,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAKT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAKT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -859,7 +1049,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAP",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -868,7 +1060,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAPT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAPT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -877,7 +1071,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAU",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAU",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -886,7 +1082,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVAUT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVAUT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -895,7 +1093,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVBUR",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVBUR",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -904,7 +1104,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVFK",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVFK",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -913,47 +1115,57 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVFKT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVFKT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false,
-        "DATA_TYPE_STRING" : true
+        "DATA_TYPE_STRING": true
     },
     "SF_SAP_SDM_EV_TVGRT": {
         "FILE": "SF_SAP_SDM_EV_TVGRT_*",
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVGRT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVGRT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false,
-        "DATA_TYPE_STRING" : true
+        "DATA_TYPE_STRING": true
     },
     "SF_SAP_SDM_EV_TVKBT": {
         "FILE": "SF_SAP_SDM_EV_TVKBT_*",
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVKBT",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVKBT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false,
-        "DATA_TYPE_STRING" : true
+        "DATA_TYPE_STRING": true
     },
     "SF_SAP_SDM_EV_TVKGR": {
         "FILE": "SF_SAP_SDM_EV_TVKGR_*",
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_TVKGR",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_TVKGR",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false,
-        "DATA_TYPE_STRING" : true
+        "DATA_TYPE_STRING": true
     },
     "SF_SAP_SDT_EV_DROPSHIPREPORT_GMX": {
         "FILE": "SF_SAP_SDT_EV_DROPSHIPREPORT_GMX_*",
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_DROPSHIPREPORT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_DROPSHIPREPORT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -962,7 +1174,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_FPLA_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_FPLA_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -971,7 +1185,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0013_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0013_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -980,7 +1196,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0015_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0015_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -989,7 +1207,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0080_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0080_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -998,7 +1218,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0164_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0164_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1007,7 +1229,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0165_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0165_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1016,7 +1240,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0168_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0168_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1025,7 +1251,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0169_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0169_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1034,7 +1262,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0196_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0196_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1043,7 +1273,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_COT_EV_COBK",
+        "DATABRICKS_TABLE_NAME": "SAP_US_COT_EV_COBK",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1052,7 +1284,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_COT_EV_COEP",
+        "DATABRICKS_TABLE_NAME": "SAP_US_COT_EV_COEP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1061,7 +1295,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_FIT_EV_FAAT_DOC_IT",
+        "DATABRICKS_TABLE_NAME": "SAP_US_FIT_EV_FAAT_DOC_IT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1070,7 +1306,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_FIT_EV_FAAT_PLAN_VALUES",
+        "DATABRICKS_TABLE_NAME": "SAP_US_FIT_EV_FAAT_PLAN_VALUES",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1079,7 +1317,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_FIT_EV_FAAT_YDDA",
+        "DATABRICKS_TABLE_NAME": "SAP_US_FIT_EV_FAAT_YDDA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1088,7 +1328,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_FIT_EV_ZFIT0070_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_FIT_EV_ZFIT0070_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1097,7 +1339,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMM_EV_MVKE",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMM_EV_MVKE",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1106,7 +1350,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EBEW",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EBEW",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1115,7 +1361,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EKES",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EKES",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1124,7 +1372,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EKET",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EKET",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1133,7 +1383,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EKKO",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EKKO",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1142,7 +1394,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EKPO",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EKPO",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1151,7 +1405,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MARC",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MARC",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1160,7 +1416,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MARD",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MARD",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1169,7 +1427,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MATDOC_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MATDOC_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1178,7 +1438,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MBEW",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MBEW",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1187,7 +1449,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MCHB",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MCHB",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1196,7 +1460,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MKPF",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MKPF",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1205,7 +1471,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MSKA",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MSKA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1214,7 +1482,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MSKU",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MSKU",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1223,7 +1493,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MSLB",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MSLB",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1232,7 +1504,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MSPR",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MSPR",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1241,7 +1515,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MSSA",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MSSA",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1250,7 +1526,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_QBEW",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_QBEW",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1259,7 +1537,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_RSEG",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_RSEG",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1268,7 +1548,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_PPT_EV_AFKO",
+        "DATABRICKS_TABLE_NAME": "SAP_US_PPT_EV_AFKO",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1277,7 +1559,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_PPT_EV_AFPO",
+        "DATABRICKS_TABLE_NAME": "SAP_US_PPT_EV_AFPO",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1286,7 +1570,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_PRCD_ELEMENTS",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_PRCD_ELEMENTS",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1295,7 +1581,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_VBAP",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_VBAP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1304,7 +1592,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_VBEP",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_VBEP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1313,7 +1603,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_VBKD",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_VBKD",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1322,7 +1614,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_ZSDT0163_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_ZSDT0163_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1331,7 +1625,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_ADRC",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_ADRC",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1340,7 +1636,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_BUT000_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_BUT000_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1349,7 +1647,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_CAWN",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_CAWN",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1358,7 +1658,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_CAWNT",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_CAWNT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1367,7 +1669,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_INOB",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_INOB",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1376,7 +1680,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_KONP",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_KONP",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1385,7 +1691,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_T005",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_T005",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1394,7 +1702,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_T005S",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_T005S",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1403,7 +1713,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_T005T",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_T005T",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1412,7 +1724,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_T005U",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_T005U",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1421,7 +1735,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_TCURC",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_TCURC",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1430,7 +1746,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_TCURT",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_TCURT",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1439,7 +1757,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_TSADVT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_TSADVT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1448,7 +1768,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_A017",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_A017",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1457,7 +1779,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_A916_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_A916_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1466,7 +1790,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_PPT_EV_AFRU",
+        "DATABRICKS_TABLE_NAME": "SAP_US_PPT_EV_AFRU",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1475,7 +1801,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_BUT020_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_BUT020_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1484,7 +1812,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_BUT0ID_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_BUT0ID_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1493,7 +1823,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_DD07T_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_DD07T_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1502,7 +1834,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EBAN_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EBAN_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1511,7 +1845,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EBEWH",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EBEWH",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1520,7 +1856,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_EKBE",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_EKBE",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1529,7 +1867,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_EORD",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_EORD",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1538,7 +1878,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_FPLT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_FPLT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1547,7 +1889,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MATDOC_EXTRACT_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MATDOC_EXTRACT_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1556,7 +1900,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_MMT_EV_MBEWH",
+        "DATABRICKS_TABLE_NAME": "SAP_US_MMT_EV_MBEWH",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1565,7 +1911,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMT_EV_RBKP_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_MMT_EV_RBKP_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1574,7 +1922,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_PPT_EV_RESBOR",
+        "DATABRICKS_TABLE_NAME": "SAP_US_PPT_EV_RESBOR",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1583,7 +1933,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_VBBE_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_VBBE_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1592,7 +1944,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDM_EV_WYT3_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDM_EV_WYT3_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1601,7 +1955,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0167_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0167_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1610,7 +1966,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_SDT_EV_ZSDT0176_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_SDT_EV_ZSDT0176_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1619,7 +1977,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_US_SDT_EV_INVOICEEXPORTHISTORY_GMX",
+        "DATABRICKS_TABLE_NAME": "SAP_US_SDT_EV_INVOICEEXPORTHISTORY_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1628,7 +1988,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SF_SAP_US_MMT_EV_QBEWH",
+        "DATABRICKS_TABLE_NAME": "SF_SAP_US_MMT_EV_QBEWH",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1637,7 +1999,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SF_SAP_US_PPT_EV_AFVV_GMX",
+        "DATABRICKS_TABLE_NAME": "SF_SAP_US_PPT_EV_AFVV_GMX",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1646,7 +2010,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_MMM_EV_ADR6",
+        "DATABRICKS_TABLE_NAME": "SAP_MMM_EV_ADR6",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1655,7 +2021,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_TIBAN",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_TIBAN",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     },
@@ -1664,7 +2032,9 @@
         "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
         "SNOWFLAKE_ROLE_NAME": "<<SYSADMIN>>",
         "SNOWFLAKE_SCHEMA_NAME": "SAPH",
+        "DATABRICKS_SCHEMA_NAME": "saph",
         "SNOWFLAKE_TABLE_NAME": "SAP_ZZM_EV_TCURR",
+        "DATABRICKS_TABLE_NAME": "SAP_ZZM_EV_TCURR",
         "SNOWFLAKE_WAREHOUSE_NAME": "Import_File_WH",
         "SPLIT_FILE": false
     }

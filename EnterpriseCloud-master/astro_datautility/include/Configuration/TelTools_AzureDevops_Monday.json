@@ -12,8 +12,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "MONITOR"
+                    "SNOWFLAKE_TABLE_NAME": "MONITOR",
+                    "DATABRICKS_TABLE_NAME": "MONITOR"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360113",
@@ -33,8 +35,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "ZETA_INCONTROL"
+                    "SNOWFLAKE_TABLE_NAME": "ZETA_INCONTROL",
+                    "DATABRICKS_TABLE_NAME": "ZETA_INCONTROL"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360164",
@@ -54,8 +58,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "ZETA_PLUS"
+                    "SNOWFLAKE_TABLE_NAME": "ZETA_PLUS",
+                    "DATABRICKS_TABLE_NAME": "ZETA_PLUS"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360271",
@@ -75,8 +81,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "UTPLUS"
+                    "SNOWFLAKE_TABLE_NAME": "UTPLUS",
+                    "DATABRICKS_TABLE_NAME": "UTPLUS"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360352",
@@ -96,8 +104,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "ACREVIA"
+                    "SNOWFLAKE_TABLE_NAME": "ACREVIA",
+                    "DATABRICKS_TABLE_NAME": "ACREVIA"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360487",
@@ -117,8 +127,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "FINESTA"
+                    "SNOWFLAKE_TABLE_NAME": "FINESTA",
+                    "DATABRICKS_TABLE_NAME": "FINESTA"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18402110813",
@@ -138,8 +150,10 @@
                 },
                 "SnowflakeConn": {
                     "SNOWFLAKE_SCHEMA_NAME": "TMEA_AZURE_DEVOPS",
+                    "DATABRICKS_SCHEMA_NAME": "tmea_azure_devops",
                     "SNOWFLAKE_DATABASE_NAME": "<<LZ>>",
-                    "SNOWFLAKE_TABLE_NAME": "ANTARES_G3"
+                    "SNOWFLAKE_TABLE_NAME": "ANTARES_G3",
+                    "DATABRICKS_TABLE_NAME": "ANTARES_G3"
                 },
                 "MondayConn": {
                     "BOARD_ID": "18400360643",

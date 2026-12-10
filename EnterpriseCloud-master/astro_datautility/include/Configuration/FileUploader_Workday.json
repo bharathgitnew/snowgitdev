@@ -1,7 +1,9 @@
 {
-	"Workday-WorkdayCompanyList": {
+    "Workday-WorkdayCompanyList": {
         "SNOWFLAKE_SCHEMA_NAME": "WORKDAY",
+        "DATABRICKS_SCHEMA_NAME": "workday",
         "SNOWFLAKE_TABLE_NAME": "WORKERCOMPANYLIST",
+        "DATABRICKS_TABLE_NAME": "WORKERCOMPANYLIST",
         "FILE": "F:Shares\\Files\\Workday\\TEH_CR_Worker_List*.csv"
     }
 }
