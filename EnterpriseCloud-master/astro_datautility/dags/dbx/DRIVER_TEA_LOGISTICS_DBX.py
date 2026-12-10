@@ -9,7 +9,6 @@ from airflow.operators.python import get_current_context
 from include.Python.dbx.getCopyFile_dbx import main as copy
 import include.Python.dbx.TelTools_SQLServer_dbx as tts
 from include.Python.dbx.dbt_run_operator_new_platform_dbx import create_dbt_task_dbx as create_dbt_task, create_dbt_task_test_dbx as create_dbt_task_test
-from include.Python.dbt_run_operator import create_dbt_task as create_dbt_task_old_platform
 
 
 # NOTE (Databricks conversion): the dbt-execution path, any TelTools_SQLServer-
@@ -72,7 +71,7 @@ def DRIVER_TEA_LOGISTICS_DBX(dbt_folder,domainGuid):
     #     wait_for_completion=True
     #     )
 
-    THREEPL_DBT = create_dbt_task_old_platform(
+    THREEPL_DBT = create_dbt_task(
         **{
             "Base_directory" : os.path.dirname(os.path.dirname(__file__)),
             "model_name": "tag:threepl common.de_threepl --exclude pub.*",

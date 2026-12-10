@@ -7,7 +7,6 @@ from include.Python.dbx.getCRMFile_dbx import main as PythonCrmFile
 from airflow.operators.python import PythonOperator
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from include.Python.dbx.dbt_run_operator_new_platform_dbx import create_dbt_task_dbx as create_dbt_task, create_dbt_task_test_dbx as create_dbt_task_test
-from include.Python.dbt_run_operator import create_dbt_task as create_dbt_task_old_platform
 
 
 # NOTE (Databricks conversion): the dbt-execution path, any TelTools_SQLServer-
@@ -56,7 +55,7 @@ def DRIVER_TEH_EQUIPMENT_SALES_DBX(dbt_folder,domainGuid):
         }        
     )
 
-    TEH_EQUIPMENT_SALES_OLD_DBT = create_dbt_task_old_platform(
+    TEH_EQUIPMENT_SALES_OLD_DBT = create_dbt_task(
         **{
             "Base_directory" : os.path.dirname(os.path.dirname(__file__)),
             "model_name": "tag:crm_file tag:crm common.de_sales_operations common.de_tee_sales_service_admin --exclude pub.*",

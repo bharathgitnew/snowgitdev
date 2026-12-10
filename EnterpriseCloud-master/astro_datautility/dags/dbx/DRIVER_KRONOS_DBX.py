@@ -4,7 +4,7 @@ import logging
 from pendulum import datetime
 from include.Python.dag_failure_alert import on_failure_alert
 from airflow.decorators import dag, task
-from include.Python.dbt_run_operator import create_dbt_task
+from include.Python.dbx.dbt_run_operator_new_platform_dbx import create_dbt_task_dbx as create_dbt_task
 from include.Python.dbx.getCopyFile_dbx import main as PythonCopyFile
 from airflow.operators.python import get_current_context
 
@@ -16,10 +16,9 @@ from airflow.operators.python import get_current_context
 # is converted only where it already targeted the NEW_PLATFORM project
 # (dbt_tel / dbt_databricks): those trigger_dag_id / create_dbt_task
 # calls now point at the _DBX DAGs and helpers.
-# NOT converted, left exactly as in the Snowflake original, and flagged
-# here rather than guessed at (see migration/BLOCKERS.md):
-#   - uses the legacy create_dbt_task helper (dbt_run_operator.py), which
-#     targets dbt_project (Snowflake-only, no Databricks port) -- left unconverted
+# The dbt step above now targets the ported legacy_dbt_project models
+# inside dbt_databricks (tel_databricks) -- see migration/BLOCKERS.md,
+# "Update (legacy dbt_project port)".
 # The Snowflake original (DRIVER_KRONOS.py) is untouched and keeps running in prod.
 # ----------------------------------------------------------------------
 ASTRO_DEPLOYMENT_NAME=os.environ['ASTRO_DEPLOYMENT_NAME']
@@ -45,7 +44,7 @@ def DRIVER_KRONOS_DBX(config_copy_file):
 
     KRONOS_DBT = create_dbt_task(
         **{
-            "Base_directory" : os.path.dirname(__file__),
+            "Base_directory" : os.path.dirname(os.path.dirname(__file__)),
             "model_name":"tag:kronos --exclude pub.*",
             "task_id" : "KRONOS_DBT"
         }

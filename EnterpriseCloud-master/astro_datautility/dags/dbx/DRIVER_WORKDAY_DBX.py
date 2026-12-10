@@ -14,9 +14,9 @@ from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 # is converted only where it already targeted the NEW_PLATFORM project
 # (dbt_tel / dbt_databricks): those trigger_dag_id / create_dbt_task
 # calls now point at the _DBX DAGs and helpers.
-# NOT converted, left exactly as in the Snowflake original, and flagged
-# here rather than guessed at (see migration/BLOCKERS.md):
-#   - trigger_dag_id='DBT_EXECUTION' left unconverted (no Databricks counterpart)
+# The dbt step above now targets the ported legacy_dbt_project models
+# inside dbt_databricks (tel_databricks) -- see migration/BLOCKERS.md,
+# "Update (legacy dbt_project port)".
 # The Snowflake original (DRIVER_WORKDAY.py) is untouched and keeps running in prod.
 # ----------------------------------------------------------------------
 ASTRO_DEPLOYMENT_NAME = os.environ["ASTRO_DEPLOYMENT_NAME"]
@@ -42,7 +42,7 @@ def DRIVER_WORKDAY_DBX(config_copy_file):
 
     WORKDAY_DBT = TriggerDagRunOperator(
         task_id="WORKDAY_DBT",
-        trigger_dag_id="DBT_EXECUTION",
+        trigger_dag_id="DBT_EXECUTION_NEW_PLATFORM_DBX",
         conf={"model_name": "tag:workday --exclude pub.*"},
         wait_for_completion=True,
     )

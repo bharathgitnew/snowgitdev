@@ -52,7 +52,7 @@ def DRIVER_TEA_THREEPL_OPERATIONS_DBX(dbt_folder,domainGuid):
 
     THREEPL_DBT = TriggerDagRunOperator(
         task_id='THREEPL_DBT',
-        trigger_dag_id='DBT_EXECUTION',
+        trigger_dag_id='DBT_EXECUTION_NEW_PLATFORM_DBX',
         conf={"model_name": "tag:threepl common.de_threepl --exclude pub.*"},
         wait_for_completion=True
         )
