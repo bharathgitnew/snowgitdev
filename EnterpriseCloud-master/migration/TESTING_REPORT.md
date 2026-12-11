@@ -382,6 +382,184 @@ external tool's behavior); everything else checked came back clean. None
 of this is proof of what actually happened in the real run -- only the real
 run's data/logs can say that for certain.
 
+## 8. Synthetic-data local-engine testing (domain 1) -- RUN, 6/6 scenarios pass; one real bug found and fixed
+
+Follow-up to #7: no real data is available, so this generates synthetic
+landing-zone source tables (following the real schemas in
+`astro_datautility/dags/dbt/dbt_databricks/models/_src/saph_sources.yml`:
+`SAPH.SAP_SDM_EV_A902_GMX` with `CONTROLTABLE`/`_FILEDATE` batching and a
+JSON `JSONFIELD` column) and runs the REAL, compiled SQL of
+`BRONZE__TEA_DIRECT_PURCHASING__SAPAPI_ZCDV_T_CMTU033_A902.sql` against
+them on a local engine that creates nothing in any Databricks workspace:
+open-source `pyspark` 3.5.10 + `delta-spark` 3.3.3, Spark's own session
+catalog (`spark_catalog`) standing in for Unity Catalog, local Delta
+tables under a temp warehouse dir. No Snowflake file was read or modified.
+
+New files (all under `migration/local_test/`, test-harness-only, never
+loaded by the production dbt project):
+- `generate_synthetic_data.py` -- builds the two synthetic Delta tables and
+  synthetic GMX JSON payloads (with knobs for case-mismatched and
+  missing JSON keys).
+- `render_model.py` -- a deliberately narrow Jinja substitute (`config()`,
+  `source()`, `invocation_id` only -- everything this one model uses) that
+  renders the model's real SQL text without going through `dbt compile`,
+  which opens a live warehouse connection even just to render Jinja (see
+  #2) and would hang against this sandbox the same way.
+- `spark_shims.py` -- local-engine-only SQL rewrites and UDFs for
+  constructs real Databricks SQL has that open-source Spark 3.5 does not.
+  None of this touches, or is loaded by, the production model files.
+
+New pytest files under `astro_datautility/tests/local_spark/`:
+`test_spark_shims.py` (12 unit tests of the rewriters/UDFs in isolation)
+and `test_domain1_local_data.py` (6 end-to-end scenario tests against the
+real compiled model SQL). All 18 pass, alongside the 35 tests from #5 (54
+total, `pytest tests/ --ignore=tests/dags/test_dag_example.py`;
+`test_dag_example.py` is a pre-existing, unrelated scaffold file that
+already fails to collect against the substituted Airflow 3.4.1, see #3 --
+not touched here).
+
+### Local-engine divergences found (none of these are Databricks bugs)
+
+Confirmed empirically, one function/construct at a time, against a real
+Spark session -- not assumed from documentation:
+
+1. **`try_variant_get` / `try_to_date` / `try_to_number` / the VARIANT
+   type**: Databricks-only, `UNRESOLVED_ROUTINE` on open-source Spark.
+   Reimplemented as Spark UDFs with matching "try_" (null-on-failure)
+   semantics, including variant-path case-sensitivity.
+2. **The `expr::TYPE` postfix cast**: Spark's parser rejects it outright
+   (`PARSE_SYNTAX_ERROR`), with or without ANSI mode. Rewritten at the text
+   level to `CAST(... AS ...)`.
+3. **`QUALIFY`**: Spark's parser has no `QUALIFY` clause at all --
+   `PARSE_SYNTAX_ERROR`, confirmed with two isolated minimal repro queries
+   before touching the real model. This directly contradicts
+   `astro_datautility/CLAUDE.md`'s own conversion note ("QUALIFY is
+   supported as is") -- true for real Databricks SQL, confirmed false for
+   open-source Spark 3.5, worth knowing if anyone else tries to validate
+   models this way. Rewritten to an equivalent subquery + `WHERE`.
+   Getting this right took two iterations, both informative:
+   - First attempt hoisted the window expression into the *same* select
+     list as the aliases it partitions by (`DATBI`, `KAPPL`, ...) and hit
+     `UNSUPPORTED_FEATURE.LATERAL_COLUMN_ALIAS_IN_WINDOW` -- Spark's
+     lateral-column-alias support (real, and used correctly elsewhere in
+     this exact model -- see the `ADJ_DATBI`/`DATBI` note below) explicitly
+     excludes window expressions referencing a sibling alias from the same
+     list.
+   - Fixed by hoisting the window expression one nesting level above the
+     aliases instead, so they're genuine output columns of a subquery, not
+     same-level lateral aliases. That surfaced a second, correct finding:
+     `QUALIFY`'s `ORDER BY _UPLOADDATE` references a raw source column the
+     model's own `SELECT` list never projects under any name -- valid,
+     because `QUALIFY` (like `WHERE`/`HAVING`) has visibility into the full
+     `FROM` clause, not just the `SELECT` list. The rewrite adds any such
+     column back in automatically rather than requiring it to already be
+     projected.
+4. **`dateadd`/`datediff`'s quoted unit argument**: this project's own
+   conversion rule (`CLAUDE.md`: "DATEADD(part, n, d) -> dateadd(part, n,
+   d)") and every call site use the quoted form, e.g. `dateadd('day', -1,
+   x)`. Real Databricks SQL accepts it; open-source Spark's `dateadd` does
+   not -- `INVALID_PARAMETER_VALUE.DATETIME_UNIT`, unit must be an
+   unquoted keyword. Rewritten at the text level (strip the quotes).
+
+One thing suspected as a possible bug going in turned out NOT to be one,
+confirmed by actually running it rather than just reading it: the
+`adj_data` CTE computes `ADJ_DATBI` and references it two lines later in
+the same `SELECT` list (`coalesce(ADJ_DATBI, DATBI, 0) as DATBI`). This
+ran correctly on Spark via genuine lateral-column-alias support (Spark
+3.4+); real Databricks SQL, built on the same engine family, almost
+certainly resolves it the same way. Not a bug -- withdrawing the earlier
+suspicion now that it's actually been exercised.
+
+### A real bug found and fixed (not a local-engine divergence)
+
+`SHA2('hash_me')` -- a 1-argument call with a literal placeholder string,
+inherited byte-for-byte from the Snowflake original's own
+template-generator output (confirmed identical in
+`dags/dbt/dbt_tel/models/tea_direct_purchasing/bronze/BRONZE__TEA_DIRECT_PURCHASING__SAPAPI_ZCDV_T_CMTU033_A902.SQL`)
+-- relies on Snowflake's documented default bit-length (256) when the
+second argument is omitted. Databricks SQL's `sha2`, like Spark's, has no
+such default and requires the argument explicitly: this errors with
+`WRONG_NUM_ARGS` and would fail on a real Databricks SQL warehouse too,
+not just locally -- this is a genuine conversion bug, not a local-engine
+artifact, caught only because the model was actually executed instead of
+only parsed/compiled. Snowflake runs it fine today only because Snowflake
+silently defaults the missing argument; Databricks does not.
+
+**Fixed**, mechanically, in all 132 of domain 1's model files that use it
+(134 occurrences) to `SHA2('hash_me', 256)` -- 256 chosen specifically to
+reproduce Snowflake's own default, so this changes nothing about what the
+value computes, it only supplies the argument Databricks SQL requires.
+The identical placeholder pattern exists in ~7,500 more places across the
+other 36 domains (confirmed by the same grep, not fixed): **every other
+domain will hit the same `WRONG_NUM_ARGS` error on its first real
+Databricks run** until the same mechanical fix is applied there too. Flagged
+here rather than fixed project-wide, since touching other domains is
+outside this task's and this working rule's scope ("never edit files
+outside the current domain's scope without asking" -- `CLAUDE.md`).
+
+### Scenarios run (all against the real compiled model SQL + synthetic data)
+
+| Scenario | Result |
+|---|---|
+| Normal load (one batch, one row) | PASS -- correct field mapping, VARIANT extraction, date adjustment |
+| Multiple batches + latest-batch filter | PASS -- only the batch matching `CONTROLTABLE`'s `MAX(RUN_TIME)` survives |
+| Incremental rerun | PASS -- rerunning the same compiled SELECT against unchanged data is deterministic (`insert_overwrite` full-replace semantics) |
+| NULLs and mixed case | PASS -- case-mismatched JSON keys correctly yield NULL (VARIANT path lookups are case-sensitive by design); omitted keys correctly default through `COALESCE`/`LPAD` |
+| `_FILEDATE` format mismatch (HVR hypothesis from #7) | PASS -- see below |
+| Timezone representation mismatch | PASS -- see below |
+
+**The HVR-date-format hypothesis from #7, demonstrated, not just
+theorized**: domain 1's latest-batch filter is a bare string-equality
+comparison, `_FILEDATE::STRING = (SELECT MAX(RUN_TIME)::STRING FROM
+CONTROLTABLE ...)`, with no date parsing or normalization on either side.
+A synthetic row with `_FILEDATE` written as `'2026-06-01'` against a
+`CONTROLTABLE.RUN_TIME` of `'20260601'` -- same date, different string
+representation, exactly the kind of difference a landing-zone replication
+tool (HVR) could introduce between two target platforms -- is silently
+dropped: **zero rows returned, no error anywhere**. This is exactly the
+shape of "pipeline shows green, Databricks data is empty/stale" that a
+"complete mismatch against Snowflake" would look like. Domain 1 has no
+timezone-conversion SQL at all (`convert_timezone`/`from_utc_timestamp`/
+`to_utc_timestamp`: 0 matches), so the "timezone edges" scenario was
+framed around the identical mechanism rather than a dedicated conversion
+bug: a `_FILEDATE` with a timezone-style suffix (`'20260601T00:00:00Z'`)
+against a plain `'20260601'` fails the same bare string comparison the
+same silent way. **This does not prove the format mismatch is what
+happened in the real domain-1 run** -- only that the filter has exactly
+the fragility #7 hypothesized, demonstrated against live Spark execution
+rather than argued from reading the SQL.
+
+### Retry path against a fake failing write
+
+Relay 2 (#5) already added `test_putDatabricksDataFrame_retries_then_fails`,
+which caught the original off-by-one bug. Added
+`test_putDatabricksDataFrame_retries_then_succeeds` alongside it in
+`astro_datautility/tests/include_python_dbx/test_teltools_dbx.py`: a fake
+write that fails on attempts 1-2 and succeeds on attempt 3 (with
+`PUT_DATABRICKS_MAX_RETRIES == 3`) must still reach the success path
+rather than running out of retries one attempt early -- guards the fix
+from the other direction (not just "correctly reports total failure" but
+also "correctly recovers from a transient failure").
+
+### What this does and doesn't prove
+
+Proven: the real, compiled SQL of this one model is syntactically and
+semantically sound against Spark's SQL engine (modulo the catalogued
+local-engine-only divergences above) for all 6 requested scenarios, using
+made-up data. Confirmed, not merely argued, that the #7 format-mismatch
+hypothesis is mechanically capable of producing a silent complete-mismatch
+symptom. Found and fixed one real cross-platform conversion bug (`SHA2`)
+that static `dbt parse`/`compile` review never would have caught, because
+neither executes a model's actual logic.
+
+Not proven: whether this is what actually happened to domain 1 in the
+real run (still needs the real run's data/logs, which aren't available
+here); whether the other 134 models in this domain (only one was run
+end-to-end) have further issues of this kind; behavior on a real Unity
+Catalog / real Databricks SQL warehouse, which this local engine does not
+exercise at all (e.g. Delta table features, cluster-level configs,
+real VARIANT storage, real grants).
+
 ## What is proven vs. what still needs real data/infrastructure
 
 **Actually run, with shown output, in this session:**
@@ -389,13 +567,19 @@ run's data/logs can say that for certain.
 - Airflow 3.4.1 `DagBag` import of all 102 DAGs in `dags/dbx/` -- 98/102,
   4 explained and asserted by name.
 - 35 pytest unit tests against `include/Python/dbx/`, with every Azure/
-  Databricks connection mocked.
+  Databricks connection mocked (37 as of #8, with the added retry-success test).
 - 3 static reference-resolution checks across all 102 DAG files.
 - Two regex sweeps for Snowflake-only syntax (`.sql` files and, separately,
   Python-embedded SQL strings).
+- (#8) The real, compiled SQL of one domain-1 bronze model, actually
+  executed against synthetic data on a local Spark + Delta engine, across
+  6 scenarios -- normal load, multi-batch latest-filter, incremental
+  rerun, NULLs/mixed-case, HVR-format-mismatch, timezone-representation
+  mismatch -- plus 12 unit tests of the local-engine shim layer itself.
 
 **Checked statically only (read/grepped, not executed):** the domain-1 code
-review (#7); the claim that `insert_overwrite` without `partition_by`
+review (#7, now partially upgraded to "actually run" by #8 for the one
+model it covers); the claim that `insert_overwrite` without `partition_by`
 behaves as a full-table replace on Delta (based on dbt-databricks
 documentation/design intent, not observed on a live warehouse here).
 
@@ -403,14 +587,23 @@ documentation/design intent, not observed on a live warehouse here).
 real landing-zone data on both platforms:**
 - `dbt compile`/`dbt build`'s actual query execution, at full-project
   scope (only proven for domain 1 alone, in an earlier session, against a
-  since-exhausted sandbox workspace).
+  since-exhausted sandbox workspace); #8 proves one model's query logic on
+  a local, non-Databricks engine, which is not the same thing.
 - Snowflake-vs-Databricks row-for-row parity for any model.
 - Whether the landing-zone replication tooling (HVR, GMX file drops) writes
-  the same physical formats into Databricks as it does into Snowflake.
+  the same physical formats into Databricks as it does into Snowflake --
+  #8 demonstrates this specific mechanism is capable of producing the
+  observed symptom, with synthetic data, not that it is what actually
+  happened.
 - Whether the 3 Azure-Key-Vault-dependent DAGs actually import successfully
   in the real deployment (they should, since the real deployment has real
   Key Vault access that this sandbox doesn't -- but that's inference, not
   something this session observed).
-- Whether the `putDatabricksDataFrame` off-by-one fix (#5) is in fact what
-  produced domain 1's reported mismatch, as opposed to the landing-zone
-  hypothesis or something not considered here.
+- Whether the `putDatabricksDataFrame` off-by-one fix (#5) or the
+  `SHA2` argument fix (#8) is in fact what produced domain 1's reported
+  mismatch, as opposed to the landing-zone hypothesis or something not
+  considered here -- both are plausible, code-confirmed candidates, not
+  proven root causes.
+- Whether the other 134 of domain 1's models (and all of the other 36
+  domains) have further issues of the kind #8 found by actually running
+  one model instead of only parsing it.

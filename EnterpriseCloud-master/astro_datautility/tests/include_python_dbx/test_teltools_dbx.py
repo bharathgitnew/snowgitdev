@@ -157,6 +157,40 @@ def test_putDatabricksDataFrame_retries_then_fails(monkeypatch):
     mock_conn.close.assert_called_once()
 
 
+def test_putDatabricksDataFrame_retries_then_succeeds(monkeypatch):
+    """A fake failing write that fails once (a transient error) then
+    succeeds on retry: demonstrates the retry loop's happy path, not just
+    its correct-failure path (test_putDatabricksDataFrame_retries_then_fails
+    above). Guards the off-by-one fix at include/Python/dbx/TELTools_dbx.py
+    (attempt <= PUT_DATABRICKS_MAX_RETRIES -> attempt <
+    PUT_DATABRICKS_MAX_RETRIES): with PUT_DATABRICKS_MAX_RETRIES == 3, a
+    write that fails on attempts 1-2 and succeeds on attempt 3 must still
+    reach the success branch instead of running out of retries one attempt
+    early."""
+    mock_conn = MagicMock()
+    monkeypatch.setattr(tt, "getDatabricksConn", lambda db, schema, messages: (mock_conn, messages))
+    monkeypatch.setattr(tt.time, "sleep", lambda seconds: None)
+
+    attempts = {"n": 0}
+
+    def fail_twice_then_succeed(conn, catalog, schema, tableName, df_new):
+        attempts["n"] += 1
+        if attempts["n"] < tt.PUT_DATABRICKS_MAX_RETRIES:
+            raise RuntimeError("transient write failure")
+
+    monkeypatch.setattr(tt, "_insert_dataframe", fail_twice_then_succeed)
+
+    messages = tt.putDatabricksDataFrame(
+        "dev_catalog", "bronze_schema", "MY_TABLE", [{"a": 1}], "file.json",
+        __import__("datetime").datetime(2026, 1, 1),
+    )
+
+    assert attempts["n"] == tt.PUT_DATABRICKS_MAX_RETRIES
+    assert "FAIL_SIGNAL" not in messages
+    assert any("Insert into databricks completed" in m for m in messages)
+    mock_conn.close.assert_called_once()
+
+
 # --------------------------------------------------------------------------- #
 # _insert_dataframe
 # --------------------------------------------------------------------------- #
