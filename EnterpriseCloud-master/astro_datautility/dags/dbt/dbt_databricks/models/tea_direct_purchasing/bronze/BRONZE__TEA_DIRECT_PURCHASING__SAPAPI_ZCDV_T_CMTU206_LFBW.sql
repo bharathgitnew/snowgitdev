@@ -43,7 +43,7 @@ QUALIFY ROW_NUMBER() OVER ( PARTITION BY BUKRS, LIFNR, WITHT ORDER BY _FILEDATE 
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		MANDT as MANDT,
 		LIFNR as LIFNR,
 		BUKRS as BUKRS,

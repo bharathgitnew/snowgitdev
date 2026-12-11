@@ -173,7 +173,7 @@ SOURCE_DATA AS
 	TRANSFORM_DATA AS (
     SELECT
 		'{{ invocation_id }}' as _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
 		SO_NUMBER,
 		SO_LINE,
 		SO_CREATE_DT,

@@ -64,7 +64,7 @@
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		EBELN as EBELN,
 		LPAD(coalesce(`EBELP`,'', 0),5,'0') as `EBELP`,
 		LPAD(coalesce(`ETENS`,'', 0),5,'0') as `ETENS`,
