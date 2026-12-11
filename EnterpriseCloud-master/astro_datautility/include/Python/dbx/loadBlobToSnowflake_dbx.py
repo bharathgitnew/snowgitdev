@@ -13,7 +13,6 @@ import pandas as pd
 import sys
 import os.path
 import logging
-import TELTools as TT
 from azure.storage.blob import BlobClient, ContainerClient, __version__
 import io
 from datetime import datetime, timedelta, timezone
@@ -39,7 +38,7 @@ def get_logger(logger_name):
 def table_exists(db_name, schema_name, table_name):
     try:
         messages = []
-        conn,messages = TT.getDatabricksConn(db_name,schema_name,messages)
+        conn,messages = tt.getDatabricksConn(db_name,schema_name,messages)
 
         query = f"""
         SELECT COUNT(*)
@@ -68,8 +67,8 @@ def post_to_snowflake(sf_db,sf_schema,sf_table,json_list,file_name,row_count):
     tableName = sf_table
     messages = [f'post_to_snowflake() method failed for {file_name}']
     try:
-        messages = TT.putDatabricksDataFrame(db,schema,tableName,json_list,file_name,api_call_datetimestamp,row_count)
-        print(f'TT.putDatabricksDataFrame(): {messages}')
+        messages = tt.putDatabricksDataFrame(db,schema,tableName,json_list,file_name,api_call_datetimestamp,row_count)
+        print(f'tt.putDatabricksDataFrame(): {messages}')
         if "FAIL_SIGNAL" in messages:
             return 1,messages
         else:
@@ -86,7 +85,7 @@ def main(blob_location,snowflake_schema,snowflake_table):
     logger.info(f'Starting Snowflake Ingestion for {target_name}')
     try:
         snowflake_db = os.getenv("DATABRICKS_LZ_CATALOG")
-        sasURLTGT = TT.getAzureSecret("AZURE-STORAGE-TELUSDW-SAS").value
+        sasURLTGT = tt.getAzureSecret("AZURE-STORAGE-TELUSDW-SAS").value
         tgt_container = ContainerClient.from_container_url(sasURLTGT)
 
         if table_exists(snowflake_db, snowflake_schema, snowflake_table):

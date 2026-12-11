@@ -198,7 +198,7 @@ def putDatabricksDataFrame(db: str, schema: str, tableName: str, df: list[dict] 
             break  # break after successful ingestion.
 
         except Exception as e:
-            if attempt <= PUT_DATABRICKS_MAX_RETRIES:
+            if attempt < PUT_DATABRICKS_MAX_RETRIES:
                 messages.append(f"Error on attempt {attempt}: {e}. Retrying in {PUT_DATABRICKS_RETRY_WAIT_SECONDS} seconds...")
                 time.sleep(PUT_DATABRICKS_RETRY_WAIT_SECONDS)
                 continue

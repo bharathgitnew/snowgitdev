@@ -18,7 +18,6 @@ import re
 
 # SQL Query to retrieve data
 LZ_DB = os.environ["DATABRICKS_LZ_CATALOG"]
-ODS_DB = os.environ["SNOWFLAKE_ODS"]
 SCHEMA = "SAPH"
 ENV = os.environ['SNOWFLAKE_ENV']
 
@@ -33,11 +32,11 @@ def connectSnowflake(db, schema):
     try:
         conn, messages = getDatabricksConn(db, schema, [])
         if conn == 'no connection':
-            print("Failed to establish a Snowflake connection.")
+            print("Failed to establish a Databricks connection.")
             return None, messages
         return conn, messages
     except Exception as e:
-        print(f"Error establishing Snowflake connection: {e}")
+        print(f"Error establishing Databricks connection: {e}")
         return None, str(e)
 
 def executeSQL(conn, SQL_QUERY):
@@ -70,7 +69,7 @@ def validateData(result,exclude_from_validation,runType):
                 <html>
                 <body>
                     <p>Hi Team,</p>
-                    <p>The following GMX files failed to process in Snowflake.</p>
+                    <p>The following GMX files failed to process in Databricks.</p>
                     {html_table}
                     <p>Please investigate the issue.</p>
                     <p>Thanks,<br>BI-Prod-Support<br></p>
@@ -120,8 +119,8 @@ def main(runType):
     ),
     filelist as
     (
-        select jsonfield:RecordCount as recordcount , 
-        UPPER(REGEXP_REPLACE(jsonfield:TableOrViewName,'^SF_|_GMX$','')) as tableorviewname,
+        select try_variant_get(jsonfield, '$["RecordCount"]', 'STRING') as recordcount ,
+        UPPER(REGEXP_REPLACE(try_variant_get(jsonfield, '$["TableOrViewName"]', 'STRING'),'^SF_|_GMX$','')) as tableorviewname,
          _filedate
         from {LZ_DB}.{SCHEMA}.filelist   
     ),
@@ -142,18 +141,18 @@ def main(runType):
     from filelist_latest 
     left join controltable_latest 
     on tableorviewname = table_name 
-    and to_char(_filedate) = run_time
+    and cast(_filedate as string) = run_time
     """
     print(SQL_QUERY)
     
     conn, conn_messages = connectSnowflake(LZ_DB, SCHEMA)
     if conn is None:
-        raise Exception(f"Failed while connecting to Snowflake: {conn_messages}")
+        raise Exception(f"Failed while connecting to Databricks: {conn_messages}")
     try:
         #print(SQL_QUERY)
         result,result_messages = executeSQL(conn, SQL_QUERY)
         if not result:
-            raise Exception(f"Failed while Querying to Snowflake: {result_messages}")
+            raise Exception(f"Failed while Querying to Databricks: {result_messages}")
         
         validateData(result,exclude_from_validation,runType)
     finally:
