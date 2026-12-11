@@ -1,5 +1,6 @@
 
 {{ config(
+    enabled = false,
     alias = 'TEL_DBT_LOG',
     materialized = 'view',
     unique_key = ['NODE_ID'],

@@ -1,4 +1,5 @@
 {{ config(
+    enabled = false,
     alias = 'ATLAN_DQ_AUDIT',
     materialized = 'tel_incremental',
     incremental_strategy = 'insert_overwrite',
