@@ -25,7 +25,7 @@ where CRM_FK_Date >= Beginning_of_Current_FY_Half
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_DOCUMENT_GUID,
         OPPORTUNITY_ID_DISTINCT,
         SALES_DOCUMENT_ITEM_NO_ALL,

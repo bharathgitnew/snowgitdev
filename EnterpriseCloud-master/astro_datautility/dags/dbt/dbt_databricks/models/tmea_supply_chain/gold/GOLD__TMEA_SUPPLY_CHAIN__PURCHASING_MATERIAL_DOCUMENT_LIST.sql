@@ -44,7 +44,7 @@ WITH source_data as
 (
     SELECT
       '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
       NUMBER_OF_MATERIAL_DOCUMENT,
       MATERIAL_DOCUMENT_YEAR,
       ITEM_IN_MATERIAL_DOCUMENT,

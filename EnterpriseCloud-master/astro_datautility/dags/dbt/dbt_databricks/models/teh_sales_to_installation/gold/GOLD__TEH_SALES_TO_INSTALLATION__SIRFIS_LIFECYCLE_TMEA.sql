@@ -57,7 +57,7 @@ source_data_sirfis_lifecycle AS (
 transform_data AS (
 SELECT
 '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-SHA2('hash_me') AS _ROW_HASH,
+SHA2('hash_me', 256) AS _ROW_HASH,
 main.ID, 
 CASE 
 WHEN main._APPENDEDDATE < CURRENT_DATE() THEN 0

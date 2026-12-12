@@ -36,7 +36,7 @@ with source_data as
         source_data.INVOICE_TO_BPID AS Invoice_to_BPID, 
         source_data.PAID_SERVICE_HOURLY_RATE AS Paid_Service_Hourly_Rate, 
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.  
+        SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.  
         FROM source_data
         )
 ,type_data as 

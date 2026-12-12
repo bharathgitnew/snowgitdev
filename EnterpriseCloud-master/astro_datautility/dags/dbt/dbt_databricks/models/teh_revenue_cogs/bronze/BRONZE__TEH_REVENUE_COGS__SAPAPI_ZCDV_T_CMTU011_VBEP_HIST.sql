@@ -113,7 +113,7 @@ transform_data as (
 		LOAD_DATETIME,
 		SOURCE_FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
 		`VBELN`,
  	 	LPAD(`POSNR`,6,'0') AS `POSNR`,
  	 	LPAD(`ETENR`,4,'0') AS `ETENR`,

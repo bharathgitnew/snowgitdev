@@ -25,7 +25,7 @@ FROM ref_cte_CRM_ORDER_TYPE
 transform_data as (
 select 
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	SHA2('hash_me') AS _ROW_HASH,
+	SHA2('hash_me', 256) AS _ROW_HASH,
 	ORDER_TYPE_ID,
 	ORDER_TYPE_CODE,
 	ORDER_TYPE,

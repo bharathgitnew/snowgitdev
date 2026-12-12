@@ -63,7 +63,7 @@ with source_data as
 		BUSINESS_PARTNER_CATEGORY,
 		PORT,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
         FROM source_data
 )
 

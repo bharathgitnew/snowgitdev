@@ -149,7 +149,7 @@ WITH SOURCE_DATA  AS
         _FILEDATE as _FILEDATE,
         _FILENAME as _FILENAME,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         `TIRS No` as TIRS_NO,
         `[Common] Incident title(Ja)` as COMMON_INCIDENT_TITLE_JA,
         `[Common] Incident title(En)` as COMMON_INCIDENT_TITLE_EN,

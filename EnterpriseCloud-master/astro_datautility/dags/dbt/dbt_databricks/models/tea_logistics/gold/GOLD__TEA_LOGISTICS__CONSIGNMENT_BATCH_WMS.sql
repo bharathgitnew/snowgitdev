@@ -51,7 +51,7 @@ SOURCE_DATA AS (
 TRANSFORM_DATA AS (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH, -- Adds column to table on full refresh.
         MATERIAL_NUMBER,
         SAP_BATCH,
         WMS_BATCH,

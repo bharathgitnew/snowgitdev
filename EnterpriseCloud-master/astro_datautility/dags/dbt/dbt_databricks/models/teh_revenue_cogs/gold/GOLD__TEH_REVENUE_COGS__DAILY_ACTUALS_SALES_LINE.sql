@@ -625,7 +625,7 @@ FROM {{ ref('SILVER__TEH_REVENUE_COGS__SALES_ORDER') }}
 ,TRANSFORM_DATA AS (
     SELECT DISTINCT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         _FILEDATE,
         LEDGER_IN_GENERAL_LEDGER_ACCOUNTING,
         TYPE_OF_A_GENERAL_LEDGER_ACCOUNT,

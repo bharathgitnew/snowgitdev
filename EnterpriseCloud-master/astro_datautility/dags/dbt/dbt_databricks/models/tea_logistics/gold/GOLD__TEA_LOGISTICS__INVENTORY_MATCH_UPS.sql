@@ -279,7 +279,7 @@ transform_data as
 (
     select
           '{{ invocation_id }}' AS _AUDIT_LOG_ID
-        , SHA2('hash_me') as _ROW_HASH
+        , SHA2('hash_me', 256) as _ROW_HASH
         , case when material is null then part_number else material end as MATERIAL
         , case when SAP_STORAGE_LOCATION is null then TPL_STORAGE_LOCATION else SAP_STORAGE_LOCATION end as STORAGE_LOCATION
         , nvl(SAP_ON_HAND,0) as SAP_ON_HAND

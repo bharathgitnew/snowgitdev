@@ -64,7 +64,7 @@ FISCAL_YEAR_HALF_YEAR_SHORT_TEXT
 TRANSFORM_DATA as (
 SELECT
     '{{ invocation_id }}' AS _AUDIT_LOG_ID
-    ,SHA2('hash_me') as _ROW_HASH
+    ,SHA2('hash_me', 256) as _ROW_HASH
     ,FISCAL_HALF
     ,CALENDAR_YEAR_MONTH
     ,END_USER_GROUP

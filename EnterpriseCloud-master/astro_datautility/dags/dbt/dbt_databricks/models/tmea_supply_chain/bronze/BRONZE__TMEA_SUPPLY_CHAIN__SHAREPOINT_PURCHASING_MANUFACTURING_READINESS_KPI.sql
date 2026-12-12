@@ -59,7 +59,7 @@ FROM {{source('SHAREPOINT', 'PURCHASING_MANUFACTURING_READINESS_KPI')}}
 transform_data as(
         SELECT 
          '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,        _FILENAME,
+        SHA2('hash_me', 256) as _ROW_HASH,        _FILENAME,
         _FILEDATE,
         ODATA_ETAG,
         CONTENTTYPE_ID,

@@ -37,7 +37,7 @@ with source_data as
         _FILEDATE,
 		_FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.INVOICE_TO_BP AS Invoice_to_BP, 
         source_data.INVOICE_TO_BPID AS Invoice_to_BPID, 
         source_data.PAID_SERVICE_HOURLY_RATE AS Paid_Service_Hourly_Rate        

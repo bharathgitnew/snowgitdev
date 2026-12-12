@@ -90,7 +90,7 @@ with source_data as
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         _FILEDATE as _FILEDATE,
         ACCOUNTING_METHOD as ACCOUNTING_METHOD,
         BOOK_CONFID_ACCOUNT as BOOK_CONFID_ACCOUNT,

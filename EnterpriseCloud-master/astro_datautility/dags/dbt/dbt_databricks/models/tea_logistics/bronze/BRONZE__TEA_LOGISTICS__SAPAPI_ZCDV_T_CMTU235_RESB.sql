@@ -241,7 +241,7 @@
         _FILENAME AS _FILENAME,
         _FILEDATE AS _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		COALESCE(`RSART`,'') AS `RSART`,--Changes as a part of GMX migration
 		CASE WHEN LENGTH(`RSNUM`)<10 THEN LPAD(`RSNUM`,10,'0') ELSE RSNUM END AS `RSNUM`,--Changes as a part of GMX migration
 		CASE WHEN LENGTH(`RSPOS`)<4 THEN LPAD(`RSPOS`,4,'0') ELSE RSPOS END AS `RSPOS`,--Changes as a part of GMX migration

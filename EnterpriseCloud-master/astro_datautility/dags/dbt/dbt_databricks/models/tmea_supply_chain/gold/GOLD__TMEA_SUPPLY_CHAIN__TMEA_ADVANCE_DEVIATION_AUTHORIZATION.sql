@@ -36,7 +36,7 @@ AND DATE_ON_WHICH_RECORD_WAS_CREATED > '2019-12-31'),
 transform_data as (
 select 
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	SHA2('hash_me') as _ROW_HASH ,
+	SHA2('hash_me', 256) as _ROW_HASH ,
 	ADA_NUMBER,
 	NOTIFICATION_TYPE,
 	SHORT_TEXT,

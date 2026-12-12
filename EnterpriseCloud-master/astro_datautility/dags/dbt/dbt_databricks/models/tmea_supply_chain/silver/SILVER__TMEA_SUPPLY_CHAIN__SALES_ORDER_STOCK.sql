@@ -53,7 +53,7 @@ from {{ ref('BRONZE__TMEA_SUPPLY_CHAIN__SAPO_SALES_ORDER_STOCK') }}
 transform_data as (
 select
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     _CAPTUREDATETIME,
     CLIENT,
 	MATERIAL_NUMBER,

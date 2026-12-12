@@ -327,7 +327,7 @@ TRANSFORM_DATA AS (
         CUSTOMER,
         LEDGER_ACCOUNT,
         AMOUNT,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID
     FROM SOURCE_DATA
 ),

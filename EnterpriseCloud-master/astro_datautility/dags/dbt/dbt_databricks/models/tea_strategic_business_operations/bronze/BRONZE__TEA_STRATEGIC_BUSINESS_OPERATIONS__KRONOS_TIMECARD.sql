@@ -280,7 +280,7 @@ with source_data as
         source_data.RECORDCREATEDDATE AS RECORDCREATEDDATE,
         'No' AS Is_SoftDeleted,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
     FROM source_data
     WHERE source_data.TIMECARDTRANSACTIONACTUALHOURSWORKED IS NOT NULL   -- Removes Reccords that are for the second day of a dayflip PPL when all hours are on the initial day.
     UNION
@@ -402,7 +402,7 @@ with source_data as
         current_data.RECORDCREATEDDATE AS RECORDCREATEDDATE,
         'Yes' AS Is_SoftDeleted,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH -- Adds column to table
+        SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table
     FROM {{ this }} current_data
     JOIN destination_Deletes Deleteds
     ON current_data.RecordId = deleteds.RecordId

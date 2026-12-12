@@ -48,7 +48,7 @@ with source_data as
         PUBLISH_YEAR,
         BENEFIT_FORMAT,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _Row_Hash
+        SHA2('hash_me', 256) as _Row_Hash
     FROM source_data
 )
 

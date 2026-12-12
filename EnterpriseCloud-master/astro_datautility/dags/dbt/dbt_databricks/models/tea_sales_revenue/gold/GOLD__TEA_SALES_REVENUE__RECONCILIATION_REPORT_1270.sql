@@ -83,7 +83,7 @@ transform_data as (
         REQUESTOR::VARCHAR              AS  NCDR_REQUESTOR,
         SUPERVISOR_NAME::VARCHAR        AS  REQUESTOR_SUPERVISOR,
         '{{ invocation_id }}'   AS  _AUDIT_LOG_ID,
-		SHA2('hash_me')        	AS  _ROW_HASH 
+		SHA2('hash_me', 256)        	AS  _ROW_HASH 
     from join_CTE
 	),
 

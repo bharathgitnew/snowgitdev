@@ -208,7 +208,7 @@ transform_data as(
         source_data.URL_LINK,
         ACCEPTED_DATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     from source_data
     left join AssignedTo0_cte
     on source_data.esarid = AssignedTo0_cte.esarid

@@ -70,7 +70,7 @@ where not ORACLE_CODE ilike any ('s5930', 's4190') --'s5500-1',
 TRANSFORM_DATA AS (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         ORACLE_CODE,
         SAP_CODE,
         SAP_DESCRIPTION,

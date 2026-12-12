@@ -35,7 +35,7 @@ with source_data AS
         _FILEDATE,
 		_FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         BASE_GL_TYPE,
         FINANCIAL_ACCOUNT_TYPE,
         SENSITIVE_INDICATOR,

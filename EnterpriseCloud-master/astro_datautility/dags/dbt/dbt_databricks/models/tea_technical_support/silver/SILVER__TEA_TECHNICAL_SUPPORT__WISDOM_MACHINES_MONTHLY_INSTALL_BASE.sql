@@ -197,7 +197,7 @@ transform_data as (
         REPORT_RUN_DATE,
         CHAMBER_INSTALL_POSITION,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
     from source_data
 ),
 

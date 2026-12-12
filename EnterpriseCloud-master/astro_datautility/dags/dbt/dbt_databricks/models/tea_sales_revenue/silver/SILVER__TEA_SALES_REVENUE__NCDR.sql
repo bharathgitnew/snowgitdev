@@ -392,7 +392,7 @@ transform_data AS (
         CRM_NCDR_NO,
         BILLING_BLOCK_FOR_ITEM,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         NOW_CUSTOMER_ID,
         NOW_CUSTOMER_NAME,
         NOW_TOOL_SERIAL_NO,

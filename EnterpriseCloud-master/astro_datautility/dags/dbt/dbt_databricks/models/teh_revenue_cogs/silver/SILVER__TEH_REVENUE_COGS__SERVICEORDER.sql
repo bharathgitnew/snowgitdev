@@ -1140,7 +1140,7 @@ WITH Source_ServiceOrder AS
 (
   SELECT
         '{{ invocation_id }}' AS _Audit_Log_Id
-        ,SHA2('hash_me') as _Row_Hash         
+        ,SHA2('hash_me', 256) as _Row_Hash         
         ,United.Service_Order_No
         ,United.Activity_Line
         ,Common.Order_DT AS Order_DT

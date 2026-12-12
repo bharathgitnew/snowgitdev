@@ -173,7 +173,7 @@ where ACTUAL_FK_DATE >=  BEGINNING_OF_PREVIOUS_FY
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         ACTUAL_FY,
         ACTUAL_FY_HALF,
         ACTUAL_FY_Q,

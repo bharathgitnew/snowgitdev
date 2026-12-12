@@ -24,7 +24,7 @@ transform_data as (
     select 
     distinct
       '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-      SHA2('HASH_ME') AS _ROW_HASH, -- ADDS COLUMN TO TABLE ON FULL REFRESH.
+      SHA2('HASH_ME', 256) AS _ROW_HASH, -- ADDS COLUMN TO TABLE ON FULL REFRESH.
     ph.purchaseorderid,
     ph.purchaseorderidkey,
     ph.supplier,

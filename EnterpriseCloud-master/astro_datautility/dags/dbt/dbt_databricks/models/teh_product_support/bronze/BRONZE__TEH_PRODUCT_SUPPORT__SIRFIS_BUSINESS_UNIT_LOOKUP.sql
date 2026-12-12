@@ -24,7 +24,7 @@ with source_data as
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH, -- Adds column to table on full refresh.
     	_FILEDATE,
 		_FILENAME,
         source_data.Business_Unit_Lookup_ID AS Business_Unit_Lookup_ID,

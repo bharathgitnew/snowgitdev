@@ -339,7 +339,7 @@ FROM {{ ref('BRONZE__TEA_SERVICE__SHAREPOINT_CUSTOMER_SITE_SERVICE_MANAGER_MAPPI
 transform_data as (
     select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH, -- Adds column to table on full refresh.
         CUSTOMER_GROUP,
         CUSTOMER,
         PO_STATUS,

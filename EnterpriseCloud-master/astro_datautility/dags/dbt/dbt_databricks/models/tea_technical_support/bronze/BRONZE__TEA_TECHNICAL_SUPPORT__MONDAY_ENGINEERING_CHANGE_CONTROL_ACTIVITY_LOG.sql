@@ -187,7 +187,7 @@ final_data as (
     select
         _FILEDATE, _FILENAME, _UPLOADDATE,
         '{{ invocation_id }}' as _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         activity_log_id, account_id, board_id, board_name,
         created_at, event_name, entity, user_id, is_system_user, is_batch,
         action_record_uuid, item_id, item_name,

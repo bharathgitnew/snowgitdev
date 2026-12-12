@@ -19,7 +19,7 @@ FROM {{ ref('GOLD__TEH_EQUIPMENT_SALES__US_EQUIPMENT_SHIP_REVENUE_RECOGNITION_UP
 TRANSFORM_DATA AS (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         GS_FY_Q,
         ACCOUNT_FY_Q,
         RISK_UPSIDE,

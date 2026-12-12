@@ -137,7 +137,7 @@
         _FILENAME,
         _FILEDATE,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         _UPLOADDATE,
         ITEM_ID,
  	 	case when STOCKROOM IN('Ronler Store (17)','Ronler Copper St (47)') THEN 'Ronler'

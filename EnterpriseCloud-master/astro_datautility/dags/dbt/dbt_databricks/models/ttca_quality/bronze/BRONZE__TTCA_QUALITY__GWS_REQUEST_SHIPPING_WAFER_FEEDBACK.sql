@@ -44,7 +44,7 @@ transform_data as (
 		_FILENAME,
 		_UPLOADDATE,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-		SHA2('hash_me') AS _ROW_HASH,
+		SHA2('hash_me', 256) AS _ROW_HASH,
 		REQUEST_SHIPPING_WAFERS_ID,
 		IS_SUBMITTED,
 		IS_SATISFY_INITIAL_SAMPLE,

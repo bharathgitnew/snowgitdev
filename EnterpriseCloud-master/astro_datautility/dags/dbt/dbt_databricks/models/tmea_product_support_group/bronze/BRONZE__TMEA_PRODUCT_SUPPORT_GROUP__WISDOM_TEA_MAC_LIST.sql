@@ -95,7 +95,7 @@ transform_data as
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         _FILEDATE as _FILEDATE,
             ACCEPTANCE_DATE::TIMESTAMP_NTZ as ACCEPTANCE_DATE,
         ACCEPTANCE_FORM_RECEIVED_DATE::TIMESTAMP_NTZ as ACCEPTANCE_FORM_RECEIVED_DATE,

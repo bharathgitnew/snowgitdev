@@ -31,7 +31,7 @@ FROM {{ ref('BRONZE__TEH_EQUIPMENT_SALES__MDM_COMPANY') }} SourceCompany
 ,transform_data as
 (   SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         CompanyId,
         Name,
         ShortName,

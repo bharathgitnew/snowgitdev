@@ -193,7 +193,7 @@
 		_FILEDATE,
 		_FILENAME,
 		'{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
 	from source_data 
 	where IS_DELETED <> 'Yes'
 	),

@@ -126,7 +126,7 @@ transform_data as
         SalesGroupName_FST,
         Region,
         '{{ invocation_id }}' AS AUDIT_LOG_ID
-        ,SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+        ,SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
     FROM source_data
     left join update_invoicetobusinesspartner
     on update_invoicetobusinesspartner.INVOICETOBUSINESSPARTNER = source_data.CustomerId

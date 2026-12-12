@@ -178,7 +178,7 @@ ORDER BY ITEM_NUMBER_OF_MRP_LIST ASC ),
 transform_data as (
 select
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     PRIMARYKEY,
 	MRP_DATE,
     STORAGE_LOCATION,

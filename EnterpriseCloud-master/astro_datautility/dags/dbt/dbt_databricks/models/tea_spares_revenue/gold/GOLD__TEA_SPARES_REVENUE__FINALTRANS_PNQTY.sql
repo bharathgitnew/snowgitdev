@@ -68,7 +68,7 @@ transform_data as (
 
 SELECT 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     Final_Trans_PN.DocLine,
     Final_Trans_PN.SEQUENCE_NUMBER AS SEQ, 
     Final_Trans_PN.BACKGROUND_SEQUENCE_NO AS BSEQ, 

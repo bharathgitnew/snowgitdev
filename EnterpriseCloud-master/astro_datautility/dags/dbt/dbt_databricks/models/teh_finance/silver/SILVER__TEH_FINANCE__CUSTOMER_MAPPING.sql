@@ -194,7 +194,7 @@ transform_data AS
         ,combined.CUSTOMER_FLAG2
         ,combined.SOURCESYSTEM
         ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') as _ROW_HASH
+        ,SHA2('hash_me', 256) as _ROW_HASH
     FROM combined
     -- LEFT OUTER JOIN customer_group CGSAP  --REMOVE JOIN LK 10/9
     -- ON CGSAP.ACCOUNT_NUMBER = combined.SAP_PARENT_CODE AND combined.SOURCESYSTEM = 'SAP/CRM'  --REMOVE JOIN LK 10/9

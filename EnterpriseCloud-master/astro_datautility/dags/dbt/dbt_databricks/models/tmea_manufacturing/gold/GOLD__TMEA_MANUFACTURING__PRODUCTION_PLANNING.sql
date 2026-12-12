@@ -278,7 +278,7 @@ order by prd_order,activity_nbr),
 transform_data as (
 select 
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	SHA2('hash_me') AS _ROW_HASH,
+	SHA2('hash_me', 256) AS _ROW_HASH,
 	SALES_DOCUMENT,
 	PLANNED_ORDER_NUMBER,
 	PRD_ORDER,

@@ -303,7 +303,7 @@ SELECT
         THEN 'Yes' ELSE 'No'
         END AS IsDefault,
     '{{ invocation_id }}' AS AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH
+    SHA2('hash_me', 256) as _ROW_HASH
 FROM source_data
 left join transform_data_MAXCreated
 On transform_data_MAXCreated.OPPORTUNITYID  = source_data.OpportunityId

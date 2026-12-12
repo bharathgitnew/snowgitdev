@@ -51,7 +51,7 @@ with source_data_Workday as
 	SELECT
         DISTINCT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') AS _ROW_HASH
+        ,SHA2('hash_me', 256) AS _ROW_HASH
 		,COALESCE(TEACommon.EmployeeId, AD.MailNickname,Workday.EmployeeId) AS Employee_Id
         ,COALESCE(TEACommon.FullName, AD.Surname || ', ' || AD.GivenName,Workday.EmployeeName ) AS Full_Name
         ,COALESCE(TEACommon.FirstName, AD.GivenName ,Workday.FirstNameEN) AS First_Name

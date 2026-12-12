@@ -94,7 +94,7 @@ transform_data as
         SRC_ROW_NUMBER,
         CURRENT_DATE() AS SNAPSHOT_DATE,
         '{{ invocation_id }}' AS Audit_Log_Id,
-        SHA2('hash_me') as _Row_Hash -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _Row_Hash -- Adds column to table on full refresh.
     FROM souce_data
 ),
 type_data as

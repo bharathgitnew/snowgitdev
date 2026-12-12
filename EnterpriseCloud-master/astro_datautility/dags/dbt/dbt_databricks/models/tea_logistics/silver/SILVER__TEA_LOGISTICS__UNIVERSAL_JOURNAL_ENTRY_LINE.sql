@@ -446,7 +446,7 @@ transform_data as (
     SELECT
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         LEDGER_IN_GENERAL_LEDGER_ACCOUNTING,
         COMPANY_CODE,
         FISCAL_YEAR,

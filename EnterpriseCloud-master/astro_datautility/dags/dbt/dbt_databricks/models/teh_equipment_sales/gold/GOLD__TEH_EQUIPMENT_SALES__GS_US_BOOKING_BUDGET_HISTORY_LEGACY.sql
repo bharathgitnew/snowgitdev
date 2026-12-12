@@ -193,7 +193,7 @@ left outer join ref_cte_SALES_CRM_BUSINESS_UNIT bu on bu.SUB_BU = case when ORIG
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         REPORT_MONTH,
         FY,
         QTR,

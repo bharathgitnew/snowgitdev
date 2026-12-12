@@ -110,7 +110,7 @@ with source_data_Workday as
         ,WORKERCOMPANYLIST.HOSTCOMPANYID AS Current_Host_Company_Id
         ,WORKERCOMPANYLIST.HOSTDEPARTMENTID AS Current_Host_Department_Id
         ,'{{ invocation_id }}' AS _Audit_Log_Id
-        ,SHA2('hash_me') as _Row_Hash -- Adds column to table on full refresh.
+        ,SHA2('hash_me', 256) as _Row_Hash -- Adds column to table on full refresh.
 	FROM source_data_Workday Workday
 	FULL OUTER JOIN source_data_TEACommon TEACommon
 	 ON TEACommon.EmployeeId = Workday.EmployeeId

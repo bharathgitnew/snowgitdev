@@ -22,7 +22,7 @@ WITH SOURCE_DATA AS
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         TIRS_No as TIRS_NO,
         Task_Name as TASK_NAME,
         Recipient_To as RECIPIENT_TO,

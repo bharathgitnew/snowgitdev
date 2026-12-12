@@ -77,7 +77,7 @@ transform_data as (
         OC,
         NA,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     from joined
     -- where TOOL_ID IS NOT NULL
 ),

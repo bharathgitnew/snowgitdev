@@ -17,7 +17,7 @@ from {{ ref('BRONZE__TEH_REVENUE_COGS__SAPAPI_ZCDV_T_CMTU173_TVM2T') }}
 transform_data as (
 select
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH ,-- Adds column to table on full refresh.
+    SHA2('hash_me', 256) as _ROW_HASH ,-- Adds column to table on full refresh.
     CLIENT,
     LANGUAGE_KEY,
     MATERIAL_GROUP_2,

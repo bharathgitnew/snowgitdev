@@ -41,7 +41,7 @@ with source_data as
         _FILENAME,
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.DMG_LIABILITY_DISP_TYPE_ID AS DMG_LIABILITY_DISP_TYPE_ID, 
         source_data.NAME AS NAME, 
         source_data.DESCRIPTION AS DESCRIPTION, 

@@ -118,7 +118,7 @@ final_data AS (
 transform_data AS (
     SELECT 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	SHA2('hash_me') AS _ROW_HASH,
+	SHA2('hash_me', 256) AS _ROW_HASH,
     ROW_NUMBER() OVER (ORDER BY fd.SO_SEQUENCE ASC) AS Index_Column,  -- Adding index column starting from 1
     fd.SO_SEQUENCE,
     LTRIM(fd.SALES_ORDER, '0') AS SALES_ORDER,

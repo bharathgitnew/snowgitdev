@@ -23,7 +23,7 @@ FROM {{ ref('BRONZE__TMEA_QUALITY__QVICS_C_TMEA_TROUBLE_COMPONENTS') }}
 	_FILEDATE,
 	_FILENAME,
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	 SHA2('hash_me') AS _ROW_HASH,
+	 SHA2('hash_me', 256) AS _ROW_HASH,
 	TROUBLEID,
 	COMPONENTTYPEID
 FROM source_data

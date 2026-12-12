@@ -32,7 +32,7 @@ TRANSFORM_DATA AS
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('HASH_ME') AS _ROW_HASH,
+        SHA2('HASH_ME', 256) AS _ROW_HASH,
         EMPLOYEE_ID,
         EMPLOYEE_EMAIL,
         concat(EMPLOYEE_FIRSTNAME,' ',EMPLOYEE_LASTNAME) as EMPLOYEE_FULL_NAME,

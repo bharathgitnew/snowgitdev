@@ -116,7 +116,7 @@ WHERE _FILEDATE = (SELECT MAX(_FILEDATE) FROM {{ source('OPT', 'ORDER_PROCESS_TR
         _Filename AS _Filename
         ,_Filedate AS _Filedate
         ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') AS _ROW_HASH
+        ,SHA2('hash_me', 256) AS _ROW_HASH
         ,ID
         ,OPPORTUNITY_ID
         ,ORIGINAL_OPPORTUNITY_ID

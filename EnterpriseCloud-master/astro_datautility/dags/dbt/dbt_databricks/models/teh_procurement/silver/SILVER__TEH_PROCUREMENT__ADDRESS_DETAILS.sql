@@ -149,7 +149,7 @@ WITH source_data AS (
 	transform_data AS (
 	SELECT 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH, -- Adds column to table on full refresh.
 		BUSINESS_PARTNER_NUMBER,
         ADDRESS_NUMBER,
         INDICATOR_ADDRESS_IS_STANDARD_ADDRESS,

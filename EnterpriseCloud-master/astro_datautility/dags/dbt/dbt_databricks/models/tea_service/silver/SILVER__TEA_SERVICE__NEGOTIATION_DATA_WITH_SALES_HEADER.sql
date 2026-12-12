@@ -1443,7 +1443,7 @@ SOURCE_DATA AS (
         UPDATE_USER_NAME,
         UPDATE_PROGRAM,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH 
+        SHA2('hash_me', 256) as _ROW_HASH 
     from SOURCE_DATA
     ),
 	

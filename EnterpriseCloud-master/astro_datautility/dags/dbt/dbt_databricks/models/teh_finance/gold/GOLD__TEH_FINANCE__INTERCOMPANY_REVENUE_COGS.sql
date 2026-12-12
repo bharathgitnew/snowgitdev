@@ -148,7 +148,7 @@ SELECT
     INTERCOMPANY_FLAG,
     AMOUNT,
     '{{ invocation_id }}' AS AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH
+    SHA2('hash_me', 256) as _ROW_HASH
 FROM SOURCE_DATA
 )
 ,TYPE_DATA AS (

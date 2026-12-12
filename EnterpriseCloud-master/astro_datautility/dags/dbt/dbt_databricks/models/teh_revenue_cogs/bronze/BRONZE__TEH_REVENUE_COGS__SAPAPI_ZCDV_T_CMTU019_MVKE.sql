@@ -101,7 +101,7 @@
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		coalesce(`MATNR`,'', 0) as `MATNR`,
 		VKORG as VKORG,
 		LPAD(coalesce(`VTWEG`,'', 0),2,'0') as `VTWEG`,

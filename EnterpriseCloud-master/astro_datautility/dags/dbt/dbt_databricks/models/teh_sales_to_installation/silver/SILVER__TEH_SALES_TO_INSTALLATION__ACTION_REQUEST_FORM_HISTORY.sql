@@ -82,7 +82,7 @@ with source_data as
 (
 	select
 		'{{ invocation_id }}'											AS _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
 		 Request_Number													AS Request_Number
 		,LPAD( Rev , 2, '0')											AS Action_Request_Revision_Number
 		,CAST(Request_Number AS STRING) || '-' || LPAD( Rev , 2, '0') 		AS Arf_Request_Status_Key

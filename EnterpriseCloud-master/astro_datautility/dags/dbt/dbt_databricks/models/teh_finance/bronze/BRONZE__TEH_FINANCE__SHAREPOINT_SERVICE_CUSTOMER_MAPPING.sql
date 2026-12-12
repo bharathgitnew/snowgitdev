@@ -27,7 +27,7 @@ transform_data as (
         _FILEDATE,
         _UPLOADDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         CUSTOMER_CODE,
         CUSTOMER_NAME_COMMON,
         CUSTOMER_NAME_SOURCE,

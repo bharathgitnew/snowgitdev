@@ -303,7 +303,7 @@ with source_data as
     SELECT
         _FILEDATE as _FILEDATE,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         ACCEPTANCE_TYPE::NUMBER as ACCEPTANCE_TYPE,
         ACCOUNTING_DT::DATE as ACCOUNTING_DT,
         ACCOUNTING_METHOD::NUMBER as ACCOUNTING_METHOD,

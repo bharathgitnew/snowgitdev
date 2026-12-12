@@ -359,7 +359,7 @@
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		KEY1,
 		KEY2,
 		KEY3,

@@ -29,7 +29,7 @@ with source_data as
     SELECT
 		_FILEDATE,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
 		PROFIT_CENTER_CODE,
 		PROFIT_CENTER_NAME,
 		SEGMENT_CODE,

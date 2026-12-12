@@ -62,7 +62,7 @@ WITH SIRFIS_ITEM_RTD_CHURN_SEVERITY as
 (
     SELECT 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SOURCE_DATA.ID,
         CASE 
             WHEN SIRFIS_ITEM_RTD_CHURN.NUM_RTD_CHURNS = 1 THEN 0

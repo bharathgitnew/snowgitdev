@@ -149,7 +149,7 @@ where Data_Snapshot_GS = (select max(DATA_SNAPSHOT_GS) from GSData)
 TRANSFORM_DATA AS (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_ACCOUNT,
         SALES_REGION,
         BU,

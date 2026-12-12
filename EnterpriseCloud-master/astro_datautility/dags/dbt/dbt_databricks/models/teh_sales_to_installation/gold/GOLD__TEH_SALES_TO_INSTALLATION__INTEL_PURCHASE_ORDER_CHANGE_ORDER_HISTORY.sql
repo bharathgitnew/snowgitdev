@@ -218,7 +218,7 @@ with source_Header AS
 (
     SELECT DISTINCT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') AS _ROW_HASH
+        ,SHA2('hash_me', 256) AS _ROW_HASH
         ,Header.PO_Number||'-'||LPAD(Line.Line_Number,5,'0')     			AS PURCHASE_ORDER_LINE_ID
         ,Header.PO_Number               									AS Purchase_Order_Number
         ,Line.Line_Number               									AS Purchase_Order_Line_Number

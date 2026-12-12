@@ -52,7 +52,7 @@ transform_data as (
         UPDATE_USER_NAME,
         UPDATE_PROGRAM,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH 
+        SHA2('hash_me', 256) as _ROW_HASH 
     from source_data
 	),
     type_data as (
@@ -79,7 +79,7 @@ transform_data as (
         CAST(UPDATE_USER_NAME AS VARCHAR(16777216)) AS UPDATE_USER_NAME,
         CAST(UPDATE_PROGRAM AS VARCHAR(16777216)) AS UPDATE_PROGRAM,
         CAST('{{ invocation_id }}' AS VARCHAR(16777216)) AS AUDIT_LOG_ID,
-        CAST(SHA2('hash_me') AS VARCHAR(16777216)) as _ROW_HASH
+        CAST(SHA2('hash_me', 256) AS VARCHAR(16777216)) as _ROW_HASH
     from transform_data
 	)
 

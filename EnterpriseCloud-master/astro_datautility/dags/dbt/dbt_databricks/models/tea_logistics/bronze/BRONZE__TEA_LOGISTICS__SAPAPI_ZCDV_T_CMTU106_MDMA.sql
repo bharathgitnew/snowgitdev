@@ -88,7 +88,7 @@
         _FILENAME AS _FILENAME,
         _FILEDATE AS _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		MATNR as MATNR,
 		BERID as BERID,
 		WERKS as WERKS,

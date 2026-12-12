@@ -38,7 +38,7 @@ transform_data as
     SELECT
         _FILEDATE as _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
             LOCAL_FE_STATION as LOCAL_FE_STATION,
         CUSTOMER_CODE as CUSTOMER_CODE,
         COMPANY_NAME as COMPANY_NAME,

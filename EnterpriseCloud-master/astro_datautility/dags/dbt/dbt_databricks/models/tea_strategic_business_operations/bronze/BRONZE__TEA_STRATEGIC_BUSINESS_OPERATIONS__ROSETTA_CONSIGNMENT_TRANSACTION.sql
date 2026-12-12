@@ -120,7 +120,7 @@ with source_data as
         source_data._Filename as _Filename,
         source_data._Filedate as _Filedate,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
         FROM source_data
 )
 ,type_data as

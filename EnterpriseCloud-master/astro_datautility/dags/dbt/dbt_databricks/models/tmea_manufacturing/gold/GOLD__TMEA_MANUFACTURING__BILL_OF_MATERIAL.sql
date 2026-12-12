@@ -161,7 +161,7 @@ ORDER BY level, parent_part_number, child_part_number
 transform_data as(
 select 
 '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-SHA2('hash_me') as _ROW_HASH,
+SHA2('hash_me', 256) as _ROW_HASH,
 PLANT,
 ROOT_PART_NUMBER,
 PARENT_PART_NUMBER,

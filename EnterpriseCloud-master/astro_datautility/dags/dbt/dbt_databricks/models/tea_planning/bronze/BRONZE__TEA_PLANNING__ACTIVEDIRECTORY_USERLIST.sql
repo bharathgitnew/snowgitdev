@@ -36,7 +36,7 @@ with source_data as
         _Filename AS _Filename,
         _Filedate AS _Filedate,
         '{{ invocation_id }}' AS _Audit_Log_Id,
-        SHA2('hash_me') as _Row_Hash,
+        SHA2('hash_me', 256) as _Row_Hash,
         UserId AS UserId,
         UserPrincipalName AS UserPrincipalName,
         ObjectType AS ObjectType,

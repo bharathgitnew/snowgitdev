@@ -49,7 +49,7 @@ with source_data as
 ,TRANSFORM_DATA AS (
     SELECT
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         TIRS_NO AS TIRS_NO,
         COMMON_INCIDENT_TITLE_EN AS COMMON_INCIDENT_TITLE_EN,
         STATUS_EN AS STATUS_EN,

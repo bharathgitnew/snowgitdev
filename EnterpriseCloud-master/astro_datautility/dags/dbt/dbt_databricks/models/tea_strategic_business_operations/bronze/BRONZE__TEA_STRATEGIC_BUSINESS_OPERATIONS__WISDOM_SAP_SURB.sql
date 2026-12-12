@@ -96,7 +96,7 @@ transform_data as
         _FILEDATE as _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
             ACCOUNTING_METHOD as ACCOUNTING_METHOD,
         BOOK_CONFID_ACCOUNT as BOOK_CONFID_ACCOUNT,
         BOOK_CONFID_BU as BOOK_CONFID_BU,

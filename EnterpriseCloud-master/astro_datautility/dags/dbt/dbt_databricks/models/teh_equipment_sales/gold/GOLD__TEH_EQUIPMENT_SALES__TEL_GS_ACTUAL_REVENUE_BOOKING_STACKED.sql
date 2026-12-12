@@ -74,7 +74,7 @@ where Data_Snapshot = (select max(Data_Snapshot) from {{ ref('GOLD__TEH_EQUIPMEN
 TRANSFORM_DATA AS (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         GS_ACTUAL_FY,
         GS_ACTUAL_FY_HALF,
         GS_ACTUAL_FY_Q,

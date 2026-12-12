@@ -107,7 +107,7 @@
         _Filename AS _Filename,
         _Filedate AS _Filedate,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         `ID`,
         TRY_TO_TIMESTAMP(`SINKCREATEDON`, 'MM/DD/YYYY HH:MI:SS PM') AS `SINKCREATEDON`,
         TRY_TO_TIMESTAMP(`SINKMODIFIEDON`, 'MM/DD/YYYY HH:MI:SS PM') AS `SINKMODIFIEDON`,

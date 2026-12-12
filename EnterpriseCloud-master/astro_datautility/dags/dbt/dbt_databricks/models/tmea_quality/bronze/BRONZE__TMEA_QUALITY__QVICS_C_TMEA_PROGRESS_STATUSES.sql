@@ -25,7 +25,7 @@ FROM {{ source('QVICS', 'Progress_Statuses') }}
 	_FILEDATE
 ,	_FILENAME
 ,	'{{ invocation_id }}' AS _AUDIT_LOG_ID
-,	 SHA2('hash_me') AS _ROW_HASH
+,	 SHA2('hash_me', 256) AS _ROW_HASH
 ,	ID
 ,	StatusName_J
 ,	StatusName_E

@@ -877,7 +877,7 @@ order by
 transform_data as (
 select 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     SALES_ACCOUNT_BU::VARCHAR(16777216) AS SALES_ACCOUNT_BU,
 	ACTUAL_REVENUE_AMOUNT,
 	SUBCON_HOURS::NUMBER(38,2) AS SUBCON_HOURS,

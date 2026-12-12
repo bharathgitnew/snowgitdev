@@ -55,7 +55,7 @@ with source_data as
         _FILENAME,
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.Document_Number	 AS	DOCUMENT_NUMBER,
         source_data.Line_Number	 AS	 LINE_NUMBER,
         source_data.TPL_Order_Number AS TPL_ORDER_NUMBER,

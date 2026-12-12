@@ -1191,7 +1191,7 @@ with MSDYN_WORKORDER_REF as (
  	 	TEL_WO_ISSUE_RTISSQVICS,
  	 	TEL_WO_NO_RTISSQVICS,
 		'{{ invocation_id }}' AS AUDIT_LOG_ID,
-		SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+		SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
 	FROM source_data
 )
 ,type_data as (

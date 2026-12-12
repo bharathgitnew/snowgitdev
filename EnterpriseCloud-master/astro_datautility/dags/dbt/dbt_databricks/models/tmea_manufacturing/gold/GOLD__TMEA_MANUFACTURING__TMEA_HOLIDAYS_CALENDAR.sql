@@ -45,7 +45,7 @@ CTE_TMEA_WORK_CALENDAR AS (
 transform_data as (
     select distinct
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
         cd.CALENDAR_DATE,
         cd.IS_WEEK_DAY,
         cd.IS_WORKDAY,

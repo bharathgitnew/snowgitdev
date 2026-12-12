@@ -16,7 +16,7 @@ FROM ref_cte_ENGINEERING_ACTION_REQUEST),
 
 transform_data as (
 select 
-	SHA2('hash_me') AS _ROW_HASH,
+	SHA2('hash_me', 256) AS _ROW_HASH,
 	ESARID,
 	TITLE,
 	MANAGER,

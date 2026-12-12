@@ -180,7 +180,7 @@ transform_data AS (
         a.calendar_date,
         CONCAT(scenario, '-', fiscal_year_month) AS key,
         '{{ invocation_id }}' AS _audit_log_id,
-        SHA2('hash_me') AS _row_hash
+        SHA2('hash_me', 256) AS _row_hash
 
     FROM merged_data a
     LEFT JOIN {{ source('STATIC_OBJECTS', 'CALENDAR_DATE') }} b

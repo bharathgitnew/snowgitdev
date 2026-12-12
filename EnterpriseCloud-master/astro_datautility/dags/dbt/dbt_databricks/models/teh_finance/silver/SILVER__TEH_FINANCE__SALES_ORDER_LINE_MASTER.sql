@@ -262,7 +262,7 @@ FROM {{ ref('SILVER__TEH_FINANCE__TIMESHEET') }}
 TRANSFORM_DATA AS (
     SELECT 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH, -- Adds column to table on full refresh.
         SO_ID,
         SALES_ORDER_HEADER_NUMBER,
         SALES_ORDER_LINE_NUMBER,

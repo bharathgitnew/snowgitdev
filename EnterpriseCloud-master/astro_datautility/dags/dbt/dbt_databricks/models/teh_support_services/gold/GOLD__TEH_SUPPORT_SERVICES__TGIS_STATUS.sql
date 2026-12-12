@@ -465,7 +465,7 @@ transform_data as
     LATEST_COMMENT_UPDATE_DATETIME,
     ISSUE_DATE,
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH
+    SHA2('hash_me', 256) as _ROW_HASH
   FROM source_data
   WHERE ID not in ('SVC-0000005616','SVC-0000028770','SVC-0000028618') AND TRIM(ID)!='' --Added on 2/1 to skip these service requests as they have duplicates in source TGIS database. Email sent to source team to fix this, will remove this condition once the source records are fixed.
 ),

@@ -98,7 +98,7 @@ QUALIFY ROW_NUMBER() OVER ( PARTITION BY FPLNR, FPLTR ORDER BY _FILEDATE DESC, _
 		_FILEDATE,
 		_FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH ,
+        SHA2('hash_me', 256) as _ROW_HASH ,
 		`MANDT`,
  	 	LPAD(coalesce(`FPLNR`,'', 0),10,'0') as `FPLNR`,
 		LPAD(coalesce(`FPLTR`,'', 0),6,'0') as `FPLTR`,

@@ -171,7 +171,7 @@ from {{ ref('BRONZE__TEH_REVENUE_COGS__SAPAPI_ZCDV_T_CMTU014_VBRK_HIST') }}
 transform_data as (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         _FILEDATE,
         _FILENAME,
         `MANDT`,

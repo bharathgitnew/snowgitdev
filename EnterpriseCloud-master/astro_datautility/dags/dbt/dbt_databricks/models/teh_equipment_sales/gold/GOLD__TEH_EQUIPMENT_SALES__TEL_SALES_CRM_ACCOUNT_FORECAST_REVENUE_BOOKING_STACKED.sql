@@ -156,7 +156,7 @@ where case when not SALES_ACCOUNT ilike 'Intel' then ACCOUNT_BOOKING_FORECAST_FK
 TRANSFORM_DATA AS (
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         REPORT_TYPE,
         OPPORTUNITY_ID,
         SALES_DOCUMENT_ITEM_NO,

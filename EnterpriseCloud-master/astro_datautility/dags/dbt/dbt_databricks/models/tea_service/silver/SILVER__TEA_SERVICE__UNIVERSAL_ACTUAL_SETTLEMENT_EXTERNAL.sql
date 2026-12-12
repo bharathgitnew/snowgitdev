@@ -244,7 +244,7 @@ source_data as (
         combined_data.SALES_DOCUMENT_ITEM AS SALES_DOCUMENT_ITEM,
         combined_data.AMOUNT AS AMOUNT,
 		'{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
     FROM combined_data
 ),
 type_data as

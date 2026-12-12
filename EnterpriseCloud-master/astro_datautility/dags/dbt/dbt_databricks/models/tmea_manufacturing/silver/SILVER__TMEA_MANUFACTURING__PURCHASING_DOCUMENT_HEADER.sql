@@ -134,7 +134,7 @@ transform_data as
     SELECT
 		_CAPTUREDATETIME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH, -- Adds column to table on full refresh.
  		CLIENT  AS CLIENT ,
 		PURCHASING_DOCUMENT_NUMBER  AS PURCHASING_DOCUMENT_NUMBER ,
 		COMPANY_CODE  AS COMPANY_CODE ,

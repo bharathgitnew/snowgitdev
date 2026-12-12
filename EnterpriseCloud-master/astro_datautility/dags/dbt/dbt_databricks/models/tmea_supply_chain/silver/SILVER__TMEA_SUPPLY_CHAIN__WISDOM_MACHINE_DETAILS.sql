@@ -480,7 +480,7 @@ with source_data as
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         MAC_LIST_ACCEPTANCE_DATE::TIMESTAMP_NTZ as MAC_LIST_ACCEPTANCE_DATE,
         MAC_LIST_ACCEPTANCE_FORM_RECEIVED_DATE::TIMESTAMP_NTZ as MAC_LIST_ACCEPTANCE_FORM_RECEIVED_DATE,
         MAC_LIST_BASIS as MAC_LIST_BASIS,

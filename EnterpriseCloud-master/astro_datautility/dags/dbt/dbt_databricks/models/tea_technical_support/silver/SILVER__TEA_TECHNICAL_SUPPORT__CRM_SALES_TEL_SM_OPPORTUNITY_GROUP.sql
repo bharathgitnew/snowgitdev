@@ -104,7 +104,7 @@ transform_data as (
  	 	CREATEDBYYOMINAME,
  	 	OWNERIDYOMINAME,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     from source_data
 )
 

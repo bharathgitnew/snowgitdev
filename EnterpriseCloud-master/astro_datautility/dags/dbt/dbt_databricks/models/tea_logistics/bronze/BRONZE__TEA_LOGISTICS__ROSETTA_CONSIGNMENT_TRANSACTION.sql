@@ -75,7 +75,7 @@ with source_data as
         source_data._FILENAME as _FILENAME,
         source_data._FILEDATE as _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         source_data.MESSAGE_ID AS MESSAGE_ID,
         source_data.MESSAGE_LINE_NBR AS MESSAGE_LINE_NBR,
         source_data.ITEM_CODE AS ITEM_CODE,

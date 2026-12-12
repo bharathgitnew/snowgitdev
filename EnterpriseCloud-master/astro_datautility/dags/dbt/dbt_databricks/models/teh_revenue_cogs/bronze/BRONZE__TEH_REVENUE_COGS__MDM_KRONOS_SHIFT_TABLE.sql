@@ -36,7 +36,7 @@ with source_data as
         _Filedate as _FILEDATE,
         _Filename as _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.WORK_RULE_NAME AS Work_Rule_Name, 
         source_data.SHIFT_INDICATED AS Shift_Indicated, 
         source_data.SHIFT_TYPE AS Shift_Type        

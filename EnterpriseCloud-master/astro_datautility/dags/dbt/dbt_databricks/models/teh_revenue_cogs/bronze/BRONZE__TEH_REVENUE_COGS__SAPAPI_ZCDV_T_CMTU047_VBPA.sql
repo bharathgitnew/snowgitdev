@@ -83,7 +83,7 @@ transform_is_deleted as (
         tgt._FILEDATE,
         tgt._FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         CONCAT(tgt.VBELN, tgt.POSNR, tgt.PARVW) AS concatenated_fields,
         LTRIM(substr(c.tabkey,'4'),'0') as delete_key
     from {{this}} tgt
@@ -99,7 +99,7 @@ transform_data as (
     _FILEDATE,
     _FILENAME,
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     `MANDT`,
     `VBELN`,
     `POSNR`,
@@ -135,7 +135,7 @@ transform_data as (
     _FILEDATE,
     _FILENAME,
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     `MANDT`,
     `VBELN`,
     `POSNR`,

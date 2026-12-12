@@ -233,7 +233,7 @@ with source_data as
 (
  SELECT 
 		'{{ invocation_id }}' AS _Audit_Log_Id,
-        SHA2('hash_me') as _Row_Hash, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _Row_Hash, -- Adds column to table on full refresh.
 		_CAPTUREDATETIME,
 		CLIENT  AS CLIENT ,
 		MATERIAL_NUMBER  AS MATERIAL_NUMBER ,

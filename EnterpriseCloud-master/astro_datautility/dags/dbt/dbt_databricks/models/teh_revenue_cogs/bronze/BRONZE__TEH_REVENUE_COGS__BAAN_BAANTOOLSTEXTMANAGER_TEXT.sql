@@ -38,7 +38,7 @@ with source_data as
     SELECT 
         source_data._CAPTUREDATETIME AS _CAPTUREDATETIME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.TEXTNUMBER AS TextNumber, 
         source_data.LANGUAGE AS Language, 
         source_data.NUMBEROFLINES AS NumberOfLines, 

@@ -39,7 +39,7 @@ WITH source_data AS (
 transform_data AS (
     SELECT 
        '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-       SHA2('hash_me') AS _ROW_HASH,
+       SHA2('hash_me', 256) AS _ROW_HASH,
        CAST(opt.id AS STRING)                    AS ID,
        -- trim(opt.TITLE)                                     as QUOTE_KEY,
        NULLIF(Trim(opt.po_no), '')           AS PO_NO,

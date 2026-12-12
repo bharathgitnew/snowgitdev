@@ -108,7 +108,7 @@ transform_data AS (
         SALES_CATEGORY,
         SALES_CATEGORY_NAME,
         '{{ invocation_id }}' AS _audit_log_id,
-        SHA2('hash_me') AS _row_hash
+        SHA2('hash_me', 256) AS _row_hash
 
     FROM source_data
 ),

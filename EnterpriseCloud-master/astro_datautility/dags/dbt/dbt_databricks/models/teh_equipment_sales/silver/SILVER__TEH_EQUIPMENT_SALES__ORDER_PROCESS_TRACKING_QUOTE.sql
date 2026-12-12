@@ -60,7 +60,7 @@ FROM  {{ ref('BRONZE__TEH_EQUIPMENT_SALES__OPT_ORDER_PROCESS_TRACKING') }}
 transform_data AS (
        SELECT 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         CAST(opt.id AS STRING)                       AS ID,
         -- trim(opt.TITLE)                            as QUOTE_KEY,
         -- initcap(trim(opt.OPPORTUNITY_ID))          as OPPORTUNITY_ID,

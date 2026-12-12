@@ -63,7 +63,7 @@ transform_data as (
  	 	`GENERAL_BP_STATUS`, 
  	 	`INV_TO_BP_STATUS`,
 		'{{ invocation_id }}' AS AUDIT_LOG_ID,
-		SHA2('hash_me') AS _ROW_HASH
+		SHA2('hash_me', 256) AS _ROW_HASH
 	FROM source_data
 ),
 

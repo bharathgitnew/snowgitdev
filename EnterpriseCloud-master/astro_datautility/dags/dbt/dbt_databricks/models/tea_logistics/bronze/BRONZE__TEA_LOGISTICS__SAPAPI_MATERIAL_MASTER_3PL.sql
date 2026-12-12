@@ -92,7 +92,7 @@ transform_data as (
         COST_FILEDATE,
         GTM_FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         MARA_MATERIAL_NUMBER,
         MARA_MATERIAL_DESCRIPTION,
         MARA_UOM,

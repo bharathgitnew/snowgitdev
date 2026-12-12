@@ -24,7 +24,7 @@ with source_data as (
         _FILENAME as _FILENAME,
         _FILEDATE as _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         Storage_Location as STORAGE_LOCATION,
         Part_Number as PART_NUMBER,
         WMS_Batch_Number as WMS_BATCH_NUMBER,

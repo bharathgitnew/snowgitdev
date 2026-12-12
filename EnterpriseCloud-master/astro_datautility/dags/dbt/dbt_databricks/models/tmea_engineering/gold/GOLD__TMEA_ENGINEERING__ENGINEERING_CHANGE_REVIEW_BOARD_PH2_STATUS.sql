@@ -188,7 +188,7 @@ select ESARID,
 	REQUEST_DATE_SUMMARY,
 	WEB_URL,
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-	SHA2('hash_me') AS _ROW_HASH
+	SHA2('hash_me', 256) AS _ROW_HASH
 from source_data
 ),
 

@@ -396,7 +396,7 @@ WITH CUSTOMER AS (
 TRANSFORM_DATA AS (
 	SELECT DISTINCT
     	'{{ invocation_id }}' AS AUDIT_LOG_ID
-        , SHA2('hash_me') AS _ROW_HASH
+        , SHA2('hash_me', 256) AS _ROW_HASH
         , SOLD_TO
         , SOLD_TO_NAME
         , END_USER

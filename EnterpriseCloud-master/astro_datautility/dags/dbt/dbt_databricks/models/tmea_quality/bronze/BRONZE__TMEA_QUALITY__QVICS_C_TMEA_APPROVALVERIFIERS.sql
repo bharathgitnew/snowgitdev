@@ -24,7 +24,7 @@ FROM {{ source('QVICS', 'ApprovalVerifiers') }}
 	_FILEDATE
 ,	_FILENAME
 ,	'{{ invocation_id }}' AS _AUDIT_LOG_ID
-,	 SHA2('hash_me') AS _ROW_HASH
+,	 SHA2('hash_me', 256) AS _ROW_HASH
 ,	ID
 ,	verifier
 ,	verifierName

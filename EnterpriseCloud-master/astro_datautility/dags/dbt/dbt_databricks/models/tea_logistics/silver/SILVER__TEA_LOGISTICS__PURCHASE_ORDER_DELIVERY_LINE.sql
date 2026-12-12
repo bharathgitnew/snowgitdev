@@ -2029,7 +2029,7 @@ source_data as (
 transform_data as (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         EKKO_PURCHASING_DOCUMENT_NUMBER,
         EKKO_COMPANY_CODE,
         EKKO_PURCHASING_DOCUMENT_CATEGORY,

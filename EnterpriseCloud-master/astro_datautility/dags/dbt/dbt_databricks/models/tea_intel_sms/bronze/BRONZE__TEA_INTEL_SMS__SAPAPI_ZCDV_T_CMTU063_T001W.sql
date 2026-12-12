@@ -101,7 +101,7 @@ SAPH : WERKS (1,3,1100,1200,1300,1400,1500,1600,1700,1800,1900,3100,3200,3300,34
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		MANDT as MANDT,
 		WERKS as WERKS,
 		NAME1 as NAME1,

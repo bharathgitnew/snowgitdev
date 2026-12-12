@@ -777,7 +777,7 @@ latest_deletes as
 transform_data as (
 	SELECT
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		_FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
 		'No' as IS_DELETED,
@@ -1151,7 +1151,7 @@ transform_data as (
 	UNION
 	select
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		_FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
 		'Yes' as IS_DELETED,

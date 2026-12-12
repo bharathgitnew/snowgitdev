@@ -106,7 +106,7 @@ with source_data as
         _FILEDATE as _FILEDATE,
 		_FILENAME as _FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.COMPANYID AS CompanyID,
         source_data.EMPLOYEEID AS EmployeeID,
         source_data.ADPCOMPANY AS ADPCompany,

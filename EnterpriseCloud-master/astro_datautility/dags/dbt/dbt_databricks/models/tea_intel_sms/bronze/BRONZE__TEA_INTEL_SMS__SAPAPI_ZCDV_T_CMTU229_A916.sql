@@ -39,7 +39,7 @@
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		KAPPL as KAPPL,
 		LPAD(`KNUMH`,10,'0') AS KNUMH,--Changes as a part of GMX migration
 		KSCHL as KSCHL,

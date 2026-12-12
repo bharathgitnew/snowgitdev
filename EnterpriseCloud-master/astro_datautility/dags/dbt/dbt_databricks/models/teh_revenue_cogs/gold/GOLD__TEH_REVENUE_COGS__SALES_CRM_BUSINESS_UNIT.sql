@@ -133,7 +133,7 @@ from ref_cte_crm_COST_CENTER_GROUP
 transform_data as (
 select 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     BU_ID,
 	COST_CENTER_GROUP_CODE,
 	_BU,

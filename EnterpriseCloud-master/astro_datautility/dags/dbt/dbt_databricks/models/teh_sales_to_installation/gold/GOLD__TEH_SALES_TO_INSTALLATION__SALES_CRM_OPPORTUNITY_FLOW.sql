@@ -140,7 +140,7 @@ transform_data AS
 (
     SELECT 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
     d.OPPORTUNITY_ID,
     m.OPPORTUNITY_TITLE,
     bc.BOOKING_CONFIDENCE_ACCNT_LVL as BOOKING_CONFIDENCE_ACCT,

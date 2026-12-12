@@ -54,7 +54,7 @@ with source_data as
         _FILENAME,
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.RECEIVE_REQUEST_ID AS RECEIVE_REQUEST_ID, 
         source_data.RMA_ID AS RMA_ID, 
         source_data.QTY_RECEIVED AS QTY_RECEIVED, 

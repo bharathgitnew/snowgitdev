@@ -145,7 +145,7 @@ transform_data as (
 	SELECT 
     DISTINCT
     '{{ invocation_id }}' AS _AUDIT_LOG_ID
-    ,SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+    ,SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
     ,NAME_ORG_1
     ,CASE WHEN BUSINESS_PARTNER ILIKE 'A%' THEN BUSINESS_PARTNER END AS A_CODE
     ,CASE WHEN BUSINESS_PARTNER ILIKE 'B%' THEN BUSINESS_PARTNER END AS B_CODE

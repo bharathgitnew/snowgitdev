@@ -210,7 +210,7 @@
         _FILEDATE,
         _FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         UPGRADE_NOTICE_J, 
  	 	UPGRADE_NOTICE, 
  	 	UPGRADE_FILES, 

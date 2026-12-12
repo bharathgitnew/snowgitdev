@@ -99,7 +99,7 @@ FROM {{ source('SAPH','SAP_US_SDT_EV_PRCD_ELEMENTS') }}
         _FILEDATE AS _FILEDATE,
         _FILENAME AS _FILENAME,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		KNUMV as KNUMV,
 		LPAD(coalesce(`KPOSN`,'', 0),6,'0') as `KPOSN`,
 		LPAD(coalesce(`STUNR`,'', 0),3,'0') as `STUNR`,

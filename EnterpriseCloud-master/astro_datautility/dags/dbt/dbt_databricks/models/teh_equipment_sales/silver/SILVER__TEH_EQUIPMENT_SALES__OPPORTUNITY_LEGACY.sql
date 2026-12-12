@@ -196,7 +196,7 @@ LEFT OUTER JOIN MSDYN_WORKORDER_REF ServiceWorkOrder ON ServiceWorkOrder.ID =  S
 transform_data_MAXCreated as(
 SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         OpportunityId,
         MAX(CRMCreatedTimestamp) MaxCreatedOn
 FROM source_data
@@ -305,7 +305,7 @@ SELECT
         THEN 'Yes' ELSE 'No'
         END AS IsDefault,
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH
+    SHA2('hash_me', 256) as _ROW_HASH
 FROM source_data
 left join transform_data_MAXCreated
 On transform_data_MAXCreated.OPPORTUNITYID  = source_data.OpportunityId

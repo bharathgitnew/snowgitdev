@@ -45,7 +45,7 @@ TRANSFORM_DATA AS (
         TRIM(PERIOD, '"') AS PERIOD,
         SOLD_TO_BP,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
     FROM SOURCE_DATA
 ),
 TYPE_DATA AS (

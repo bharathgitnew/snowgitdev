@@ -24,7 +24,7 @@ TRANSFORM_DATA AS
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('HASH_ME') AS _ROW_HASH,
+        SHA2('HASH_ME', 256) AS _ROW_HASH,
         MANAGER_ID,
         MANAGER_EMAIL,
         MANAGER_FULL_NAME,

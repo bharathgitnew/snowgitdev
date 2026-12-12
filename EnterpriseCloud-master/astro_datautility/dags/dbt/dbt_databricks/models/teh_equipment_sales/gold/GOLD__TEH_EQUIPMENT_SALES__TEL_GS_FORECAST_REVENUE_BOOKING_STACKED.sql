@@ -143,7 +143,7 @@ where Data_Snapshot = (select max(Data_Snapshot) from src_cte_GS_US_REVENUE_FORE
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         GS_FORECAST_FY,
         GS_FORECAST_FY_HALF,
         GS_FORECAST_FY_Q,

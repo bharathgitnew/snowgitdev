@@ -97,7 +97,7 @@ transform_data as (
         _FILENAME,
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         ACTUAL_FINISH_EXECUTION_DATE,
         ACTUAL_FINISH_EXECUTION_TIME,
         ACTUAL_START_EXECUTION_DATE,

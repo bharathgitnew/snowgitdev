@@ -225,7 +225,7 @@ where Account_Booking_Forecast_FK_Date >= Beginning_of_Previous_FY
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_ACCOUNT,
         SALES_REGION,
         TEL_SOLD_TO_PARTY,

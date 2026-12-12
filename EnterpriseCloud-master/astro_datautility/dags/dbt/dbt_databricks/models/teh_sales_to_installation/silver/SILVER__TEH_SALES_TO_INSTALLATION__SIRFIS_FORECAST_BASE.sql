@@ -116,7 +116,7 @@ with source_data as
 (
 	SELECT
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID
-		,SHA2('hash_me') AS _ROW_HASH
+		,SHA2('hash_me', 256) AS _ROW_HASH
 		, CASE
 			WHEN SourceData.UEID IS NULL THEN CAST(SourceData.ForecastId AS STRING)
 			WHEN SourceData.ForecastId IS NULL THEN CAST(SourceData.UEID AS STRING)

@@ -135,7 +135,7 @@ with source_data as
         ODS.SGT_SCAT,
         ODS._CAPTUREDATETIME ,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
     FROM {{ this }} ODS
     LEFT OUTER JOIN source_data LZ
      ON LZ.MANDT = ODS.MANDT
@@ -207,7 +207,7 @@ with source_data as
         SGT_SCAT,
         _CAPTUREDATETIME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH, -- Adds column to table on full refresh.
         'No' Is_Deleted
     FROM source_data
     UNION
@@ -272,7 +272,7 @@ with source_data as
         SGT_SCAT,
         _CAPTUREDATETIME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         'Yes' Is_Deleted
     FROM transform_Is_Deleted
 )

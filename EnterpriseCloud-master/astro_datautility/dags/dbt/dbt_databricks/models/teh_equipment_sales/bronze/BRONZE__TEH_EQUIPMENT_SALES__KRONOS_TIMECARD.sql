@@ -167,7 +167,7 @@ with source_data as
         _Filename AS _Filename,
         _Filedate AS _Filedate,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         source_data.PERSONID AS PERSONID,
         source_data.PERSONNUMBER AS PERSONNUMBER,
         source_data.PERSONFULLNAME AS PERSONFULLNAME,
@@ -290,7 +290,7 @@ FROM source_data
         current_data._Filename AS _Filename,
         current_data._Filedate AS _Filedate,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH, -- Adds column to table
+        SHA2('hash_me', 256) AS _ROW_HASH, -- Adds column to table
         current_data.PERSONID AS PERSONID,
         current_data.PERSONNUMBER AS PERSONNUMBER,
         current_data.PERSONFULLNAME AS PERSONFULLNAME,

@@ -72,7 +72,7 @@ with source_data as
          source_data._Filename AS _Filename
         ,source_data._Filedate AS _Filedate
         ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') AS _ROW_HASH
+        ,SHA2('hash_me', 256) AS _ROW_HASH
         ,source_data.MESSAGE_ID
         ,source_data.PO_NUMBER
         ,source_data.PO_DATE

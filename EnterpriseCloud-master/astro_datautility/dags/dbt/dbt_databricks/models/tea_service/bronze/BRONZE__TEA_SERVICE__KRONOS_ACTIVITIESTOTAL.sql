@@ -75,7 +75,7 @@ transform_data as (
     SELECT
         -- '{{ invocation_id }}' AS _AUDIT_LOG_ID,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         current_timestamp()::timestamp_ntz as _REFRESHDATE,
         source_data.*,
         'No' AS IS_SOFTDELETED, -- this is now a constant column since we are hard deleting records in the post-hook. this column can be removed in the future once there are no dependencies

@@ -170,7 +170,7 @@ LEFT JOIN po_cte po
  ,transform_data as (
     select
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
         SALES_DOCUMENT,
         ORDER_TYPE,
         DOCUMENT_DATE,

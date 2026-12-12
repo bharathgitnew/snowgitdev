@@ -2251,7 +2251,7 @@ transform_data as (
         PURCHASE_ORDER_FOR_CONSIGNMENT,
         EKPO_UPDATE_DATE,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
     FROM source_data
 ),
 

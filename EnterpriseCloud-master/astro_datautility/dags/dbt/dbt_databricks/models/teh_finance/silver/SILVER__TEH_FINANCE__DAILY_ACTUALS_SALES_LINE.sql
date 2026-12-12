@@ -632,7 +632,7 @@ FROM {{ ref('SILVER__TEH_FINANCE__SALES_ORDER') }}
     SELECT DISTINCT
         _FILEDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         LEDGER_IN_GENERAL_LEDGER_ACCOUNTING,
         TYPE_OF_A_GENERAL_LEDGER_ACCOUNT,
         ACCOUNTING_DOCUMENT_NUMBER,

@@ -98,7 +98,7 @@ transform_data as
         _FILEDATE,
         _FILENAME,
         '{{ invocation_id }}' as _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         ACCEPTANCE_DATE::TIMESTAMP_NTZ as ACCEPTANCE_DATE,
         ACCEPTANCE_FORM_RECEIVED_DATE::TIMESTAMP_NTZ as ACCEPTANCE_FORM_RECEIVED_DATE,
         BASIS as BASIS,

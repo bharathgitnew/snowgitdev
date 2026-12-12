@@ -111,7 +111,7 @@ source_data as (
 (
     SELECT
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH,
+    SHA2('hash_me', 256) as _ROW_HASH,
 		NAME_OF_PERSON_WHO_CREATED_THE_OBJECT,
 		PURCHASING_DOCUMENT_NUMBER,
 		ITEM_NUMBER_OF_PURCHASING_DOCUMENT,

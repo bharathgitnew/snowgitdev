@@ -228,7 +228,7 @@ source_data as (
 ,transform_data as (
     SELECT
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         combined_data.RBUKRS AS COMPANY_CODE,
         combined_data.GJAHR AS FISCAL_YEAR,
         combined_data.BELNR AS ACCOUNTING_DOCUMENT_NUMBER,

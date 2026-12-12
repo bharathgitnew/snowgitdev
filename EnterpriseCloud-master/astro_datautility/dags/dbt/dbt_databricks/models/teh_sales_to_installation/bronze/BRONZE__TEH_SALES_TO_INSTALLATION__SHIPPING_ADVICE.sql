@@ -156,7 +156,7 @@ with source_data as
         ,source_data.LAST_UPDATE_DATE
         ,source_data.CREATE_DATE
 		,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') AS _ROW_HASH
+        ,SHA2('hash_me', 256) AS _ROW_HASH
     FROM source_data
     )
 ,type_data as 

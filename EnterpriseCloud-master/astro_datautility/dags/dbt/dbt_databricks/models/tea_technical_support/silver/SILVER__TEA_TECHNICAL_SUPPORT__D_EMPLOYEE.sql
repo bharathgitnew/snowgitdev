@@ -8,7 +8,7 @@
 with source_data as (
     select
     DISTINCT
-        SHA2('hash_me') AS EMPLOYEE_KEY,
+        SHA2('hash_me', 256) AS EMPLOYEE_KEY,
         EMPLOYEE_ID AS EMPLOYEE_ID,
         FULL_NAME AS FULL_NAME,
         FIRST_NAME AS FIRST_NAME,

@@ -37,7 +37,7 @@ with source_data as
 (
     SELECT
         '{{ invocation_id }}' AS _Audit_Log_Id,
-        SHA2('hash_me') as _Row_Hash,
+        SHA2('hash_me', 256) as _Row_Hash,
         _FILEDATE as _FILEDATE,
         _FILENAME as _FILENAME,
         Context,

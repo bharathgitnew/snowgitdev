@@ -31,7 +31,7 @@ where TEL_SM_MODEL_TYPE_CODE <> 'ZZZ'
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         MODEL_ID,
         PRODUCT_CODE,
         MODEL_TYPE_CODE,

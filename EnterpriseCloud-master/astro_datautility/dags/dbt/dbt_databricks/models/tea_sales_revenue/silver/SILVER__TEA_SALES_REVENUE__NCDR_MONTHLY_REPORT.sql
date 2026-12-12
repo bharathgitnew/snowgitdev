@@ -148,7 +148,7 @@ transform_data AS (
         COALESCE(ACTUAL_GOODS_MOVEMENT_DATE,POSTING_DATE_IN_DOCUMENT) AS MOVEMENT_DATE,
         COALESCE(CRM_TOOL_SERIAL_NO,SAP_TOOL_SERIAL_NO) AS TOOL_SERIAL_NO,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
     from source_data
     WHERE SAP_NCDR_NUMBER is not null
         AND GLOBAL_APPROVAL='Yes'

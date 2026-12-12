@@ -471,7 +471,7 @@ source_data as
         ,PO_next_30_to_60_days
         ,PO_next_60_to_90_days
         ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') as _ROW_HASH 
+        ,SHA2('hash_me', 256) as _ROW_HASH 
     
         
     from mara 

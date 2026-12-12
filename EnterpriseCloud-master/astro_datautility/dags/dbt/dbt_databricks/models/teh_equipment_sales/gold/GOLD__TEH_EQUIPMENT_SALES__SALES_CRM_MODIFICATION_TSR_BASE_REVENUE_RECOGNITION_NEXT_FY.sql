@@ -361,7 +361,7 @@ WHERE Revenue_Recognition_Flag = 'Yes'
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_DOCUMENT_GUID,
         OPPORTUNITY_ID,
         SALES_DOCUMENT_ITEM_NO_ALL,

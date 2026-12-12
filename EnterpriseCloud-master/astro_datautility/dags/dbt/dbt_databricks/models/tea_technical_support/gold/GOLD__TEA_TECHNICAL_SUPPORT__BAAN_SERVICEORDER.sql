@@ -1235,7 +1235,7 @@ WITH Source_ServiceOrder AS
         ,Common.Quote AS Quote
         ,Common.Service_Order_Series AS SO_Series
         ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-        ,SHA2('hash_me') as _ROW_HASH         
+        ,SHA2('hash_me', 256) as _ROW_HASH         
   FROM transform_UnitedCosts United
   JOIN transform_CommonFields Common
   ON Common.Service_Order_No = United.Service_Order_No

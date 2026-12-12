@@ -866,7 +866,7 @@ transform_data as (
         EQUIPMENT_NUMBER,
         AFVC_TIME_STAMP,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
     from source_data
 ),
 

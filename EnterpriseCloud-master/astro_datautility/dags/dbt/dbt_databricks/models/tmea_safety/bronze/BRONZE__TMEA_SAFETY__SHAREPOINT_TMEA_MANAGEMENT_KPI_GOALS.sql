@@ -67,7 +67,7 @@
 		_FILENAME,
         _UPLOADDATE,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         created_by_email as CREATED_BY_EMAIL, 
  	 	created_by_id as CREATED_BY_ID, 
  	 	created_by_displayName as CREATED_BY_DISPLAYNAME, 

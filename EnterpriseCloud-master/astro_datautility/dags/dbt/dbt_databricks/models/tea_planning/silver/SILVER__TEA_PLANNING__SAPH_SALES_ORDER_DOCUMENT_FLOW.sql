@@ -2326,7 +2326,7 @@ transform_data as (
         VBFA_LEVEL_OF_THE_DOCUMENT_FLOW_RECORD,
         VBFA_DATA_FILTER_VALUE_FOR_DATA_AGING,
 		'{{ invocation_id }}' AS AUDIT_LOG_ID,
-		SHA2('hash_me') AS _ROW_HASH -- Adds column to table on full refresh.
+		SHA2('hash_me', 256) AS _ROW_HASH -- Adds column to table on full refresh.
     FROM source_data
 ),
 

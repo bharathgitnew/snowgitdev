@@ -64,7 +64,7 @@ source_data as (
 transform_data as (
     select 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         po_number as purchase_order_number,
         po_item as purchase_order_line_item_number,
         INVOICE_DOC,

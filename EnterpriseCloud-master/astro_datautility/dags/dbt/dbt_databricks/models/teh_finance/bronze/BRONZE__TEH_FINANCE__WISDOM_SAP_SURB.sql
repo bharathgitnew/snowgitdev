@@ -94,7 +94,7 @@ transform_data as
     SELECT
         _FILEDATE as _FILEDATE,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
             ACCOUNTING_METHOD as ACCOUNTING_METHOD,
         BOOK_CONFID_ACCOUNT as BOOK_CONFID_ACCOUNT,
         BOOK_CONFID_BU as BOOK_CONFID_BU,

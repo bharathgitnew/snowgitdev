@@ -48,7 +48,7 @@ transform_data AS
 type_data as (
     SELECT 
         CAST('{{ invocation_id }}' AS VARCHAR(128)) AS _AUDIT_LOG_ID,
-        CAST(SHA2('hash_me') AS VARCHAR(128)) AS _ROW_HASH,
+        CAST(SHA2('hash_me', 256) AS VARCHAR(128)) AS _ROW_HASH,
         *
     from transform_data
 )

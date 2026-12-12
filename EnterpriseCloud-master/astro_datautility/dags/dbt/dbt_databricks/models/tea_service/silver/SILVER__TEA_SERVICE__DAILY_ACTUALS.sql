@@ -455,7 +455,7 @@ FROM {{ ref('SILVER__TEA_SERVICE__BUSINESS_PARTNERS_GENERAL_DATA') }}
         OFFSETTING_ACCOUNT_NAME,
         _FILEDATE,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     FROM source_data
 )
 ,type_data as (

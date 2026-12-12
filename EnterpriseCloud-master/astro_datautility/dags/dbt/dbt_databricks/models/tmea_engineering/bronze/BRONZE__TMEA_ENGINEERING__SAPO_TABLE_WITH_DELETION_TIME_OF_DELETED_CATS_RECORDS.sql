@@ -19,7 +19,7 @@ Transform_data as (
     SELECT 
         _CAPTUREDATETIME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         CLIENT,
         COUNTER_FOR_RECORDS_IN_TIME_RECORDING,
         PERSONNEL_NUMBER,

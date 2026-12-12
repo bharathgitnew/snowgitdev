@@ -67,7 +67,7 @@ SELECT DISTINCT m.REQUEST_NUMBER,
 transform_data as(
 SELECT DISTINCT 
 '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-SHA2('hash_me') AS _ROW_HASH,
+SHA2('hash_me', 256) AS _ROW_HASH,
 MAIN.REQUEST_NUMBER AS QRF_NUMBER, 
 --If TEL Reverted then take the next earliest Requested Date available
 CASE WHEN SUM(TO_NUMBER(CONTAINS(QRF_STATUS, 'REVERTED'))) OVER (PARTITION BY MAIN.REQUEST_NUMBER) > 0 

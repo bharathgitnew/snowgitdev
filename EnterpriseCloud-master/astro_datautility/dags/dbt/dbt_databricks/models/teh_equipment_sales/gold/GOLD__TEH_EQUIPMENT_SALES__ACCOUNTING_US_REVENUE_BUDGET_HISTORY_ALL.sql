@@ -471,7 +471,7 @@ FROM ref_cte_ACCOUNTING_US_REVENUE_BUDGET
 transform_data as (
 select
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_ACCOUNT,
         SALES_REGION,
         SOLD_TO_PARTY,

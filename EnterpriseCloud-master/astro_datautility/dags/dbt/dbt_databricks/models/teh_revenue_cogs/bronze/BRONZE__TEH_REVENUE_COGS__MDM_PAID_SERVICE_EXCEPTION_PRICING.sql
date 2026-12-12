@@ -42,7 +42,7 @@ with source_data as
         _Filedate as _FILEDATE,
         _Filename as _FILENAME,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         source_data.SERVICE_ORDER AS Service_Order, 
         source_data.DESCRIPTION AS Description, 
         source_data.HOURLY_RATE AS Hourly_Rate, 

@@ -1850,7 +1850,7 @@ transform_data as
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         VBAK_SALES_DOCUMENT,
         VBAK_DELIVERY_CREATE_DATE,
         VBAK_ENTRY_TIME,

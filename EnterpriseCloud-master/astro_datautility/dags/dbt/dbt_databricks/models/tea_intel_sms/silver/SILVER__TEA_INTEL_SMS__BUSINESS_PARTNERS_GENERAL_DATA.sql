@@ -1274,7 +1274,7 @@ source_data as (
 (
     SELECT
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-		SHA2('hash_me') as _ROW_HASH,
+		SHA2('hash_me', 256) as _ROW_HASH,
 		BUSINESS_PARTNER_NUMBER,
 		BUSINESS_PARTNER_CATEGORY,
 		BUSINESS_PARTNER_TYPE,

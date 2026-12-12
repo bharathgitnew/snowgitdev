@@ -222,7 +222,7 @@ WITH SOURCE_DATA AS (
         VERSION,
         SNAPSHOT_DATE,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     FROM SOURCE_DATA
 )
 ,TYPE_DATA as (

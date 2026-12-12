@@ -242,7 +242,7 @@ LEFT OUTER JOIN TEL_COM_ORDER_TYPE_REF MaterialType ON MaterialType.ID =  Sales_
 ,transform_data as (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         SALES_DOCUMENT_ID,
         OPPORTUNITY_ID,
         REVENUE_RECOGNITION_ID,

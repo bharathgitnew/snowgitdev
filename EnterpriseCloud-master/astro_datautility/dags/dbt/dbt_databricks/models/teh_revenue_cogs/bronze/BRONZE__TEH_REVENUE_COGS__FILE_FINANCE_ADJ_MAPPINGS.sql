@@ -24,7 +24,7 @@ transform_data as (
     	_FILEDATE,
 		_FILENAME,
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH,
+        SHA2('hash_me', 256) as _ROW_HASH,
         ACCOUNTING_DOCUMENT_LINE,
         SALES_CATEGORY_FIN_ADJ,
         END_USER_FIN_ADJ,

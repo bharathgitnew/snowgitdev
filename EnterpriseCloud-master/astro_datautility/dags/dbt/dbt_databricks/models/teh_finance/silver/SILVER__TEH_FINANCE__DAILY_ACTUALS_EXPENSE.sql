@@ -149,7 +149,7 @@ WITH LEDGER_MD AS (
         DOCUMENT_HEADER_TEXT_BKPF,
         REFERENCE_BKPF,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH
+        SHA2('hash_me', 256) AS _ROW_HASH
     FROM SOURCE_DATA
 )
 

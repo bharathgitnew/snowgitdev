@@ -32,7 +32,7 @@ with source_data as
         SAP_SALES_CATEGORY,
         SAP_SALES_CATEGORY_NAME,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
         FROM source_data
 )
 

@@ -21,7 +21,7 @@ from {{ref('BRONZE__TEH_EQUIPMENT_SALES__TELCUSTOMER_EQUIPMENT_QUOTE_TRACKING')}
 transform_data as (
     select 
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         EQUIPMENT_QUOTE_TRACKING_ID,
         REQUEST_TYPE,
         REQUEST_NO,

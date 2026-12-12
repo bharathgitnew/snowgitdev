@@ -42,7 +42,7 @@ with source_data as
         TMKTG_TOTALVISITS_STATE,
         MODIFIEDON,
         '{{ invocation_id }}' AS AUDIT_LOG_ID,
-        SHA2('hash_me') as _Row_Hash
+        SHA2('hash_me', 256) as _Row_Hash
     FROM source_data
 )
 ,type_data as 

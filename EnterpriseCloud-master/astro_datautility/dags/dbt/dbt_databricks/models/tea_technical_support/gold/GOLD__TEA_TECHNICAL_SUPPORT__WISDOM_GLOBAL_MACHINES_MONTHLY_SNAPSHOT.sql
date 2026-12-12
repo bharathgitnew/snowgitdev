@@ -296,7 +296,7 @@ source_data as (
         SNAPSHOT_DATE,
         CURRENT_MONTH_FLAG,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
     FROM source_data
 )
 

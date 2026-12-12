@@ -688,7 +688,7 @@ transform_is_deleted as
 ,transform_data as (
 	SELECT
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		VBELN  AS  `VBELN`,
 		POSNR  AS  `POSNR`,
 		MATNR  AS  `MATNR`,
@@ -1139,7 +1139,7 @@ transform_is_deleted as
 UNION
 	select
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		`VBELN`,
 		`POSNR`,
 		`MATNR`,
@@ -1590,7 +1590,7 @@ UNION
 UNION
 	select
 		'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
 		`VBELN`,
 		`POSNR`,
 		`MATNR`,
@@ -2493,7 +2493,7 @@ combined as (
 UNION
 select
 	'{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') AS _ROW_HASH,
+    SHA2('hash_me', 256) AS _ROW_HASH,
 	`VBELN`,
 	`POSNR`,
 	`MATNR`,

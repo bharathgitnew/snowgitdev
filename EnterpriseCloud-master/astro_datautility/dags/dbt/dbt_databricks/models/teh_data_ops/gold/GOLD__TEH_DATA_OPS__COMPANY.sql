@@ -75,7 +75,7 @@ souce_data as (
 transform_data as (
     SELECT    
         '{{ invocation_id }}' AS _Audit_Log_Id,
-        SHA2('hash_me') as _Row_Hash,
+        SHA2('hash_me', 256) as _Row_Hash,
         current_timestamp()::timestamp_ntz as _REFRESHDATE,
         WORKDAY_COMPANY_ID,
         BAAN_COMPANY_ID,

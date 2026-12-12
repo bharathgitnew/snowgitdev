@@ -187,7 +187,7 @@ SELECT
     SYSTEM,
     ICD_CASE_SUB_TYPE,
     '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-    SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+    SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
 FROM source_data HELPDESK_TGIS_MASTER
     LEFT JOIN first_comment_data ON first_comment_data.INCIDENT_SUMMARY_INCIDENT_MNG_NM_MIN=HELPDESK_TGIS_MASTER.INCIDENT_SUMMARY_INCIDENT_MNG_NM
 ),

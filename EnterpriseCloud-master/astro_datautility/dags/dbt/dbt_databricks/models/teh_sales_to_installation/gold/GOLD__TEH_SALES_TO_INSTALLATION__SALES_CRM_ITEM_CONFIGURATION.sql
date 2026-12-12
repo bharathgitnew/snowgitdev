@@ -54,7 +54,7 @@ ORDER_TYPE as (
 transform_data as (
     SELECT 
     '{{ invocation_id }}' AS _AUDIT_LOG_ID
-    , SHA2('hash_me') as _ROW_HASH
+    , SHA2('hash_me', 256) as _ROW_HASH
 	, m.TEL_SM_CRM_OPPORTUNITY_ID AS OPPORTUNITY_ID
     , UPPER(m.SM_ACCOUNT_GROUP_NAMENAME) AS ACCOUNT
     , UPPER(accnt.SALES_ACCOUNT_TI) AS SALES_ACCOUNT  

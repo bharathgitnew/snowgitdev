@@ -365,7 +365,7 @@ source_data as (
 transform_data as (
     select
         '{{ invocation_id }}' as _AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH, -- Adds column to table on full refresh.
+        SHA2('hash_me', 256) as _ROW_HASH, -- Adds column to table on full refresh.
         EMPLOYEE_NUMBER,
         PO_TYPE,
         BU,

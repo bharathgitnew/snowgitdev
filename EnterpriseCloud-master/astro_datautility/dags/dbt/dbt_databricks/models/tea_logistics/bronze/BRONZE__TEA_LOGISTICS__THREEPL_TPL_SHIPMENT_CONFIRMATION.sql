@@ -60,7 +60,7 @@ with source_data as
        _FILENAME
       ,_FILEDATE
       ,'{{ invocation_id }}' AS _AUDIT_LOG_ID
-      ,SHA2('hash_me') as _ROW_HASH -- Adds column to table on full refresh.
+      ,SHA2('hash_me', 256) as _ROW_HASH -- Adds column to table on full refresh.
 	  ,try_to_number(Shipment_Confirmation_Id,38,0) AS Shipment_Confirmation_Id
       ,try_to_number(Document_Number,38,0) AS Document_Number
       ,try_to_number(Line_Number,38,0) AS Line_Number

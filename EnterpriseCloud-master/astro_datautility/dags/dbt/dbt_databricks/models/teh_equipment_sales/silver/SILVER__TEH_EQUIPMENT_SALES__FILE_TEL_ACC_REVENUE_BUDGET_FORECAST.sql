@@ -98,7 +98,7 @@ SELECT
 (
     SELECT
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         BOOKING_CONFIDENCE_BU,
         case
         when length(BOOKING_DATE)=5 and BOOKING_DATE not in ('バルク','確定通関日','技術検収日')

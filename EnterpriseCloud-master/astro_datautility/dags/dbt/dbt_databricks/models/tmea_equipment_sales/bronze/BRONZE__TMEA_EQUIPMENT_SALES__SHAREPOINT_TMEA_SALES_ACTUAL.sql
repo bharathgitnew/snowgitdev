@@ -69,7 +69,7 @@ TRANSFORM_DATA AS (
         _FILEDATE AS _FILEDATE,
         _UPLOADDATE,
         '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-        SHA2('hash_me') AS _ROW_HASH,
+        SHA2('hash_me', 256) AS _ROW_HASH,
         DIR_TEL,
         COMPANY,
         SALES_MONTH,

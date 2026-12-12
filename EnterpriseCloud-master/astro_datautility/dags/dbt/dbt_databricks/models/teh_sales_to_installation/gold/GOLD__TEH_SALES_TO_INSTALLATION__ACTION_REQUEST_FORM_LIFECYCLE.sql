@@ -124,7 +124,7 @@ FROM ref_Action_request_form_hist
 (
   SELECT 
       '{{ invocation_id }}' AS _AUDIT_LOG_ID,
-      SHA2('hash_me') as _ROW_HASH, 
+      SHA2('hash_me', 256) as _ROW_HASH, 
       REQUEST_NUMBER,
       LATEST_REQUEST_REVISION_NUMBER,
       LATEST_REQUEST_STATUS,

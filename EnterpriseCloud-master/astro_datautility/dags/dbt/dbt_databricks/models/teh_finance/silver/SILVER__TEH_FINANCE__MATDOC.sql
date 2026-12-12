@@ -45,7 +45,7 @@ TRANSFORM_DATA AS (
         try_to_date(POSTING_DATE, 'yyyyMMdd') AS POSTING_DATE,
         try_to_date(CHANGED_ON_DATE, 'yyyyMMdd') AS CHANGED_ON_DATE,
         '{{ invocation_id }}' as AUDIT_LOG_ID,
-        SHA2('hash_me') as _ROW_HASH
+        SHA2('hash_me', 256) as _ROW_HASH
     FROM SOURCE_DATA
 ),
 TYPE_DATA AS (
